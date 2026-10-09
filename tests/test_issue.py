@@ -25,10 +25,13 @@ TODAY = date(2026, 10, 9)
 
 
 def curated_fixture(fixture_items):
+    # Spam defaults are disabled so the fixture's high-scoring GitHub items stay
+    # in play; these tests target issue assembly, not filtering.
+    config = Config(spam_patterns=[], github_repo_spam=[])
     history = History()
     for item in fixture_items:
         history.record(item.url, item.score, NOW)
-    kept, _drops = curate(fixture_items, Config(), history, NOW)
+    kept, _drops = curate(fixture_items, config, history, NOW)
     return kept, history
 
 

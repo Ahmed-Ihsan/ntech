@@ -1,11 +1,13 @@
 """Tests for the build CLI pipeline."""
 
 import json
+import shutil
 from pathlib import Path
 
 from conftest import FIXTURES_DIR, make_item
 
 from ntech_builder import cli
+from ntech_builder.issue import Issue
 from ntech_builder.pdf import make_pdf
 
 FIXTURE = str(FIXTURES_DIR / "items.json")
@@ -14,11 +16,6 @@ NOW_BUILD = "2026-10-09T12:00:00+03:00"
 
 def _no_pdf(html_path: Path, pdf_path: Path) -> bool:
     return False
-
-
-def _yes_pdf(html_path: Path, pdf_path: Path) -> bool:
-    pdf_path.write_bytes(b"%PDF-fake")
-    return True
 
 
 def _offline_args(data: Path, out: Path, now: str = NOW_BUILD) -> list[str]:
@@ -110,35 +107,62 @@ def test_midnight_freeze(tmp_path, monkeypatch):
 
 
 def test_pdfs_survive_rebuild(tmp_path, monkeypatch):
-    monkeypatch.setattr(cli, "make_pdf", _yes_pdf)
+    produced = []
+
+    def recording_pdf(html_path: Path, pdf_path: Path) -> bool:
+        produced.append(pdf_path)
+        pdf_path.write_bytes(b"%PDF-fake")
+        return True
+
+    monkeypatch.setattr(cli, "make_pdf", recording_pdf)
     data, out = tmp_path / "data", tmp_path / "site"
 
     cli.main(_offline_args(data, out, "2026-10-09T23:30:00+03:00"))
     cli.main(_offline_args(data, out, "2026-10-10T00:30:00+03:00"))
+    stored_pdf = data / "pdfs" / "ntech-2026-10-09.pdf"
     frozen_pdf = out / "issues" / "2026-10-09" / "ntech-2026-10-09.pdf"
+    assert stored_pdf.exists()
     assert frozen_pdf.exists()
 
+    shutil.rmtree(out)
     cli.main(_offline_args(data, out, "2026-10-10T12:00:00+03:00"))
 
     assert frozen_pdf.exists()
+    assert produced == [stored_pdf]
     issue_page = (out / "issues" / "2026-10-09" / "index.html").read_text(encoding="utf-8")
     assert 'href="ntech-2026-10-09.pdf"' in issue_page
 
 
-def test_carry_pdfs_copies_and_keeps_existing(tmp_path):
-    old_out = tmp_path / "old"
-    new_out = tmp_path / "new"
-    (old_out / "issues" / "2026-10-01").mkdir(parents=True)
-    (new_out / "issues" / "2026-10-01").mkdir(parents=True)
-    (old_out / "issues" / "2026-10-01" / "ntech-2026-10-01.pdf").write_bytes(b"pdf")
-    (new_out / "issues" / "2026-10-01" / "ntech-2026-10-01.pdf").write_bytes(b"kept")
+def _issue(date_iso: str) -> Issue:
+    return Issue.from_dict({
+        "number": 1,
+        "date": date_iso,
+        "built_at": "2026-10-09T12:00:00+00:00",
+        "breaking": None,
+        "lead": None,
+        "seconds": [],
+        "latest": [],
+        "radar": [],
+        "feature": None,
+        "most_engaged": [],
+        "dev_blogs": [],
+        "sections": [],
+    })
 
-    cli._carry_pdfs(old_out, new_out)
 
-    assert (new_out / "issues" / "2026-10-01" / "ntech-2026-10-01.pdf").read_bytes() == b"kept"
-    (new_out / "issues" / "2026-10-01" / "ntech-2026-10-01.pdf").unlink()
-    cli._carry_pdfs(old_out, new_out)
-    assert (new_out / "issues" / "2026-10-01" / "ntech-2026-10-01.pdf").read_bytes() == b"pdf"
+def test_copy_pdfs_places_stored_pdfs_in_out(tmp_path):
+    pdf_dir = tmp_path / "pdfs"
+    pdf_dir.mkdir()
+    (pdf_dir / "ntech-2026-10-01.pdf").write_bytes(b"%PDF-stored")
+    out = tmp_path / "site"
+
+    cli._copy_pdfs(pdf_dir, out, [_issue("2026-10-01")])
+    copied = out / "issues" / "2026-10-01" / "ntech-2026-10-01.pdf"
+    assert copied.read_bytes() == b"%PDF-stored"
+
+    copied.write_bytes(b"stale")
+    cli._copy_pdfs(pdf_dir, out, [_issue("2026-10-01")])
+    assert copied.read_bytes() == b"%PDF-stored"
 
 
 def test_pdf_missing_browser(monkeypatch, tmp_path):
@@ -164,3 +188,67 @@ def test_offline_skips_translation(tmp_path, monkeypatch):
     code = cli.main(_offline_args(data, out))
 
     assert code == 0
+
+
+def test_translation_keeps_github_repo_titles(tmp_path, monkeypatch):
+    class FakeTranslator:
+        def __init__(self, target=None, cache_path=None):
+            self.target = target
+
+        def translate_items(self, items):
+            for item in items:
+                item.extra["original_title"] = item.title
+                item.extra["original_description"] = item.description
+                item.extra["translated_to"] = self.target
+                item.title = f"مترجم {item.title}"
+                item.description = f"مترجم {item.description}"
+            return items
+
+    monkeypatch.setattr(cli, "Translator", FakeTranslator)
+    monkeypatch.setattr(cli, "collect", lambda cfg: (cli.load_offline(Path(FIXTURE)), []))
+    config = tmp_path / "config.yaml"
+    config.write_text(
+        "filters:\n  spam_patterns: []\n  github_repo_spam: []\n", encoding="utf-8"
+    )
+    data, out = tmp_path / "data", tmp_path / "site"
+
+    code = cli.main([
+        "build",
+        "--config",
+        str(config),
+        "--now",
+        NOW_BUILD,
+        "--data",
+        str(data),
+        "--out",
+        str(out),
+    ])
+
+    assert code == 0
+    issue = json.loads((data / "current.json").read_text(encoding="utf-8"))
+    stories = _all_stories(issue)
+    github = [story for story in stories if story["source"] == "github"]
+    others = [story for story in stories if story["source"] != "github"]
+    assert github and others
+    assert all(not story["title"].startswith("مترجم ") for story in github)
+    fixture = json.loads(Path(FIXTURE).read_text(encoding="utf-8"))
+    untranslated = {entry["title"] for entry in fixture if entry["source"] == "github"}
+    assert {story["title"] for story in github} <= untranslated
+    assert all(story["title"].startswith("مترجم ") for story in others)
+
+
+def _all_stories(issue: dict) -> list[dict]:
+    slots = [
+        issue["breaking"],
+        issue["lead"],
+        issue["feature"],
+        *issue["seconds"],
+        *issue["latest"],
+        *issue["radar"],
+        *issue["most_engaged"],
+        *issue["dev_blogs"],
+    ]
+    stories = [story for story in slots if story]
+    for section in issue["sections"]:
+        stories.extend(section["stories"])
+    return stories

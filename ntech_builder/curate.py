@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 
 from trend_radar.core import TrendRadar
 from trend_radar.dedup import DedupEngine
-from trend_radar.models import IntelItem
+from trend_radar.models import IntelItem, SourceType
 from trend_radar.normalization import enrich_with_normalized
 
 from ntech_builder.config import Config
@@ -17,7 +17,7 @@ TOPIC_KEYWORDS = TrendRadar.TOPIC_KEYWORDS
 
 _TOKEN_RE = re.compile(r"[a-z0-9+#.-]+")
 _TAG_RE = re.compile(r"<[^>]+>")
-_DROP_KEYS = ("bad_url", "blocked", "duplicate", "low_score", "too_old")
+_DROP_KEYS = ("bad_url", "blocked", "spam", "duplicate", "low_score", "too_old")
 
 
 def clean_summary(text: str, limit: int = 220) -> str:
@@ -79,6 +79,30 @@ def _blocked_domain(url: str, domains: list[str]) -> bool:
     return any(host == domain or host.endswith(f".{domain}") for domain in domains)
 
 
+def _compile(patterns: list[str]) -> list[re.Pattern]:
+    return [re.compile(pattern, re.IGNORECASE) for pattern in patterns]
+
+
+def _repo_name(item: IntelItem) -> str:
+    title = str(item.extra.get("original_title") or item.title)
+    if "/" in title:
+        return title.split("/", 1)[1]
+    return urlparse(item.url).path
+
+
+def _is_spam(item: IntelItem, generic: list[re.Pattern], repo_names: list[re.Pattern]) -> bool:
+    texts = [item.title, item.description, item.url]
+    for key in ("original_title", "original_description"):
+        value = item.extra.get(key)
+        if value:
+            texts.append(str(value))
+    if any(pattern.search(text) for pattern in generic for text in texts if text):
+        return True
+    if item.source is SourceType.GITHUB:
+        return any(pattern.search(_repo_name(item)) for pattern in repo_names)
+    return False
+
+
 def _editorial_scores(items: list[IntelItem], cfg: Config) -> None:
     groups: dict[str, list[IntelItem]] = {}
     for item in items:
@@ -109,6 +133,8 @@ def curate(
     now: datetime,
 ) -> tuple[list[IntelItem], dict[str, int]]:
     drops = dict.fromkeys(_DROP_KEYS, 0)
+    generic_spam = _compile(cfg.spam_patterns)
+    repo_spam = _compile(cfg.github_repo_spam)
 
     kept: list[IntelItem] = []
     for item in items:
@@ -116,6 +142,8 @@ def curate(
             drops["bad_url"] += 1
         elif _blocked_word(item, cfg.block_words) or _blocked_domain(item.url, cfg.block_domains):
             drops["blocked"] += 1
+        elif _is_spam(item, generic_spam, repo_spam):
+            drops["spam"] += 1
         else:
             kept.append(item)
 

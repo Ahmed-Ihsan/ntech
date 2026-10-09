@@ -14,7 +14,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 RIYADH = timezone(timedelta(hours=3))
 BASE = datetime(2026, 10, 9, 12, 0, tzinfo=RIYADH)
 
-DROP_KEYS = {"bad_url", "blocked", "duplicate", "low_score", "too_old"}
+DROP_KEYS = {"bad_url", "blocked", "spam", "duplicate", "low_score", "too_old"}
+DEFAULT_CONFIG = REPO_ROOT / "ntech.yaml"
 
 
 def test_drops_non_http_urls():
@@ -41,6 +42,86 @@ def test_blocklist_word_and_domain():
     kept, drops = curate(items, cfg, History(), BASE)
     assert drops["blocked"] == 3
     assert [item.url for item in kept] == [items[3].url]
+
+
+def test_spam_patterns_drop_matching_items():
+    cfg = load_config(DEFAULT_CONFIG)
+    items = [
+        make_item(
+            title="BerriAI/litellm",
+            url="https://github.com/BerriAI/litellm",
+            extra={
+                "original_title": "BerriAI/litellm",
+                "original_description": "Python SDK, Proxy Server to call 100+ LLM APIs",
+            },
+        ),
+        make_item(
+            title="evil/FL-Studio",
+            url="https://github.com/evil/FL-Studio",
+            extra={"original_title": "evil/FL-Studio"},
+        ),
+        make_item(url="https://blog.example/cracked", description="Photoshop cracked full version free download"),
+        make_item(url="https://dev.to/guide", description="How I crack the coding interview"),
+    ]
+    kept, drops = curate(items, cfg, History(), BASE)
+    assert drops["spam"] == 2
+    assert {item.url for item in kept} == {items[0].url, items[3].url}
+
+
+def test_narrowed_generic_patterns():
+    cfg = load_config(DEFAULT_CONFIG)
+    items = [
+        make_item(
+            source=SourceType.HACKERNEWS,
+            url="https://news.example/activation-functions",
+            title="Activation functions in neural networks explained",
+        ),
+        make_item(
+            source=SourceType.HACKERNEWS,
+            url="https://news.example/git-cheat-sheet",
+            title="The ultimate Git cheat sheet",
+        ),
+        make_item(
+            source=SourceType.HACKERNEWS,
+            url="https://news.example/windows-activator",
+            title="Windows 11 activator download",
+        ),
+        make_item(
+            source=SourceType.HACKERNEWS,
+            url="https://news.example/roblox-cheat-engine",
+            title="Cheat engine for Roblox",
+        ),
+    ]
+    kept, drops = curate(items, cfg, History(), BASE)
+    assert drops["spam"] == 2
+    assert {item.url for item in kept} == {items[0].url, items[1].url}
+
+
+def test_commercial_names_only_apply_to_github_repos():
+    cfg = load_config(DEFAULT_CONFIG)
+    items = [
+        make_item(
+            source=SourceType.HACKERNEWS,
+            title="Adobe announces new Photoshop features",
+            url="https://news.example/adobe-features",
+        ),
+        make_item(
+            title="someone/Adobe-Photoshop-2026",
+            url="https://github.com/someone/Adobe-Photoshop-2026",
+            extra={"original_title": "someone/Adobe-Photoshop-2026"},
+        ),
+    ]
+    kept, drops = curate(items, cfg, History(), BASE)
+    assert drops["spam"] == 1
+    assert [item.url for item in kept] == [items[0].url]
+
+
+def test_fixture_github_items_dropped_as_spam(fixture_items):
+    cfg = load_config(DEFAULT_CONFIG)
+    github_count = sum(1 for item in fixture_items if item.source == SourceType.GITHUB)
+    kept, drops = curate(fixture_items, cfg, History(), BASE)
+    assert drops["spam"] == github_count
+    assert all(item.source != SourceType.GITHUB for item in kept)
 
 
 def test_min_score_and_age():

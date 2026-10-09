@@ -9,9 +9,9 @@ from datetime import UTC, date, datetime
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from zoneinfo import ZoneInfo
 
+from trend_radar.models import SourceType
 from trend_radar.translate import Translator
 
 from ntech_builder.collect import collect, load_offline
@@ -32,23 +32,26 @@ from ntech_builder.render import render_site
 TRANSLATIONS_CACHE = "translations_ar.json"
 
 
-def _carry_pdfs(old_out: Path, new_out: Path) -> None:
-    """render_site replaces the whole out dir, so its PDFs must be carried across renders."""
-    for pdf in sorted(old_out.glob("issues/*/ntech-*.pdf")):
-        destination = new_out / pdf.relative_to(old_out)
-        if not destination.exists():
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(pdf, destination)
-
-
-def _existing_pdfs(out: Path, archive: list[Issue]) -> dict[date, str]:
-    """Map archived issue dates to the PDFs already present in the previous out dir."""
+def _stored_pdfs(pdf_dir: Path, archive: list[Issue]) -> dict[date, str]:
+    """Map archived issue dates to PDFs already generated under data/pdfs."""
     pdfs: dict[date, str] = {}
     for issue in archive:
         name = f"ntech-{issue.date.isoformat()}.pdf"
-        if (out / "issues" / issue.date.isoformat() / name).exists():
+        if (pdf_dir / name).exists():
             pdfs[issue.date] = name
     return pdfs
+
+
+def _copy_pdfs(pdf_dir: Path, out: Path, archive: list[Issue]) -> None:
+    """Each render replaces the whole out dir, so stored PDFs must be copied back in."""
+    for issue in archive:
+        name = f"ntech-{issue.date.isoformat()}.pdf"
+        stored = pdf_dir / name
+        if not stored.exists():
+            continue
+        destination = out / "issues" / issue.date.isoformat() / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(stored, destination)
 
 
 def _parse_now(raw: str | None) -> datetime | None:
@@ -100,6 +103,14 @@ def _build(args: argparse.Namespace) -> int:
             data_dir.mkdir(parents=True, exist_ok=True)
             translator = Translator(target="ar", cache_path=data_dir / TRANSLATIONS_CACHE)
             items = translator.translate_items(items)
+            for item in items:
+                if item.source is not SourceType.GITHUB:
+                    continue
+                # A repository name is an identifier ("owner/repo"); machine
+                # translation mangles it, so only its description is translated.
+                original = str(item.extra.get("original_title") or item.title)
+                item.title = original
+                item.extra["original_title"] = original
 
     history = History.load(data_dir / "history.json")
     for item in items:
@@ -118,29 +129,26 @@ def _build(args: argparse.Namespace) -> int:
     current = assemble(kept, history, issue_number(data_dir / "issues"), today, now)
     archive = load_archive(data_dir / "issues")
 
-    pdfs = _existing_pdfs(out, archive)
-    with TemporaryDirectory(prefix="ntech-pdfs-") as stash_name:
-        stash = Path(stash_name)
-        if out.is_dir():
-            _carry_pdfs(out, stash)
+    pdf_dir = data_dir / "pdfs"
+    pdf_dir.mkdir(parents=True, exist_ok=True)
+    pdfs = _stored_pdfs(pdf_dir, archive)
+    if not _render_or_abort(out, current, archive, cfg, pdfs):
+        return 1
+    _copy_pdfs(pdf_dir, out, archive)
+
+    produced = False
+    for issue in archive:
+        stored = pdf_dir / f"ntech-{issue.date.isoformat()}.pdf"
+        if stored.exists():
+            continue
+        issue_dir = out / "issues" / issue.date.isoformat()
+        if make_pdf(issue_dir / "index.html", stored):
+            pdfs[issue.date] = stored.name
+            produced = True
+    if produced:
         if not _render_or_abort(out, current, archive, cfg, pdfs):
             return 1
-        _carry_pdfs(stash, out)
-
-        produced = False
-        for issue in archive:
-            issue_dir = out / "issues" / issue.date.isoformat()
-            pdf_path = issue_dir / f"ntech-{issue.date.isoformat()}.pdf"
-            if pdf_path.exists():
-                continue
-            if make_pdf(issue_dir / "index.html", pdf_path):
-                pdfs[issue.date] = pdf_path.name
-                produced = True
-        if produced:
-            _carry_pdfs(out, stash)
-            if not _render_or_abort(out, current, archive, cfg, pdfs):
-                return 1
-            _carry_pdfs(stash, out)
+        _copy_pdfs(pdf_dir, out, archive)
 
     history.prune(now)
     data_dir.mkdir(parents=True, exist_ok=True)

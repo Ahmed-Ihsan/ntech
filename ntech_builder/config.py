@@ -1,5 +1,6 @@
 """Configuration loading for the NTech builder."""
 
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -17,6 +18,50 @@ _DEFAULT_SOURCES = [
     "lobsters",
     "medium",
     "youtube",
+]
+
+# Applied to every item's title/description/URL (originals included).  The crack
+# pattern requires software-piracy context words so phrases like "crack the
+# coding interview" survive.
+_DEFAULT_SPAM_PATTERNS = [
+    r"^(?=.*\bcrack(?:ed|s)?\b)(?=.*\b(?:download|free|full|version|keygen|patch|serial|license)\b)",
+    r"\bkeygen\b",
+    r"\bkms[-_ ]?pico\b",
+    r"\bactivator\b|\bactivation[-_ ]?(?:key|code|tool)\b",
+    r"\bnitro[-_ ]?gen(?:erator)?\b",
+    r"\bfree[-_ ]?robux\b",
+    r"\bhwid[-_ ]?spoofer\b",
+    r"\baimbot\b",
+    r"\bcheat[-_ ]?(?:engine|menu|codes?)\b",
+    r"\blicense[-_ ]?key\b",
+    r"\bserial[-_ ]?key\b",
+    r"\bfull[-_ ]?version\b",
+    r"professional desktop software utility",
+    r"organic seo",
+]
+
+# Commercial software names: matched only against the repository name of GitHub
+# items, so articles about those companies are not dropped.
+_DEFAULT_GITHUB_REPO_SPAM = [
+    r"\badobe\b",
+    r"\bmicrosoft[-_ ]?office\b",
+    r"\bwindows[-_ ]?(?:optimizer|activator)\b",
+    r"\bautodesk\b",
+    r"\bfl[-_ ]?studio\b",
+    r"\bcinema[-_ ]?4d\b",
+    r"\bcatia\b",
+    r"\bborisfx\b",
+    r"\bashampoo\b",
+    r"\baida[-_ ]?64\b",
+    r"\bexitlag\b",
+    r"\bimei[-_ ]?repair\b",
+    r"\banyunlock\b",
+    r"\bstartallback\b",
+    r"\bcoreldraw\b",
+    r"\bvegas[-_ ]?pro\b",
+    r"\bphotoshop\b",
+    r"\bpremiere[-_ ]?pro\b",
+    r"\bdvd[-_ ]?creator\b",
 ]
 
 
@@ -37,6 +82,8 @@ class Config:
     max_age_hours: int = 72
     block_words: list[str] = field(default_factory=list)
     block_domains: list[str] = field(default_factory=list)
+    spam_patterns: list[str] = field(default_factory=lambda: list(_DEFAULT_SPAM_PATTERNS))
+    github_repo_spam: list[str] = field(default_factory=lambda: list(_DEFAULT_GITHUB_REPO_SPAM))
     source_weights: dict[str, float] = field(default_factory=lambda: {"youtube": 0.7})
 
 
@@ -126,6 +173,22 @@ def load_config(path: Path) -> Config:
     blocklist = _section(filters, "blocklist")
     ranking = _section(raw, "ranking")
 
+    spam_patterns = _string_list(
+        filters, "spam_patterns", "filters.spam_patterns", _DEFAULT_SPAM_PATTERNS
+    )
+    repo_spam = _string_list(
+        filters, "github_repo_spam", "filters.github_repo_spam", _DEFAULT_GITHUB_REPO_SPAM
+    )
+    for dotted, patterns in (
+        ("filters.spam_patterns", spam_patterns),
+        ("filters.github_repo_spam", repo_spam),
+    ):
+        for pattern in patterns:
+            try:
+                re.compile(pattern, re.IGNORECASE)
+            except re.error as exc:
+                raise ConfigError(f"{dotted}: invalid regex {pattern!r}: {exc}") from exc
+
     timezone = _string(site, "timezone", "site.timezone", "Asia/Riyadh")
     try:
         ZoneInfo(timezone)
@@ -144,6 +207,8 @@ def load_config(path: Path) -> Config:
         max_age_hours=_integer(filters, "max_age_hours", "filters.max_age_hours", 72),
         block_words=_string_list(blocklist, "words", "filters.blocklist.words", []),
         block_domains=_string_list(blocklist, "domains", "filters.blocklist.domains", []),
+        spam_patterns=spam_patterns,
+        github_repo_spam=repo_spam,
         source_weights=_number_map(
             ranking, "source_weights", "ranking.source_weights", {"youtube": 0.7}
         ),

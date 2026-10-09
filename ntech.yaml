@@ -10,6 +10,43 @@ build:
 filters:
   min_score: 20
   max_age_hours: 72
+  spam_patterns:
+    - '^(?=.*\bcrack(?:ed|s)?\b)(?=.*\b(?:download|free|full|version|keygen|patch|serial|license)\b)'
+    - '\bkeygen\b'
+    - '\bkms[-_ ]?pico\b'
+    - '\bactivator\b|\bactivation[-_ ]?(?:key|code|tool)\b'
+    - '\bnitro[-_ ]?gen(?:erator)?\b'
+    - '\bfree[-_ ]?robux\b'
+    - '\bhwid[-_ ]?spoofer\b'
+    - '\baimbot\b'
+    - '\bcheat[-_ ]?(?:engine|menu|codes?)\b'
+    - '\blicense[-_ ]?key\b'
+    - '\bserial[-_ ]?key\b'
+    - '\bfull[-_ ]?version\b'
+    - 'professional desktop software utility'
+    - 'organic seo'
+  github_repo_spam:
+    # Matched only against GitHub repository names, never against article
+    # titles/descriptions/URLs (see filters in ntech_builder/config.py).
+    - '\badobe\b'
+    - '\bmicrosoft[-_ ]?office\b'
+    - '\bwindows[-_ ]?(?:optimizer|activator)\b'
+    - '\bautodesk\b'
+    - '\bfl[-_ ]?studio\b'
+    - '\bcinema[-_ ]?4d\b'
+    - '\bcatia\b'
+    - '\bborisfx\b'
+    - '\bashampoo\b'
+    - '\baida[-_ ]?64\b'
+    - '\bexitlag\b'
+    - '\bimei[-_ ]?repair\b'
+    - '\banyunlock\b'
+    - '\bstartallback\b'
+    - '\bcoreldraw\b'
+    - '\bvegas[-_ ]?pro\b'
+    - '\bphotoshop\b'
+    - '\bpremiere[-_ ]?pro\b'
+    - '\bdvd[-_ ]?creator\b'
   blocklist:
     words: []
     domains: []
