@@ -3,7 +3,7 @@
 import json
 from datetime import UTC, date, datetime
 
-from ntech_builder.models import Issue, Section, Story
+from ntech_builder.models import SECTIONS, Issue, Section, Story
 
 
 def make_story(**kw) -> Story:
@@ -55,3 +55,39 @@ def test_issue_roundtrip():
 def test_source_name():
     assert make_story(source="hackernews").source_name == "Hacker News"
     assert make_story(source="weird").source_name == "weird"
+
+
+def test_sections_order_and_names():
+    assert SECTIONS == [
+        ("ai", "ai", "الذكاء الاصطناعي"),
+        ("arabic", "arabic", "أخبار تقنية عربية"),
+        ("security", "security", "الأمن الرقمي"),
+        ("web", "web", "تطوير الويب"),
+        ("mobile", "mobile", "تطبيقات الجوال"),
+        ("hardware", "hardware", "الأجهزة والعتاد"),
+        ("devops", "devops", "السحابة والبنية التحتية"),
+        ("data", "data", "البيانات"),
+        ("lang", "lang", "لغات البرمجة"),
+        ("startups", "startups", "الشركات الناشئة والأعمال"),
+        ("careers", "careers", "المسيرة المهنية"),
+        (None, "misc", "منوعات تقنية"),
+    ]
+
+
+def test_source_label_in_to_dict():
+    story = make_story(source="rss", source_label="BleepingComputer")
+    assert story.to_dict()["source_label"] == "BleepingComputer"
+    assert make_story().to_dict()["source_label"] == ""
+
+
+def test_from_dict_without_source_label():
+    data = make_story(source="rss", source_label="BleepingComputer").to_dict()
+    del data["source_label"]
+    story = Story.from_dict(data)
+    assert story.source_label == ""
+
+
+def test_source_name_prefers_source_label():
+    labelled = make_story(source="rss", source_label="BleepingComputer")
+    assert labelled.source_name == "BleepingComputer"
+    assert make_story(source="rss").source_name == "RSS"

@@ -19,12 +19,16 @@ SOURCE_NAMES: dict[str, str] = {
 
 SECTIONS: list[tuple[str, str, str]] = [
     ("ai", "ai", "الذكاء الاصطناعي"),
+    ("arabic", "arabic", "أخبار تقنية عربية"),
     ("security", "security", "الأمن الرقمي"),
     ("web", "web", "تطوير الويب"),
     ("mobile", "mobile", "تطبيقات الجوال"),
+    ("hardware", "hardware", "الأجهزة والعتاد"),
     ("devops", "devops", "السحابة والبنية التحتية"),
     ("data", "data", "البيانات"),
     ("lang", "lang", "لغات البرمجة"),
+    ("startups", "startups", "الشركات الناشئة والأعمال"),
+    ("careers", "careers", "المسيرة المهنية"),
     (None, "misc", "منوعات تقنية"),
 ]
 
@@ -45,9 +49,12 @@ class Story:
     trajectory: str
     confidence: float
     velocity: float
+    source_label: str = ""
 
     @property
     def source_name(self) -> str:
+        if self.source_label:
+            return self.source_label
         return SOURCE_NAMES.get(self.source, self.source)
 
     def to_dict(self) -> dict:
@@ -56,6 +63,7 @@ class Story:
             "title": self.title,
             "summary": self.summary,
             "source": self.source,
+            "source_label": self.source_label,
             "section": self.section,
             "score": self.score,
             "raw_score": self.raw_score,

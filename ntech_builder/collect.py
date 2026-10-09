@@ -1,10 +1,11 @@
-"""Fetch items from Trend Radar sources, or load them from a JSON dump."""
+"""Fetch items from Trend Radar sources and NTech feeds, or load from a JSON dump."""
 
 import json
 from pathlib import Path
 
 from trend_radar.core import TrendRadar
 from trend_radar.models import IntelItem
+from trend_radar.sources.rss import RSSSource
 
 from ntech_builder.config import Config
 
@@ -17,7 +18,25 @@ def collect(cfg: Config) -> tuple[list[IntelItem], list[str]]:
         save=False,
         translate=False,
     )
-    return snapshot.items, list(snapshot.errors)
+    items = list(snapshot.items)
+    errors = list(snapshot.errors)
+
+    if cfg.feeds:
+        try:
+            rss = RSSSource(feeds={feed.name: feed.url for feed in cfg.feeds})
+            feed_items = rss.fetch(
+                limit=len(cfg.feeds) * cfg.limit_per_feed,
+                per_feed_limit=cfg.limit_per_feed,
+            )
+        except Exception as exc:  # noqa: BLE001 — a dead feeds tier must not kill the build
+            errors.append(f"feeds: {exc}")
+        else:
+            langs = {feed.name: feed.lang for feed in cfg.feeds}
+            for item in feed_items:
+                item.extra["lang"] = langs.get(item.extra.get("feed"), "en")
+            items.extend(feed_items)
+
+    return items, errors
 
 
 def load_offline(path: Path) -> list[IntelItem]:

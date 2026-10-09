@@ -4,9 +4,30 @@ from pathlib import Path
 
 import pytest
 
-from ntech_builder.config import Config, ConfigError, load_config
+from ntech_builder.config import Config, ConfigError, Feed, load_config
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+
+DEFAULT_FEEDS = [
+    ("Hacker News Front Page", "https://hnrss.org/frontpage"),
+    ("TechCrunch", "https://techcrunch.com/feed/"),
+    ("The Verge", "https://www.theverge.com/rss/index.xml"),
+    ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/index"),
+    ("MIT Technology Review", "https://www.technologyreview.com/feed/"),
+    ("OpenAI Blog", "https://openai.com/blog/rss.xml"),
+    ("Google AI Blog", "https://blog.google/technology/ai/rss/"),
+    ("Hugging Face Blog", "https://huggingface.co/blog/feed.xml"),
+    ("BleepingComputer", "https://www.bleepingcomputer.com/feed/"),
+    ("The Hacker News", "https://feeds.feedburner.com/TheHackersNews"),
+    ("Krebs on Security", "https://krebsonsecurity.com/feed/"),
+    ("Android Authority", "https://www.androidauthority.com/feed/"),
+    ("9to5Mac", "https://9to5mac.com/feed/"),
+    ("AWS News Blog", "https://aws.amazon.com/blogs/aws/feed/"),
+    ("The Cloudflare Blog", "https://blog.cloudflare.com/rss/"),
+    ("The GitHub Blog", "https://github.blog/feed/"),
+    ("InfoQ", "https://www.infoq.com/feed/"),
+    ("البوابة العربية للأخبار التقنية", "https://aitnews.com/feed/"),
+]
 
 
 def test_load_default_config():
@@ -15,6 +36,101 @@ def test_load_default_config():
     assert cfg.min_score == 20
     assert cfg.max_age_hours == 72
     assert cfg.min_items == 25
+    assert cfg.limit_per_feed == 8
+
+
+def test_default_sources_exclude_rss():
+    assert "rss" not in Config().sources
+    assert "rss" not in load_config(REPO_ROOT / "ntech.yaml").sources
+
+
+def test_default_feeds_exactly_expected():
+    feeds = Config().feeds
+    assert [(feed.name, feed.url) for feed in feeds] == DEFAULT_FEEDS
+    assert all(feed.lang == "en" for feed in feeds[:-1])
+    assert feeds[-1].lang == "ar"
+
+
+def test_yaml_feeds_match_defaults():
+    assert load_config(REPO_ROOT / "ntech.yaml").feeds == Config().feeds
+
+
+def test_feeds_loaded_from_config(tmp_path):
+    path = tmp_path / "config.yaml"
+    path.write_text(
+        "feeds:\n"
+        "  - name: Example\n"
+        "    url: https://example.com/rss\n"
+        "    lang: ar\n"
+        "  - name: Other\n"
+        "    url: http://other.example/feed\n",
+        encoding="utf-8",
+    )
+    cfg = load_config(path)
+    assert cfg.feeds == [
+        Feed(name="Example", url="https://example.com/rss", lang="ar"),
+        Feed(name="Other", url="http://other.example/feed", lang="en"),
+    ]
+
+
+def test_feeds_must_be_list(tmp_path):
+    path = tmp_path / "config.yaml"
+    path.write_text("feeds: nope\n", encoding="utf-8")
+    with pytest.raises(ConfigError) as exc_info:
+        load_config(path)
+    assert "feeds" in str(exc_info.value)
+
+
+def test_feed_entry_must_be_mapping(tmp_path):
+    path = tmp_path / "config.yaml"
+    path.write_text("feeds: [nope]\n", encoding="utf-8")
+    with pytest.raises(ConfigError) as exc_info:
+        load_config(path)
+    assert "feeds[0]" in str(exc_info.value)
+
+
+def test_feed_bad_name_names_key(tmp_path):
+    path = tmp_path / "config.yaml"
+    path.write_text("feeds:\n  - url: https://example.com/rss\n", encoding="utf-8")
+    with pytest.raises(ConfigError) as exc_info:
+        load_config(path)
+    assert "feeds[0].name" in str(exc_info.value)
+
+
+def test_feed_bad_url_names_key(tmp_path):
+    path = tmp_path / "config.yaml"
+    path.write_text(
+        "feeds:\n  - name: X\n    url: ftp://example.com/rss\n", encoding="utf-8"
+    )
+    with pytest.raises(ConfigError) as exc_info:
+        load_config(path)
+    assert "feeds[0].url" in str(exc_info.value)
+
+
+def test_feed_later_entry_bad_url_names_index(tmp_path):
+    path = tmp_path / "config.yaml"
+    path.write_text(
+        "feeds:\n"
+        "  - name: Good\n"
+        "    url: https://good.example/rss\n"
+        "  - name: Bad\n"
+        "    url: notaurl\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ConfigError) as exc_info:
+        load_config(path)
+    assert "feeds[1].url" in str(exc_info.value)
+
+
+def test_feed_bad_lang_names_key(tmp_path):
+    path = tmp_path / "config.yaml"
+    path.write_text(
+        "feeds:\n  - name: X\n    url: https://example.com/rss\n    lang: fr\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ConfigError) as exc_info:
+        load_config(path)
+    assert "feeds[0].lang" in str(exc_info.value)
 
 
 def test_source_weights_default():

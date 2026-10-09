@@ -183,6 +183,22 @@ def test_mixed_language_story(tmp_path, issue):
     assert '<span lang="en" dir="ltr">Plain English summary text</span>' in html
 
 
+def test_source_label_shown_on_cards(tmp_path, issue):
+    section = issue.sections[0]
+    story = synthetic_story(
+        "https://example.com/feed", "عنوان من تغذية خارجية", section.slug
+    )
+    story.source_label = "BleepingComputer"
+    section.stories.insert(0, story)
+    issue.seconds.insert(0, story)
+    out = tmp_path / "site"
+    render_site(out, issue, [], Config(), {})
+    html = (out / "index.html").read_text(encoding="utf-8")
+    assert "عبر BleepingComputer" in html
+    section_html = (out / "sections" / f"{section.slug}.html").read_text(encoding="utf-8")
+    assert "عبر BleepingComputer" in section_html
+
+
 def test_atomic_on_failure(tmp_path, monkeypatch, issue):
     out = tmp_path / "site"
     out.mkdir()

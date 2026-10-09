@@ -3,8 +3,10 @@
 import json
 import shutil
 from pathlib import Path
+from typing import ClassVar
 
 from conftest import FIXTURES_DIR, make_item
+from trend_radar.models import SourceType
 
 from ntech_builder import cli
 from ntech_builder.issue import Issue
@@ -252,3 +254,73 @@ def _all_stories(issue: dict) -> list[dict]:
     for section in issue["sections"]:
         stories.extend(section["stories"])
     return stories
+
+
+def test_native_arabic_items_skip_translation(tmp_path, monkeypatch):
+    class SpyTranslator:
+        seen_urls: ClassVar[list[str]] = []
+
+        def __init__(self, target=None, cache_path=None):
+            pass
+
+        def translate_items(self, items):
+            SpyTranslator.seen_urls = [item.url for item in items]
+            for item in items:
+                item.extra["original_title"] = item.title
+                item.title = f"مترجم {item.title}"
+            return items
+
+    arabic = make_item(
+        source=SourceType.RSS,
+        title="خبر عربي تقني جديد",
+        url="https://aitnews.example/1",
+        extra={"lang": "ar", "feed": "البوابة العربية للأخبار التقنية"},
+    )
+    fixture_items = cli.load_offline(Path(FIXTURE))
+    monkeypatch.setattr(cli, "Translator", SpyTranslator)
+    monkeypatch.setattr(cli, "collect", lambda cfg: (fixture_items + [arabic], []))
+    config = tmp_path / "config.yaml"
+    config.write_text(
+        "filters:\n  spam_patterns: []\n  github_repo_spam: []\n", encoding="utf-8"
+    )
+    data, out = tmp_path / "data", tmp_path / "site"
+
+    code = cli.main([
+        "build",
+        "--config",
+        str(config),
+        "--now",
+        NOW_BUILD,
+        "--data",
+        str(data),
+        "--out",
+        str(out),
+    ])
+
+    assert code == 0
+    assert arabic.url not in SpyTranslator.seen_urls
+    issue = json.loads((data / "current.json").read_text(encoding="utf-8"))
+    story = next(s for s in _all_stories(issue) if s["url"] == arabic.url)
+    assert story["title"] == "خبر عربي تقني جديد"
+    assert story["section"] == "arabic"
+    assert story["translated"] is True
+    assert story["source_label"] == "البوابة العربية للأخبار التقنية"
+
+
+def test_restore_name_titles_keeps_repo_and_product_names():
+    from trend_radar.models import SourceType
+
+    from tests.conftest import make_item
+
+    items = [
+        make_item(title="owner/repo", source=SourceType.GITHUB),
+        make_item(title="Voicera", source=SourceType.PRODUCTHUNT),
+        make_item(title="A story", source=SourceType.HACKERNEWS),
+    ]
+    for item in items:
+        item.extra["original_title"] = item.title
+        item.title = f"مترجم {item.title}"
+
+    cli.restore_name_titles(items)
+
+    assert [item.title for item in items] == ["owner/repo", "Voicera", "مترجم A story"]

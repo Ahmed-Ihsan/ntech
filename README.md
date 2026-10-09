@@ -51,8 +51,10 @@ python -m venv .venv
 | `site.title` | `NTech` | اسم المجلة كما يظهر في العنوان وRSS |
 | `site.base_url` | `""` | العنوان الأساسي للموقع (يُستخدم في الروابط المطلقة وRSS) |
 | `site.timezone` | `Asia/Riyadh` | المنطقة الزمنية التي يُحدَّد بها تاريخ العدد ومنتصف الليل |
-| `build.sources` | `github, hackernews, reddit, arxiv, producthunt, rss, devto, lobsters, medium, youtube` | قائمة المصادر التي تُجمع منها العناصر |
+| `build.sources` | `github, hackernews, reddit, arxiv, producthunt, devto, lobsters, medium, youtube` | قائمة المصادر التي تُجمع منها العناصر |
 | `build.limit_per_source` | `30` | أقصى عدد عناصر تُجمع من كل مصدر |
+| `build.limit_per_feed` | `8` | أقصى عدد عناصر تُجمع من كل تغذية RSS من قائمة `feeds` |
+| `feeds` | 18 تغذية (انظر `ntech.yaml`) | قائمة تغذيات RSS تملكها المجلة، كل عنصر فيها `{name, url, lang?}` و`lang` الافتراضي `en` ولا يقبل إلا `en` أو `ar` |
 | `build.min_items` | `25` | الحد الأدنى للعناصر بعد الفلترة؛ أقل منه يُجهض البناء (رمز الخروج 1) |
 | `build.translate` | `true` | ترجمة العناوين والملخصات إلى العربية (مع تخزين مؤقت في `data/`) |
 | `filters.min_score` | `20` | الحد الأدنى للنتيجة التحريرية (مئين العنصر داخل مصدره × وزن المصدر) |

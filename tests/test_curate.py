@@ -156,6 +156,47 @@ def test_assign_section_uses_original_text():
     assert assign_section(item) == "security"
 
 
+def test_native_arabic_goes_to_arabic_section():
+    item = make_item(title="خبر تقني عربي", extra={"lang": "ar"})
+    assert assign_section(item) == "arabic"
+
+
+def test_section_examples():
+    cases = [
+        ("Why isn't the industry freaking out about DeepSeek 4.1 Flash", "ai"),
+        ("Why are coding agents so dumb?", "ai"),
+        ("Our $445M Series D", "startups"),
+        ("The parts of a job search we don't see", "careers"),
+        ("New ransomware gang targets hospitals", "security"),
+        ("Thailand said hello", "misc"),
+    ]
+    for title, expected in cases:
+        assert assign_section(make_item(title=title)) == expected, title
+
+
+def test_hardware_from_description_keywords():
+    item = make_item(
+        title="PC shipments fell 20.1 percent",
+        description="Intel and AMD chips shipments declined again",
+    )
+    assert assign_section(item) == "hardware"
+
+
+def test_arabic_phrase_in_translated_title():
+    item = make_item(
+        title="تقرير: اختراق كبير يستهدف مستشفيات",
+        extra={
+            "original_title": "A plain report about an incident",
+            "original_description": "Something happened at a company today",
+        },
+    )
+    assert assign_section(item) == "security"
+
+
+def test_plural_token_matches():
+    assert assign_section(make_item(title="Chips and laptops sales")) == "hardware"
+
+
 def test_clean_summary():
     assert clean_summary("<p>Hello <b>world</b></p>") == "Hello world"
     text = " ".join(["word"] * 60)

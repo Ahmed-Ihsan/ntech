@@ -4,16 +4,14 @@ import re
 from datetime import datetime, timedelta
 from urllib.parse import urlparse
 
-from trend_radar.core import TrendRadar
 from trend_radar.dedup import DedupEngine
 from trend_radar.models import IntelItem, SourceType
 from trend_radar.normalization import enrich_with_normalized
 
 from ntech_builder.config import Config
 from ntech_builder.history import History
+from ntech_builder.keywords import SECTION_KEYWORDS, SECTION_PHRASES
 from ntech_builder.models import SECTIONS
-
-TOPIC_KEYWORDS = TrendRadar.TOPIC_KEYWORDS
 
 _TOKEN_RE = re.compile(r"[a-z0-9+#.-]+")
 _TAG_RE = re.compile(r"<[^>]+>")
@@ -38,16 +36,38 @@ def is_arabic(text: str) -> bool:
     return arabic * 2 > len(letters)
 
 
+def _keyword_hits(keywords: set[str], tokens: set[str]) -> int:
+    return sum(
+        1
+        for keyword in keywords
+        if keyword in tokens or keyword + "s" in tokens or keyword + "es" in tokens
+    )
+
+
+def _phrase_hits(phrases: list[str], english_text: str, raw_text: str) -> int:
+    return sum(
+        1 for phrase in phrases if phrase in (english_text if phrase.isascii() else raw_text)
+    )
+
+
 def assign_section(item: IntelItem) -> str:
-    title = str(item.extra.get("original_title") or item.title)
-    description = str(item.extra.get("original_description") or item.description)
-    text = f"{title} {description} {' '.join(item.tags)}".lower()
-    tokens = set(_TOKEN_RE.findall(text))
+    if item.extra.get("lang") == "ar":
+        return "arabic"
+    original_title = str(item.extra.get("original_title") or item.title)
+    original_description = str(item.extra.get("original_description") or item.description)
+    english_text = " ".join(
+        f"{original_title} {original_description} {' '.join(item.tags)}".split()
+    ).lower()
+    tokens = set(_TOKEN_RE.findall(english_text))
+    raw_text = " ".join(
+        f"{item.title} {item.description} {original_title} {original_description}".split()
+    )
     best_slug, best_count = "misc", 0
     for topic, slug, _name in SECTIONS:
         if topic is None:
             continue
-        count = sum(1 for keyword in TOPIC_KEYWORDS[topic] if keyword in tokens)
+        count = _keyword_hits(SECTION_KEYWORDS.get(topic, set()), tokens)
+        count += _phrase_hits(SECTION_PHRASES.get(topic, []), english_text, raw_text)
         if count > best_count:
             best_slug, best_count = slug, count
     return best_slug

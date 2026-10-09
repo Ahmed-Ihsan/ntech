@@ -5,6 +5,7 @@ from datetime import date, datetime, timedelta, timezone
 
 import pytest
 from conftest import make_item
+from trend_radar.models import SourceType
 
 from ntech_builder.config import Config
 from ntech_builder.curate import assign_section, clean_summary, curate, is_arabic
@@ -93,6 +94,33 @@ def test_to_story_fallbacks():
     assert story.change_pct is None
     assert story.trajectory == "new"
     assert story.section == assign_section(item)
+
+
+def test_to_story_sets_source_label_from_feed():
+    item = make_item(
+        source=SourceType.RSS,
+        title="Feed story",
+        extra={"feed": "BleepingComputer"},
+    )
+    item.extra["editorial_score"] = 50.0
+    story = to_story(item, History())
+    assert story.source_label == "BleepingComputer"
+    assert story.source_name == "BleepingComputer"
+
+
+def test_to_story_without_feed_label_falls_back():
+    item = make_item(title="Repo story")
+    item.extra["editorial_score"] = 50.0
+    story = to_story(item, History())
+    assert story.source_label == ""
+    assert story.source_name == "GitHub"
+
+
+def test_to_story_native_arabic_is_translated():
+    item = make_item(source=SourceType.RSS, title="Plain Latin title", extra={"lang": "ar"})
+    item.extra["editorial_score"] = 50.0
+    story = to_story(item, History())
+    assert story.translated is True
 
 
 def test_slots_unique(fixture_items):

@@ -3,9 +3,24 @@
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import urlparse
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import yaml
+
+
+class ConfigError(ValueError):
+    pass
+
+
+@dataclass
+class Feed:
+    """An RSS feed owned by NTech, as opposed to Trend Radar's source list."""
+
+    name: str
+    url: str
+    lang: str = "en"
+
 
 _DEFAULT_SOURCES = [
     "github",
@@ -13,11 +28,36 @@ _DEFAULT_SOURCES = [
     "reddit",
     "arxiv",
     "producthunt",
-    "rss",
     "devto",
     "lobsters",
     "medium",
     "youtube",
+]
+
+# RSS feeds owned by NTech; they replace Trend Radar's built-in RSS list.
+_DEFAULT_FEEDS = [
+    Feed(name="Hacker News Front Page", url="https://hnrss.org/frontpage"),
+    Feed(name="TechCrunch", url="https://techcrunch.com/feed/"),
+    Feed(name="The Verge", url="https://www.theverge.com/rss/index.xml"),
+    Feed(name="Ars Technica", url="https://feeds.arstechnica.com/arstechnica/index"),
+    Feed(name="MIT Technology Review", url="https://www.technologyreview.com/feed/"),
+    Feed(name="OpenAI Blog", url="https://openai.com/blog/rss.xml"),
+    Feed(name="Google AI Blog", url="https://blog.google/technology/ai/rss/"),
+    Feed(name="Hugging Face Blog", url="https://huggingface.co/blog/feed.xml"),
+    Feed(name="BleepingComputer", url="https://www.bleepingcomputer.com/feed/"),
+    Feed(name="The Hacker News", url="https://feeds.feedburner.com/TheHackersNews"),
+    Feed(name="Krebs on Security", url="https://krebsonsecurity.com/feed/"),
+    Feed(name="Android Authority", url="https://www.androidauthority.com/feed/"),
+    Feed(name="9to5Mac", url="https://9to5mac.com/feed/"),
+    Feed(name="AWS News Blog", url="https://aws.amazon.com/blogs/aws/feed/"),
+    Feed(name="The Cloudflare Blog", url="https://blog.cloudflare.com/rss/"),
+    Feed(name="The GitHub Blog", url="https://github.blog/feed/"),
+    Feed(name="InfoQ", url="https://www.infoq.com/feed/"),
+    Feed(
+        name="البوابة العربية للأخبار التقنية",
+        url="https://aitnews.com/feed/",
+        lang="ar",
+    ),
 ]
 
 # Applied to every item's title/description/URL (originals included).  The crack
@@ -65,10 +105,6 @@ _DEFAULT_GITHUB_REPO_SPAM = [
 ]
 
 
-class ConfigError(ValueError):
-    pass
-
-
 @dataclass
 class Config:
     title: str = "NTech"
@@ -76,6 +112,8 @@ class Config:
     timezone: str = "Asia/Riyadh"
     sources: list[str] = field(default_factory=lambda: list(_DEFAULT_SOURCES))
     limit_per_source: int = 30
+    limit_per_feed: int = 8
+    feeds: list[Feed] = field(default_factory=lambda: list(_DEFAULT_FEEDS))
     min_items: int = 25
     translate: bool = True
     min_score: float = 20.0
@@ -157,6 +195,33 @@ def _section(raw: dict, name: str) -> dict:
     return value
 
 
+def _feeds(raw: dict, key: str, dotted: str, default: list[Feed]) -> list[Feed]:
+    value = raw.get(key)
+    if value is None:
+        return [Feed(feed.name, feed.url, feed.lang) for feed in default]
+    if not isinstance(value, list):
+        raise ConfigError(f"{dotted} must be a list of feeds")
+    feeds: list[Feed] = []
+    for index, entry in enumerate(value):
+        prefix = f"{dotted}[{index}]"
+        if not isinstance(entry, dict):
+            raise ConfigError(f"{prefix} must be a mapping")
+        name = entry.get("name")
+        if not isinstance(name, str) or not name.strip():
+            raise ConfigError(f"{prefix}.name must be a non-empty string")
+        url = entry.get("url")
+        parsed = urlparse(url) if isinstance(url, str) else None
+        if parsed is None or parsed.scheme not in ("http", "https") or not parsed.netloc:
+            raise ConfigError(f"{prefix}.url must be an http(s) URL")
+        lang = entry.get("lang")
+        if lang is None:
+            lang = "en"
+        if lang not in ("en", "ar"):
+            raise ConfigError(f"{prefix}.lang must be 'en' or 'ar'")
+        feeds.append(Feed(name=name, url=url, lang=lang))
+    return feeds
+
+
 def load_config(path: Path) -> Config:
     try:
         raw = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -201,6 +266,8 @@ def load_config(path: Path) -> Config:
         timezone=timezone,
         sources=_string_list(build, "sources", "build.sources", _DEFAULT_SOURCES),
         limit_per_source=_integer(build, "limit_per_source", "build.limit_per_source", 30),
+        limit_per_feed=_integer(build, "limit_per_feed", "build.limit_per_feed", 8),
+        feeds=_feeds(raw, "feeds", "feeds", _DEFAULT_FEEDS),
         min_items=_integer(build, "min_items", "build.min_items", 25),
         translate=_boolean(build, "translate", "build.translate", True),
         min_score=_number(filters, "min_score", "filters.min_score", 20.0),

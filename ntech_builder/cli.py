@@ -64,6 +64,20 @@ def _parse_now(raw: str | None) -> datetime | None:
     return parsed if parsed.tzinfo is not None else None
 
 
+# Titles from these sources are names (a repository, a product), not sentences;
+# machine translation mangles them, so only their descriptions are translated.
+NAME_TITLE_SOURCES = frozenset({SourceType.GITHUB, SourceType.PRODUCTHUNT})
+
+
+def restore_name_titles(items: list) -> None:
+    for item in items:
+        if item.source not in NAME_TITLE_SOURCES:
+            continue
+        original = str(item.extra.get("original_title") or item.title)
+        item.title = original
+        item.extra["original_title"] = original
+
+
 def _render_or_abort(out: Path, current: Issue, archive: list[Issue], cfg, pdfs) -> bool:
     try:
         render_site(out, current, archive, cfg, pdfs)
@@ -102,15 +116,11 @@ def _build(args: argparse.Namespace) -> int:
         if cfg.translate:
             data_dir.mkdir(parents=True, exist_ok=True)
             translator = Translator(target="ar", cache_path=data_dir / TRANSLATIONS_CACHE)
-            items = translator.translate_items(items)
-            for item in items:
-                if item.source is not SourceType.GITHUB:
-                    continue
-                # A repository name is an identifier ("owner/repo"); machine
-                # translation mangles it, so only its description is translated.
-                original = str(item.extra.get("original_title") or item.title)
-                item.title = original
-                item.extra["original_title"] = original
+            # Native Arabic feed items are already in the magazine language.
+            native_arabic = [item for item in items if item.extra.get("lang") == "ar"]
+            translatable = [item for item in items if item.extra.get("lang") != "ar"]
+            items = translator.translate_items(translatable) + native_arabic
+            restore_name_titles(items)
 
     history = History.load(data_dir / "history.json")
     for item in items:
