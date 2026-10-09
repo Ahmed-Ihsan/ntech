@@ -1,0 +1,15 @@
+site:
+  title: NTech
+  base_url: ""
+  timezone: Asia/Riyadh
+build:
+  sources: [github, hackernews, reddit, arxiv, producthunt, rss, devto, lobsters, medium, youtube]
+  limit_per_source: 30
+  min_items: 25
+  translate: true
+filters:
+  min_score: 20
+  max_age_hours: 72
+  blocklist:
+    words: []
+    domains: []

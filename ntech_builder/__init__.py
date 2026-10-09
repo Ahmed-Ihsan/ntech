@@ -1,0 +1,1 @@
+"""NTech magazine builder."""

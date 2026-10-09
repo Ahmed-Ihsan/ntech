@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ntech-builder"
+version = "0.1.0"
+description = "Builder for the NTech Arabic tech magazine"
+requires-python = ">=3.11"
+dependencies = [
+    "jinja2>=3.1",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "ruff",
+]
+
+[project.scripts]
+ntech = "ntech_builder.cli:main"
+
+[tool.setuptools]
+packages = ["ntech_builder"]
+
+[tool.setuptools.package-data]
+ntech_builder = ["templates/**", "static/**"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
