@@ -200,7 +200,7 @@ Template rules (port of `magazine/index.html`; keep its classes so the CSS appli
 **Files:** Create `ntech_builder/collect.py`, `ntech_builder/pdf.py`, `ntech_builder/cli.py`; Test `tests/test_cli.py`
 
 **Interfaces:**
-- Consumes: everything above; `TrendRadar(use_cache=True).fetch_all(sources: list[str], limit: int) -> TrendSnapshot` (`.items`, `.errors`); `Translator(target="ar", cache_path=data_dir / "translations_ar.json").translate_items(items)`.
+- Consumes: everything above; `TrendRadar(use_cache=True).collect(sources=..., limit=..., save=False, translate=False) -> TrendSnapshot` (note: `fetch_all` used in trend-radar's CLI does not exist) (`.items`, `.errors`); `Translator(target="ar", cache_path=data_dir / "translations_ar.json").translate_items(items)`.
 - Produces:
   - `collect(cfg: Config) -> tuple[list[IntelItem], list[str]]` (items, error strings).
   - `load_offline(path: Path) -> list[IntelItem]` via `IntelItem.from_dict`.
