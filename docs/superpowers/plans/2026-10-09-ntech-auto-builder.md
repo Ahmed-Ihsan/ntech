@@ -12,6 +12,8 @@
 
 **Spec:** `docs/superpowers/specs/2026-10-09-ntech-auto-builder-design.md`
 
+**Ranking calibration (found while capturing the fixture):** `trend_radar.normalization` scores are not comparable across sources (YouTube ≈ 96–100 always, GitHub ≈ 54, RSS/Medium constant 50). Task 3 therefore ranks by an *editorial score*: the item's percentile rank within its own source in this batch (0–100, ties share the average rank; a source with a single item gets 100), multiplied by `Config.source_weights.get(source, 1.0)`. Defaults: `{"youtube": 0.7}`. `Story.score` holds this editorial score; `min_score` applies to it.
+
 ## Global Constraints
 
 - Do not modify anything under `trend-radar-main/` (submodule) or `magazine/` (reference template).
@@ -142,11 +144,11 @@ filters:
 - Produces:
   - `to_story(item: IntelItem, history: History) -> Story` — `translated = is_arabic(item.title)`; summary via `clean_summary(item.description)`; momentum fields from `momentum(history.points(item.url))`; `first_seen` from history (fallback `item.fetched_at`).
   - `assemble(items: list[IntelItem], history: History, number: int, today: date, now: datetime) -> Issue` — slot rules (each story used in at most one of breaking/lead/seconds/feature/most_engaged/dev_blogs; `latest`, `radar` and `sections` may repeat):
-    - breaking: first with `trajectory == "viral"` and `confidence >= 0.6`, else None.
+    - breaking: first with `trajectory == "viral"`, `confidence >= 0.6` and `change_pct >= 50` (relative growth, because `classify_trajectory` uses absolute thresholds that YouTube view counts always exceed), else None.
     - lead: highest score with `translated` and non-empty summary; None if none.
     - seconds: next 3 by score, each from a different section than each other and than the lead.
     - latest: 5 most recent `first_seen`.
-    - radar: top 5 by `velocity` among stories with `len(spark) >= 3`; fill with highest score if fewer.
+    - radar: top 5 by `change_pct` among stories with `len(spark) >= 3` and `change_pct is not None`; fill with highest score if fewer.
     - feature: highest-scored `arxiv` or `github` story with summary ≥ 120 chars.
     - most_engaged: next 5 by score.
     - dev_blogs: top 4 from `devto`, `medium`, `lobsters`.
