@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}الأرشيف | {{ cfg.title }}{% endblock %}
+
+{% block content %}
+<section class="section" aria-labelledby="archive-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="archive-h">أرشيف الأعداد</h2>
+    </div>
+    {% if archive %}
+    <ul class="cat-list">
+      {% for archived in archive %}
+      <li>
+        <a href="{{ root }}issues/{{ archived.date.isoformat() }}/index.html">العدد {{ archived.number }} — {{ archived.date | ar_date }}</a>
+        {% if archived.date in pdfs %}<a href="{{ pdfs[archived.date] }}" download>تحميل PDF</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>لا توجد أعداد مؤرشفة بعد.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

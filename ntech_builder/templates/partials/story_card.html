@@ -1,0 +1,30 @@
+{% macro ltr_text(text) -%}
+{%- if text is arabic -%}{{ text }}{%- else -%}<span lang="en" dir="ltr">{{ text }}</span>{%- endif -%}
+{%- endmacro %}
+
+{% macro mo_span(story) -%}
+{%- if story.spark -%}
+{%- if story.change_pct is not none and story.change_pct < 0 -%}
+<span class="mo down" data-spark="{{ story.spark | join(',') }}">هابط {{ story.change_pct | abs | pct }}%</span>
+{%- else -%}
+<span class="mo up" data-spark="{{ story.spark | join(',') }}">صاعد {{ (story.change_pct or 0) | abs | pct }}%</span>
+{%- endif -%}
+{%- else -%}
+<span class="mo">جديد</span>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro card(story, variant, root) -%}
+<article class="story">
+  <figure class="ph{% if variant %} {{ variant }}{% endif %}" aria-hidden="true"></figure>
+  <div class="meta">
+    <a class="cat" href="{{ root }}sections/{{ story.section }}.html">{{ section_names.get(story.section, story.section) }}</a>
+    <span>عبر {{ story.source_name }}</span>
+    {{ mo_span(story) }}
+  </div>
+  <h3><a href="{{ story.url }}" rel="noopener">{{ ltr_text(story.title) }}</a></h3>
+  {%- if story.summary %}
+  <p>{{ ltr_text(story.summary) }}</p>
+  {%- endif %}
+</article>
+{%- endmacro %}

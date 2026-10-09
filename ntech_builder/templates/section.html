@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "partials/story_card.html" import card %}
+
+{% block title %}{{ section.name }} | {{ cfg.title }}{% endblock %}
+
+{% block content %}
+<section class="section" aria-labelledby="section-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="section-h">{{ section.name }}</h2>
+    </div>
+    <div class="seconds">
+      {% for story in section.stories %}
+      {{ card(story, '', root) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

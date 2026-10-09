@@ -8,3 +8,4 @@ __pycache__/
 *.egg-info/
 trend-radar-main.zip
 .claude/
+.superpowers/

@@ -1,0 +1,23 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <span class="brand-mark">{{ cfg.title }}</span>
+        <p class="footer-about">مجلة مستقلة تتابع ما يصعد في عالم التقنية بالعربية، للمطورين ومن يصنعون القرار التقني.</p>
+      </div>
+      <div>
+        <h3>الأقسام</h3>
+        <ul>{% for nav_section in nav_sections %}<li><a href="{{ root }}sections/{{ nav_section.slug }}.html">{{ nav_section.name }}</a></li>{% endfor %}</ul>
+      </div>
+      <div>
+        <h3>المجلة</h3>
+        <ul><li><a href="{{ root }}archive.html">أرشيف الأعداد</a></li></ul>
+      </div>
+      <div>
+        <h3>تابعنا</h3>
+        <ul><li><a href="{{ root }}feed.xml">RSS</a></li></ul>
+      </div>
+    </div>
+    <p class="legal">© {{ year }} {{ cfg.title }}.</p>
+  </div>
+</footer>

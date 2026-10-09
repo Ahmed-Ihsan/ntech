@@ -1,0 +1,237 @@
+"""Tests for ntech_builder.render and ntech_builder.feed."""
+
+from datetime import date, datetime, timedelta, timezone
+from html.parser import HTMLParser
+from xml.etree import ElementTree as ET
+
+import jinja2
+import pytest
+from trend_radar.models import IntelItem
+
+from ntech_builder.config import Config
+from ntech_builder.curate import curate
+from ntech_builder.feed import build_feed
+from ntech_builder.history import History
+from ntech_builder.issue import assemble
+from ntech_builder.models import Issue, Story
+from ntech_builder.render import render_site
+
+RIYADH = timezone(timedelta(hours=3))
+NOW = datetime(2026, 10, 9, 12, 0, tzinfo=RIYADH)
+TODAY = date(2026, 10, 9)
+
+
+def build_issue(items: list[IntelItem]) -> Issue:
+    """Assemble an issue where a few items carry a 4-point history."""
+    history = History()
+    for offset, item in enumerate(items):
+        history.record(item.url, item.score, NOW)
+        if offset < 6:
+            history.record(item.url, max(1, item.score - 50), NOW - timedelta(hours=9))
+            history.record(item.url, max(1, item.score - 25), NOW - timedelta(hours=6))
+            history.record(item.url, max(1, item.score - 10), NOW - timedelta(hours=3))
+    kept, _drops = curate(items, Config(), history, NOW)
+    return assemble(kept, history, 41, TODAY, NOW)
+
+
+def synthetic_story(
+    url: str, title: str, section: str, translated: bool = True, summary: str = "وصف تجريبي للقصة"
+) -> Story:
+    return Story(
+        url=url,
+        title=title,
+        summary=summary,
+        source="github",
+        section=section,
+        score=50.0,
+        raw_score=50,
+        first_seen=NOW,
+        translated=translated,
+        spark=[],
+        change_pct=None,
+        trajectory="new",
+        confidence=0.0,
+        velocity=0.0,
+    )
+
+
+@pytest.fixture
+def issue(fixture_items):
+    return build_issue(fixture_items)
+
+
+@pytest.fixture
+def site(tmp_path, issue):
+    out = tmp_path / "site"
+    render_site(out, issue, [], Config(), {})
+    return out
+
+
+class LinkCollector(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "a":
+            return
+        href = dict(attrs).get("href", "")
+        if href.startswith("http"):
+            self.links.append(dict(attrs))
+
+
+def issue_urls(issue: Issue) -> set[str]:
+    urls = set()
+    for slot in (issue.breaking, issue.lead, issue.feature):
+        if slot:
+            urls.add(slot.url)
+    for story in issue.seconds + issue.latest + issue.radar + issue.most_engaged + issue.dev_blogs:
+        urls.add(story.url)
+    for section in issue.sections:
+        urls.update(story.url for story in section.stories)
+    return urls
+
+
+def test_writes_pages(site, issue):
+    assert (site / "index.html").is_file()
+    assert (site / "archive.html").is_file()
+    assert (site / "feed.xml").is_file()
+    assert (site / "static" / "styles.css").is_file()
+    assert (site / "static" / "app.js").is_file()
+    for section in issue.sections:
+        assert (site / "sections" / f"{section.slug}.html").is_file()
+
+
+def test_external_links_from_items(site, issue):
+    collector = LinkCollector()
+    collector.feed((site / "index.html").read_text(encoding="utf-8"))
+    assert collector.links
+    known = issue_urls(issue)
+    for attrs in collector.links:
+        assert attrs["href"] in known
+        assert "noopener" in attrs.get("rel", "")
+
+
+def test_escapes_titles(tmp_path, issue):
+    section = issue.sections[0]
+    issue.sections[0].stories.insert(
+        0, synthetic_story("https://example.com/xss", "<script>alert(1)</script>", section.slug)
+    )
+    out = tmp_path / "site"
+    render_site(out, issue, [], Config(), {})
+    html = (out / "index.html").read_text(encoding="utf-8")
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in html
+    assert "<script>alert" not in html
+
+
+def test_untranslated_marked_ltr(tmp_path, issue):
+    section = issue.sections[0]
+    issue.sections[0].stories.insert(
+        0,
+        synthetic_story("https://example.com/en", "Plain English Title", section.slug, translated=False),
+    )
+    out = tmp_path / "site"
+    render_site(out, issue, [], Config(), {})
+    html = (out / "index.html").read_text(encoding="utf-8")
+    assert '<span lang="en" dir="ltr">Plain English Title</span>' in html
+    section_html = (out / "sections" / f"{section.slug}.html").read_text(encoding="utf-8")
+    assert '<span lang="en" dir="ltr">Plain English Title</span>' in section_html
+
+
+def test_new_story_label(tmp_path, issue):
+    target = issue.sections[0].stories[0]
+    target.spark = []
+    target.change_pct = None
+    out = tmp_path / "site"
+    render_site(out, issue, [], Config(), {})
+    html = (out / "index.html").read_text(encoding="utf-8")
+    marker = f'href="{target.url}"'
+    pos = 0
+    cards = []
+    while True:
+        start = html.find(marker, pos)
+        if start == -1:
+            break
+        pos = start + 1
+        open_tag = html.rindex("<article", 0, start)
+        if "</article>" in html[open_tag:start]:
+            continue
+        end = html.index("</article>", start)
+        cards.append(html[open_tag : end + len("</article>")])
+    assert cards
+    card = cards[0]
+    assert '<span class="mo">جديد</span>' in card
+    assert "data-spark" not in card
+
+
+def test_mixed_language_story(tmp_path, issue):
+    section = issue.sections[0]
+    issue.sections[0].stories.insert(
+        0,
+        synthetic_story(
+            "https://example.com/mixed",
+            "عنوان عربي بالكامل",
+            section.slug,
+            summary="Plain English summary text",
+        ),
+    )
+    out = tmp_path / "site"
+    render_site(out, issue, [], Config(), {})
+    html = (out / "index.html").read_text(encoding="utf-8")
+    assert ">عنوان عربي بالكامل</a>" in html
+    assert '<span lang="en" dir="ltr">عنوان عربي بالكامل</span>' not in html
+    assert '<span lang="en" dir="ltr">Plain English summary text</span>' in html
+
+
+def test_atomic_on_failure(tmp_path, monkeypatch, issue):
+    out = tmp_path / "site"
+    out.mkdir()
+    (out / "index.html").write_text("OLD", encoding="utf-8")
+    original = jinja2.Environment.get_template
+
+    def failing(self, name, *args, **kwargs):
+        if name == "archive.html":
+            raise RuntimeError("boom")
+        return original(self, name, *args, **kwargs)
+
+    monkeypatch.setattr("jinja2.Environment.get_template", failing)
+    with pytest.raises(RuntimeError):
+        render_site(out, issue, [], Config(), {})
+    assert (out / "index.html").read_text(encoding="utf-8") == "OLD"
+    assert not (tmp_path / "site.tmp").exists()
+
+
+def test_feed_valid_xml(issue):
+    xml = build_feed(issue, Config())
+    root = ET.fromstring(xml)
+    assert root.tag == "rss"
+    assert root.find("channel/title").text == Config().title
+    assert root.find("channel/language").text == "ar"
+    expected = []
+    for section in issue.sections:
+        for story in section.stories:
+            if story.url not in expected:
+                expected.append(story.url)
+    items = root.findall("channel/item")
+    assert len(items) == len(expected)
+
+
+def test_relative_paths(site, issue):
+    slug = issue.sections[0].slug
+    index_html = (site / "index.html").read_text(encoding="utf-8")
+    section_html = (site / "sections" / f"{slug}.html").read_text(encoding="utf-8")
+    assert 'href="static/styles.css"' in index_html
+    assert 'href="../static/styles.css"' in section_html
+
+
+def test_archive_lists_issues_with_pdf(tmp_path, issue):
+    archived = assemble([], History(), 7, date(2026, 10, 8), NOW)
+    out = tmp_path / "site"
+    render_site(out, issue, [archived], Config(), {archived.date: "ntech-2026-10-08.pdf"})
+    archive_html = (out / "archive.html").read_text(encoding="utf-8")
+    assert "العدد 7" in archive_html
+    assert "لا توجد أعداد مؤرشفة بعد." not in archive_html
+    assert (out / "issues" / "2026-10-08" / "index.html").is_file()
+    issue_html = (out / "issues" / "2026-10-08" / "index.html").read_text(encoding="utf-8")
+    assert 'href="ntech-2026-10-08.pdf" download' in issue_html
+    assert 'href="../../static/styles.css"' in issue_html
