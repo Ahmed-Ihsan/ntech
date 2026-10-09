@@ -1,0 +1,201 @@
+"""Command-line interface: build the magazine or serve it locally."""
+
+import argparse
+import shutil
+import sys
+import time
+from collections import Counter
+from datetime import UTC, date, datetime
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zoneinfo import ZoneInfo
+
+from trend_radar.translate import Translator
+
+from ntech_builder.collect import collect, load_offline
+from ntech_builder.config import ConfigError, load_config
+from ntech_builder.curate import curate
+from ntech_builder.history import History
+from ntech_builder.issue import (
+    assemble,
+    freeze_if_needed,
+    issue_number,
+    load_archive,
+    save_current,
+)
+from ntech_builder.models import Issue
+from ntech_builder.pdf import make_pdf
+from ntech_builder.render import render_site
+
+TRANSLATIONS_CACHE = "translations_ar.json"
+
+
+def _carry_pdfs(old_out: Path, new_out: Path) -> None:
+    """render_site replaces the whole out dir, so its PDFs must be carried across renders."""
+    for pdf in sorted(old_out.glob("issues/*/ntech-*.pdf")):
+        destination = new_out / pdf.relative_to(old_out)
+        if not destination.exists():
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(pdf, destination)
+
+
+def _existing_pdfs(out: Path, archive: list[Issue]) -> dict[date, str]:
+    """Map archived issue dates to the PDFs already present in the previous out dir."""
+    pdfs: dict[date, str] = {}
+    for issue in archive:
+        name = f"ntech-{issue.date.isoformat()}.pdf"
+        if (out / "issues" / issue.date.isoformat() / name).exists():
+            pdfs[issue.date] = name
+    return pdfs
+
+
+def _parse_now(raw: str | None) -> datetime | None:
+    if raw is None:
+        return datetime.now(UTC)
+    try:
+        parsed = datetime.fromisoformat(raw)
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo is not None else None
+
+
+def _render_or_abort(out: Path, current: Issue, archive: list[Issue], cfg, pdfs) -> bool:
+    try:
+        render_site(out, current, archive, cfg, pdfs)
+    except Exception as exc:  # noqa: BLE001 — template/IO errors are arbitrary; report and keep the old site
+        print(f"تعذّر توليد الموقع: {exc}", file=sys.stderr)
+        return False
+    return True
+
+
+def _build(args: argparse.Namespace) -> int:
+    started = time.monotonic()
+    try:
+        cfg = load_config(Path(args.config))
+    except ConfigError as exc:
+        print(exc, file=sys.stderr)
+        return 2
+
+    now = _parse_now(args.now)
+    if now is None:
+        print(
+            "--now يحتاج تاريخًا ووقتًا مع المنطقة الزمنية، مثل 2026-10-09T12:00:00+03:00",
+            file=sys.stderr,
+        )
+        return 2
+
+    data_dir = Path(args.data)
+    out = Path(args.out)
+    today = now.astimezone(ZoneInfo(cfg.timezone)).date()
+
+    if args.offline:
+        items = load_offline(Path(args.offline))
+    else:
+        items, errors = collect(cfg)
+        for error in errors:
+            print(error, file=sys.stderr)
+        if cfg.translate:
+            data_dir.mkdir(parents=True, exist_ok=True)
+            translator = Translator(target="ar", cache_path=data_dir / TRANSLATIONS_CACHE)
+            items = translator.translate_items(items)
+
+    history = History.load(data_dir / "history.json")
+    for item in items:
+        history.record(item.url, item.score, now)
+
+    kept, drops = curate(items, cfg, history, now)
+    if len(kept) < cfg.min_items:
+        print(
+            f"عدد العناصر بعد الفلترة ({len(kept)}) أقل من الحد الأدنى ({cfg.min_items})."
+            " أُبقي الموقع السابق.",
+            file=sys.stderr,
+        )
+        return 1
+
+    freeze_if_needed(data_dir, today)
+    current = assemble(kept, history, issue_number(data_dir / "issues"), today, now)
+    archive = load_archive(data_dir / "issues")
+
+    pdfs = _existing_pdfs(out, archive)
+    with TemporaryDirectory(prefix="ntech-pdfs-") as stash_name:
+        stash = Path(stash_name)
+        if out.is_dir():
+            _carry_pdfs(out, stash)
+        if not _render_or_abort(out, current, archive, cfg, pdfs):
+            return 1
+        _carry_pdfs(stash, out)
+
+        produced = False
+        for issue in archive:
+            issue_dir = out / "issues" / issue.date.isoformat()
+            pdf_path = issue_dir / f"ntech-{issue.date.isoformat()}.pdf"
+            if pdf_path.exists():
+                continue
+            if make_pdf(issue_dir / "index.html", pdf_path):
+                pdfs[issue.date] = pdf_path.name
+                produced = True
+        if produced:
+            _carry_pdfs(out, stash)
+            if not _render_or_abort(out, current, archive, cfg, pdfs):
+                return 1
+            _carry_pdfs(stash, out)
+
+    history.prune(now)
+    data_dir.mkdir(parents=True, exist_ok=True)
+    history.save(data_dir / "history.json")
+    save_current(data_dir, current)
+
+    duration = time.monotonic() - started
+    per_source = Counter(item.source.value for item in items)
+    print(f"العدد {current.number} — {today.isoformat()}")
+    print(
+        f"العناصر ({len(items)}): "
+        + ", ".join(f"{name}: {count}" for name, count in sorted(per_source.items()))
+    )
+    print("المحذوف: " + ", ".join(f"{reason}: {count}" for reason, count in drops.items()))
+    print("الأقسام: " + ", ".join(f"{s.name}: {len(s.stories)}" for s in current.sections))
+    print(f"المدة: {duration:.1f} ثانية")
+    return 0
+
+
+def _serve(args: argparse.Namespace) -> int:
+    handler = partial(SimpleHTTPRequestHandler, directory=str(Path(args.out)))
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), handler)
+    print(f"عرض الموقع على http://localhost:{args.port}/")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+    return 0
+
+
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="ntech", description="بناء مجلة NTech التقنية")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    build = sub.add_parser("build", help="اجمع العناصر وابنِ الموقع")
+    build.add_argument("--config", default="ntech.yaml")
+    build.add_argument("--data", default="data")
+    build.add_argument("--out", default="site")
+    build.add_argument("--offline", metavar="FILE", help="ملف JSON بدل الجلب من الشبكة")
+    build.add_argument("--now", metavar="ISO", help="وقت البناء بصيغة ISO مع المنطقة الزمنية")
+    build.set_defaults(func=_build)
+
+    serve = sub.add_parser("serve", help="اعرض الموقع محليًا")
+    serve.add_argument("--out", default="site")
+    serve.add_argument("--port", type=int, default=8000)
+    serve.set_defaults(func=_serve)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _parser().parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
