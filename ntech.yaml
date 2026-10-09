@@ -13,3 +13,6 @@ filters:
   blocklist:
     words: []
     domains: []
+ranking:
+  source_weights:
+    youtube: 0.7

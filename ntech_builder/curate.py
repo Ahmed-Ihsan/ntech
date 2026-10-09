@@ -1,0 +1,142 @@
+"""Curate fetched items: filter, deduplicate, score and classify into sections."""
+
+import re
+from datetime import datetime, timedelta
+from urllib.parse import urlparse
+
+from trend_radar.core import TrendRadar
+from trend_radar.dedup import DedupEngine
+from trend_radar.models import IntelItem
+from trend_radar.normalization import enrich_with_normalized
+
+from ntech_builder.config import Config
+from ntech_builder.history import History
+from ntech_builder.models import SECTIONS
+
+TOPIC_KEYWORDS = TrendRadar.TOPIC_KEYWORDS
+
+_TOKEN_RE = re.compile(r"[a-z0-9+#.-]+")
+_TAG_RE = re.compile(r"<[^>]+>")
+_DROP_KEYS = ("bad_url", "blocked", "duplicate", "low_score", "too_old")
+
+
+def clean_summary(text: str, limit: int = 220) -> str:
+    collapsed = " ".join(_TAG_RE.sub(" ", text).split())
+    if len(collapsed) <= limit:
+        return collapsed
+    head = collapsed[:limit]
+    if " " in head:
+        head = head[: head.rindex(" ")]
+    return head.rstrip() + "…"
+
+
+def is_arabic(text: str) -> bool:
+    letters = [char for char in text if char.isalpha()]
+    if not letters:
+        return False
+    arabic = sum(1 for char in letters if "\u0600" <= char <= "\u06ff")
+    return arabic * 2 > len(letters)
+
+
+def assign_section(item: IntelItem) -> str:
+    title = str(item.extra.get("original_title") or item.title)
+    description = str(item.extra.get("original_description") or item.description)
+    text = f"{title} {description} {' '.join(item.tags)}".lower()
+    tokens = set(_TOKEN_RE.findall(text))
+    best_slug, best_count = "misc", 0
+    for topic, slug, _name in SECTIONS:
+        if topic is None:
+            continue
+        count = sum(1 for keyword in TOPIC_KEYWORDS[topic] if keyword in tokens)
+        if count > best_count:
+            best_slug, best_count = slug, count
+    return best_slug
+
+
+def _http_url(url: str) -> bool:
+    parsed = urlparse(url)
+    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
+
+
+def _blocked_word(item: IntelItem, words: list[str]) -> bool:
+    texts = [item.title, item.description]
+    for key in ("original_title", "original_description"):
+        value = item.extra.get(key)
+        if value:
+            texts.append(str(value))
+    for word in words:
+        pattern = re.compile(rf"(?<!\w){re.escape(word)}(?!\w)", re.IGNORECASE)
+        if any(pattern.search(text) for text in texts if text):
+            return True
+    return False
+
+
+def _blocked_domain(url: str, domains: list[str]) -> bool:
+    host = urlparse(url).hostname
+    if not host:
+        return False
+    host = host.lower()
+    return any(host == domain or host.endswith(f".{domain}") for domain in domains)
+
+
+def _editorial_scores(items: list[IntelItem], cfg: Config) -> None:
+    groups: dict[str, list[IntelItem]] = {}
+    for item in items:
+        groups.setdefault(item.source.value, []).append(item)
+    for source, group in groups.items():
+        weight = cfg.source_weights.get(source, 1.0)
+        if len(group) == 1:
+            group[0].extra["editorial_score"] = round(100.0 * weight, 1)
+            continue
+        ordered = sorted(group, key=lambda it: it.extra.get("normalized_score", 0))
+        total = len(ordered)
+        index = 0
+        while index < total:
+            last = index
+            value = ordered[index].extra.get("normalized_score", 0)
+            while last + 1 < total and ordered[last + 1].extra.get("normalized_score", 0) == value:
+                last += 1
+            percentile = ((index + last) / 2) / (total - 1) * 100
+            for position in range(index, last + 1):
+                ordered[position].extra["editorial_score"] = round(percentile * weight, 1)
+            index = last + 1
+
+
+def curate(
+    items: list[IntelItem],
+    cfg: Config,
+    history: History,
+    now: datetime,
+) -> tuple[list[IntelItem], dict[str, int]]:
+    drops = dict.fromkeys(_DROP_KEYS, 0)
+
+    kept: list[IntelItem] = []
+    for item in items:
+        if not _http_url(item.url):
+            drops["bad_url"] += 1
+        elif _blocked_word(item, cfg.block_words) or _blocked_domain(item.url, cfg.block_domains):
+            drops["blocked"] += 1
+        else:
+            kept.append(item)
+
+    unique, _groups = DedupEngine().deduplicate(kept)
+    drops["duplicate"] += len(kept) - len(unique)
+
+    enrich_with_normalized(unique)
+    _editorial_scores(unique, cfg)
+
+    survivors: list[IntelItem] = []
+    max_age = timedelta(hours=cfg.max_age_hours)
+    for item in unique:
+        if item.extra["editorial_score"] < cfg.min_score:
+            drops["low_score"] += 1
+            continue
+        seen = history.first_seen(item.url)
+        if now - (seen or now) > max_age:
+            drops["too_old"] += 1
+            continue
+        item.extra["section"] = assign_section(item)
+        survivors.append(item)
+
+    survivors.sort(key=lambda it: it.extra["editorial_score"], reverse=True)
+    return survivors, drops

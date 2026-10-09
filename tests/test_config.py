@@ -17,6 +17,11 @@ def test_load_default_config():
     assert cfg.min_items == 25
 
 
+def test_source_weights_default():
+    cfg = load_config(REPO_ROOT / "ntech.yaml")
+    assert cfg.source_weights == {"youtube": 0.7}
+
+
 def test_bad_config_names_key(tmp_path):
     path = tmp_path / "config.yaml"
     path.write_text("filters:\n  min_score: high\n", encoding="utf-8")

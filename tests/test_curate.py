@@ -1,0 +1,125 @@
+"""Tests for ntech_builder.curate."""
+
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from conftest import make_item
+from trend_radar.models import SourceType
+
+from ntech_builder.config import Config, load_config
+from ntech_builder.curate import assign_section, clean_summary, curate, is_arabic
+from ntech_builder.history import History
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+RIYADH = timezone(timedelta(hours=3))
+BASE = datetime(2026, 10, 9, 12, 0, tzinfo=RIYADH)
+
+DROP_KEYS = {"bad_url", "blocked", "duplicate", "low_score", "too_old"}
+
+
+def test_drops_non_http_urls():
+    cfg = Config(min_score=0)
+    items = [
+        make_item(url=""),
+        make_item(url="javascript:alert(1)"),
+        make_item(url="ftp://x"),
+        make_item(url="https://ok.example"),
+    ]
+    kept, drops = curate(items, cfg, History(), BASE)
+    assert drops["bad_url"] == 3
+    assert [item.url for item in kept] == ["https://ok.example"]
+
+
+def test_blocklist_word_and_domain():
+    cfg = Config(block_words=["casino", "spam"], block_domains=["spam.example"])
+    items = [
+        make_item(description="Best CASINO online!"),
+        make_item(url="https://sub.spam.example/a"),
+        make_item(title="منتج جديد", extra={"original_description": "casino tricks"}),
+        make_item(title="Filtered item", description="A spammer tool"),
+    ]
+    kept, drops = curate(items, cfg, History(), BASE)
+    assert drops["blocked"] == 3
+    assert [item.url for item in kept] == [items[3].url]
+
+
+def test_min_score_and_age():
+    cfg = Config()
+    history = History()
+    low = make_item(score=10)
+    high = make_item(score=50)
+    old = make_item(url="https://old.example")
+    history.record(old.url, 5, BASE - timedelta(hours=73))
+    fresh = make_item(url="https://fresh.example")
+    history.record(fresh.url, 5, BASE - timedelta(hours=1))
+    kept, drops = curate([low, high, old, fresh], cfg, history, BASE)
+    assert drops["low_score"] == 1
+    assert drops["too_old"] == 1
+    assert {item.url for item in kept} == {high.url, fresh.url}
+
+
+def test_ai_token_not_substring():
+    assert assign_section(make_item(title="Thailand said hello")) == "misc"
+    assert assign_section(make_item(title="New LLM agent framework")) == "ai"
+
+
+def test_section_tie_uses_priority():
+    assert assign_section(make_item(title="Agent exploit released")) == "ai"
+
+
+def test_assign_section_uses_original_text():
+    item = make_item(
+        title="إطلاق منتج جديد",
+        extra={"original_title": "Critical CVE exploit in the wild"},
+    )
+    assert assign_section(item) == "security"
+
+
+def test_clean_summary():
+    assert clean_summary("<p>Hello <b>world</b></p>") == "Hello world"
+    text = " ".join(["word"] * 60)
+    trimmed = clean_summary(text)
+    assert len(trimmed) <= 221
+    assert trimmed.endswith("…")
+    assert trimmed[:-1].split(" ")[-1] == "word"
+
+
+def test_is_arabic():
+    assert is_arabic("مرحبا بالعالم") is True
+    assert is_arabic("Hello GitHub") is False
+
+
+def test_editorial_percentile_within_source():
+    cfg = Config(min_score=0)
+    items = [
+        make_item(source=SourceType.GITHUB, score=10),
+        make_item(source=SourceType.GITHUB, score=20),
+        make_item(source=SourceType.GITHUB, score=30),
+        make_item(source=SourceType.YOUTUBE, score=1000),
+    ]
+    kept, drops = curate(items, cfg, History(), BASE)
+    assert drops == dict.fromkeys(DROP_KEYS, 0)
+    by_score = {item.score: item for item in kept}
+    assert by_score[10].extra["editorial_score"] == 0.0
+    assert by_score[20].extra["editorial_score"] == 50.0
+    assert by_score[30].extra["editorial_score"] == 100.0
+    assert by_score[1000].extra["editorial_score"] == 70.0
+
+
+def test_drop_counter_has_all_keys():
+    kept, drops = curate([make_item()], Config(), History(), BASE)
+    assert kept
+    assert set(drops) == DROP_KEYS
+    assert all(value == 0 for value in drops.values())
+
+
+def test_fixture_curates(fixture_items):
+    cfg = load_config(REPO_ROOT / "ntech.yaml")
+    kept, _drops = curate(fixture_items, cfg, History(), BASE)
+    assert len(kept) >= 25
+    assert all(item.url.startswith(("http://", "https://")) for item in kept)
+    assert all("normalized_score" in item.extra for item in kept)
+    assert all("editorial_score" in item.extra for item in kept)
+    assert all("section" in item.extra for item in kept)
+    scores = [item.extra["editorial_score"] for item in kept]
+    assert scores == sorted(scores, reverse=True)

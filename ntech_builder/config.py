@@ -37,6 +37,7 @@ class Config:
     max_age_hours: int = 72
     block_words: list[str] = field(default_factory=list)
     block_domains: list[str] = field(default_factory=list)
+    source_weights: dict[str, float] = field(default_factory=lambda: {"youtube": 0.7})
 
 
 def _string(section: dict, key: str, dotted: str, default: str) -> str:
@@ -84,6 +85,22 @@ def _string_list(section: dict, key: str, dotted: str, default: list[str]) -> li
     return list(value)
 
 
+def _number_map(
+    section: dict, key: str, dotted: str, default: dict[str, float]
+) -> dict[str, float]:
+    value = section.get(key)
+    if value is None:
+        return dict(default)
+    if not isinstance(value, dict):
+        raise ConfigError(f"{dotted} must be a mapping of source keys to numbers")
+    weights: dict[str, float] = {}
+    for source, weight in value.items():
+        if isinstance(weight, bool) or not isinstance(weight, (int, float)):
+            raise ConfigError(f"{dotted}.{source} must be a number")
+        weights[str(source)] = float(weight)
+    return weights
+
+
 def _section(raw: dict, name: str) -> dict:
     value = raw.get(name)
     if value is None:
@@ -107,6 +124,7 @@ def load_config(path: Path) -> Config:
     build = _section(raw, "build")
     filters = _section(raw, "filters")
     blocklist = _section(filters, "blocklist")
+    ranking = _section(raw, "ranking")
 
     timezone = _string(site, "timezone", "site.timezone", "Asia/Riyadh")
     try:
@@ -126,4 +144,7 @@ def load_config(path: Path) -> Config:
         max_age_hours=_integer(filters, "max_age_hours", "filters.max_age_hours", 72),
         block_words=_string_list(blocklist, "words", "filters.blocklist.words", []),
         block_domains=_string_list(blocklist, "domains", "filters.blocklist.domains", []),
+        source_weights=_number_map(
+            ranking, "source_weights", "ranking.source_weights", {"youtube": 0.7}
+        ),
     )
