@@ -97,3 +97,7 @@ p { orphans: 3; widows: 3; }
 .feature .ph-sq { aspect-ratio: 4 / 3; }
 .cat-list li { padding-block: 2mm; }
 .mostread li { padding-block: 2.5mm; }
+
+.ph img { display: block; }
+.blogs { display: block; columns: 2; column-gap: 8mm; }
+.blog-card { break-inside: avoid; margin-bottom: 4mm; }

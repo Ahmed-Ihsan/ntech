@@ -245,3 +245,27 @@ def test_fixture_curates(fixture_items):
     assert all("section" in item.extra for item in kept)
     scores = [item.extra["editorial_score"] for item in kept]
     assert scores == sorted(scores, reverse=True)
+
+
+def test_clean_summary_unescapes_and_drops_dangling_tags():
+    escaped = '&lt;img width="1130" src="https://x.test/a.jpg" alt="x"&gt;سام ألتمان يتحدث'
+    assert clean_summary(escaped) == "سام ألتمان يتحدث"
+    cut = 'Every creator spends hours <a href="https://medium.com/@someone/rankvid-the-m'
+    assert clean_summary(cut) == "Every creator spends hours"
+
+
+def test_extract_image_per_source():
+    from trend_radar.models import SourceType
+
+    from ntech_builder.curate import extract_image
+
+    video = make_item(source=SourceType.YOUTUBE, url="https://www.youtube.com/watch?v=7xTGNNLPyMI")
+    assert extract_image(video) == "https://i.ytimg.com/vi/7xTGNNLPyMI/hqdefault.jpg"
+    repo = make_item(source=SourceType.GITHUB, url="https://github.com/BerriAI/litellm")
+    assert extract_image(repo) == "https://opengraph.githubassets.com/1/BerriAI/litellm"
+    post = make_item(source=SourceType.MEDIUM, description='<p><img src="https://cdn.test/p.png"></p>')
+    assert extract_image(post) == "https://cdn.test/p.png"
+    insecure = make_item(source=SourceType.RSS, description='<img src="http://cdn.test/p.png">')
+    assert extract_image(insecure) == ""
+    plain = make_item(source=SourceType.HACKERNEWS, description="no picture")
+    assert extract_image(plain) == ""

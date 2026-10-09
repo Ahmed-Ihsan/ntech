@@ -50,6 +50,7 @@ class Story:
     confidence: float
     velocity: float
     source_label: str = ""
+    image: str = ""
 
     @property
     def source_name(self) -> str:
@@ -64,6 +65,7 @@ class Story:
             "summary": self.summary,
             "source": self.source,
             "source_label": self.source_label,
+            "image": self.image,
             "section": self.section,
             "score": self.score,
             "raw_score": self.raw_score,

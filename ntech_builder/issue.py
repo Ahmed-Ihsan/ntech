@@ -6,7 +6,7 @@ from pathlib import Path
 
 from trend_radar.models import IntelItem
 
-from ntech_builder.curate import assign_section, clean_summary, is_arabic
+from ntech_builder.curate import assign_section, clean_summary, extract_image, is_arabic
 from ntech_builder.history import History, momentum
 from ntech_builder.models import SECTIONS, Issue, Section, Story
 
@@ -37,6 +37,7 @@ def to_story(item: IntelItem, history: History) -> Story:
         first_seen=history.first_seen(item.url) or item.fetched_at,
         translated=is_arabic(item.title) or item.extra.get("lang") == "ar",
         source_label=str(item.extra.get("feed", "")),
+        image=extract_image(item),
         spark=wave.spark,
         change_pct=wave.change_pct,
         trajectory=wave.trajectory,

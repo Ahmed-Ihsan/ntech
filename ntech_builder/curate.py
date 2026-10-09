@@ -1,8 +1,9 @@
 """Curate fetched items: filter, deduplicate, score and classify into sections."""
 
+import html
 import re
 from datetime import datetime, timedelta
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 from trend_radar.dedup import DedupEngine
 from trend_radar.models import IntelItem, SourceType
@@ -15,11 +16,17 @@ from ntech_builder.models import SECTIONS
 
 _TOKEN_RE = re.compile(r"[a-z0-9+#.-]+")
 _TAG_RE = re.compile(r"<[^>]+>")
+_OPEN_TAG_RE = re.compile(r"<[a-zA-Z/!][^>]*$")
+_IMG_RE = re.compile(r"""<img\b[^>]*?\bsrc\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
 _DROP_KEYS = ("bad_url", "blocked", "spam", "duplicate", "low_score", "too_old")
 
 
 def clean_summary(text: str, limit: int = 220) -> str:
-    collapsed = " ".join(_TAG_RE.sub(" ", text).split())
+    # Feeds send HTML (sometimes entity-escaped) and some cut it mid-tag, so a
+    # dangling "<a href=..." with no closing ">" must go too.
+    unescaped = html.unescape(text or "")
+    stripped = _OPEN_TAG_RE.sub(" ", _TAG_RE.sub(" ", unescaped))
+    collapsed = " ".join(stripped.split())
     if len(collapsed) <= limit:
         return collapsed
     head = collapsed[:limit]
@@ -188,3 +195,21 @@ def curate(
 
     survivors.sort(key=lambda it: it.extra["editorial_score"], reverse=True)
     return survivors, drops
+
+
+def extract_image(item: IntelItem) -> str:
+    """Best available picture for a story, or "" to fall back to the placeholder."""
+    parsed = urlparse(item.url)
+    if item.source is SourceType.YOUTUBE:
+        video = parse_qs(parsed.query).get("v", [""])[0]
+        if re.fullmatch(r"[A-Za-z0-9_-]{6,20}", video):
+            return f"https://i.ytimg.com/vi/{video}/hqdefault.jpg"
+    if item.source is SourceType.GITHUB and parsed.hostname == "github.com":
+        parts = [part for part in parsed.path.split("/") if part]
+        if len(parts) >= 2:
+            return f"https://opengraph.githubassets.com/1/{parts[0]}/{parts[1]}"
+    for text in (item.extra.get("original_description"), item.description):
+        match = _IMG_RE.search(html.unescape(str(text or "")))
+        if match and match.group(1).startswith("https://"):
+            return match.group(1)
+    return ""

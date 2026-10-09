@@ -95,8 +95,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
 
+/* Fixed, not absolute: an off-screen absolute box widens the RTL layout. */
 .skip {
-  position: absolute; inset-inline-start: 16px; top: -60px;
+  position: fixed; inset-inline-start: 16px; top: -60px;
   background: var(--brand); color: var(--brand-ink); padding: 8px 16px; z-index: 10;
 }
 .skip:focus { top: 12px; }
@@ -177,6 +178,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .mo.up path { stroke: var(--rise-fill); }
 .mo.down { color: var(--fall); }
 .mo.down path { stroke: var(--fall); }
+.mo.flat path { stroke: var(--meta); }
 
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; color: var(--meta); font-size: 14px; }
 .cat { font-family: var(--ui); color: var(--brand); font-size: 14px; font-weight: 600; }
@@ -437,3 +439,51 @@ figcaption { font-size: 14px; color: var(--meta); margin-top: 8px; line-height: 
 
 /* Grid children may shrink below their content width */
 .front > *, .seconds > *, .split > *, .feature > *, .opinion > *, .cats > *, .cat-top > *, .duo > *, .related > *, .footer-grid > * { min-width: 0; }
+
+
+/* ---------- Generated-site additions ---------- */
+/* Real photos sit over the radar placeholder; a failed image removes itself
+   (onerror) and the placeholder shows through. */
+.ph img {
+  position: absolute; inset: 0; z-index: 1;
+  width: 100%; height: 100%; object-fit: cover;
+  background: var(--tint);
+}
+
+.latest-src { display: block; color: var(--meta); font-size: 13px; line-height: 1.5; }
+.latest-src time { color: var(--brand); font-variant-numeric: tabular-nums; margin-inline-start: 6px; }
+
+.blogs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.blog-card { padding-top: 14px; border-top: 1px solid var(--rule); }
+.blog-src { display: block; color: var(--brand); font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.blog-card h3 { font-size: 18px; line-height: 1.55; margin-bottom: 8px; }
+.blog-card p {
+  font-family: var(--text); color: var(--ink-2); font-size: 15px; line-height: 1.75;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.follow {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  border-top: 3px solid var(--ink); padding-top: 18px;
+}
+.follow h2 { font-size: 22px; font-weight: 700; }
+.follow p { color: var(--ink-2); font-size: 15px; }
+.follow .btn-label { display: inline; }
+
+/* Long summaries in dense blocks stay to three lines. */
+.cat-top p, .story p {
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+@media screen and (max-width: 1024px) {
+  .blogs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 760px) {
+  .blogs { grid-template-columns: 1fr; gap: 20px; }
+}
+.latest .latest-src time { display: inline; font-size: 13px; }
+/* GitHub social cards are text images; cropping them cuts the repo name. */
+.ph img[src^="https://opengraph.githubassets.com/"] { object-fit: contain; background: #FFFFFF; }
+/* The title shrinks and wraps; the momentum label keeps its width. */
+.cat-list a { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.cat-list .mo { flex: none; }

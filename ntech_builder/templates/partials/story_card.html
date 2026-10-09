@@ -3,20 +3,31 @@
 {%- endmacro %}
 
 {% macro mo_span(story) -%}
-{%- if story.spark -%}
-{%- if story.change_pct is not none and story.change_pct < 0 -%}
-<span class="mo down" data-spark="{{ story.spark | join(',') }}">هابط {{ story.change_pct | abs | pct }}%</span>
+{%- if story.spark and story.change_pct is not none -%}
+{%- set pct = story.change_pct -%}
+{%- if pct | abs < 1 -%}
+<span class="mo flat" data-spark="{{ story.spark | join(',') }}">مستقر</span>
+{%- elif pct >= 200 -%}
+<span class="mo up" data-spark="{{ story.spark | join(',') }}">صاعد ×{{ (1 + pct / 100) | round | int }}</span>
+{%- elif pct > 0 -%}
+<span class="mo up" data-spark="{{ story.spark | join(',') }}">صاعد {{ pct | pct }}%</span>
 {%- else -%}
-<span class="mo up" data-spark="{{ story.spark | join(',') }}">صاعد {{ (story.change_pct or 0) | abs | pct }}%</span>
+<span class="mo down" data-spark="{{ story.spark | join(',') }}">هابط {{ pct | abs | pct }}%</span>
 {%- endif -%}
 {%- else -%}
 <span class="mo">جديد</span>
 {%- endif -%}
 {%- endmacro %}
 
+{% macro pic(story, variant, square=False) -%}
+<figure class="ph{% if variant %} {{ variant }}{% endif %}{% if square %} ph-sq{% endif %}" aria-hidden="true">
+{%- if story.image %}<img src="{{ story.image }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif -%}
+</figure>
+{%- endmacro %}
+
 {% macro card(story, variant, root) -%}
 <article class="story">
-  <figure class="ph{% if variant %} {{ variant }}{% endif %}" aria-hidden="true"></figure>
+  {{ pic(story, variant) }}
   <div class="meta">
     <a class="cat" href="{{ root }}sections/{{ story.section }}.html">{{ section_names.get(story.section, story.section) }}</a>
     <span>عبر {{ story.source_name }}</span>

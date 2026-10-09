@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "partials/story_card.html" import card, ltr_text, mo_span %}
+{% from "partials/story_card.html" import card, ltr_text, mo_span, pic %}
 
 {% block title %}{{ cfg.title }} | العدد {{ issue.number }}{% endblock %}
 
@@ -41,7 +41,7 @@
       <ul>
         {% for story in issue.latest %}
         {% set local = story.first_seen.astimezone(tz) %}
-        <li><time datetime="{{ local.strftime('%Y-%m-%dT%H:%M') }}">{{ local.strftime('%H:%M') }}</time><a href="{{ story.url }}" rel="noopener">{{ ltr_text(story.title) }}</a></li>
+        <li><span class="latest-src">{{ story.source_name }} <time datetime="{{ local.strftime('%Y-%m-%dT%H:%M') }}">{{ local.strftime('%H:%M') }}</time></span><a href="{{ story.url }}" rel="noopener">{{ ltr_text(story.title) }}</a></li>
         {% endfor %}
       </ul>
     </aside>
@@ -67,7 +67,7 @@
   <div class="wrap split">
     {% if issue.feature %}
     <article class="feature">
-      <figure class="ph ph-sq" aria-hidden="true"></figure>
+      {{ pic(issue.feature, "", True) }}
       <div>
         <div class="meta"><span class="cat">ملف العدد</span><span>عبر {{ issue.feature.source_name }}</span></div>
         <h3><a href="{{ issue.feature.url }}" rel="noopener">{{ ltr_text(issue.feature.title) }}</a></h3>
@@ -98,11 +98,12 @@
     <div class="section-head">
       <h2 id="blogs-h">من مدونات المطورين</h2>
     </div>
-    <div class="opinion">
+    <div class="blogs">
       {% for story in issue.dev_blogs %}
-      <article class="column-card">
-        <div class="author"><b>{{ story.source_name }}</b></div>
+      <article class="blog-card">
+        <span class="blog-src">{{ story.source_name }}</span>
         <h3><a href="{{ story.url }}" rel="noopener">{{ ltr_text(story.title) }}</a></h3>
+        {% if story.summary %}<p>{{ ltr_text(story.summary) }}</p>{% endif %}
       </article>
       {% endfor %}
     </div>
@@ -119,7 +120,7 @@
       <h2><a href="{{ root }}sections/{{ section.slug }}.html">{{ section.name }}</a></h2>
       {% set top = section.stories[0] %}
       <article class="cat-top">
-        <figure class="ph {{ figure_variant }}" aria-hidden="true"></figure>
+        {{ pic(top, figure_variant) }}
         <div>
           <h3><a href="{{ top.url }}" rel="noopener">{{ ltr_text(top.title) }}</a></h3>
           {% if top.summary %}
@@ -141,10 +142,12 @@
 {% endif %}
 
 <section class="section no-print" aria-label="تابع NTech">
-  <div class="wrap duo">
-    <div class="panel">
-      <h2>تابع {{ cfg.title }}</h2>
-      <p>اشترك في تغذية RSS لتصلك القصص الجديدة فور نشرها.</p>
+  <div class="wrap">
+    <div class="follow">
+      <div>
+        <h2>تابع {{ cfg.title }}</h2>
+        <p>اشترك في تغذية RSS لتصلك القصص الجديدة فور نشرها.</p>
+      </div>
       <a class="btn btn-primary" href="{{ root }}feed.xml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg><span class="btn-label">تغذية RSS</span></a>
     </div>
   </div>
