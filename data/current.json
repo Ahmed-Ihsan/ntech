@@ -1,7 +1,7 @@
 {
  "number": 2,
  "date": "2026-10-10",
- "built_at": "2026-10-10T16:35:29.566676+00:00",
+ "built_at": "2026-10-10T20:52:41.204119+00:00",
  "breaking": null,
  "lead": {
   "url": "https://lobste.rs/s/8rrtma/cloudflare_shutting_down_deno_is_news_not",
@@ -11,19 +11,20 @@
   "source_label": "",
   "image": "",
   "section": "web",
-  "score": 91.7,
-  "raw_score": 51,
+  "score": 87.0,
+  "raw_score": 53,
   "first_seen": "2026-10-10T03:20:25.441641+00:00",
   "translated": true,
   "spark": [
    26,
    43,
-   51
+   51,
+   53
   ],
-  "change_pct": 96.2,
+  "change_pct": 103.8,
   "trajectory": "stable",
-  "confidence": 0.375,
-  "velocity": 1.5951927460170505
+  "confidence": 0.5,
+  "velocity": 0.4665739476186319
  },
  "seconds": [
   {
@@ -34,8 +35,8 @@
    "source_label": "",
    "image": "",
    "section": "lang",
-   "score": 95.8,
-   "raw_score": 57,
+   "score": 95.7,
+   "raw_score": 62,
    "first_seen": "2026-10-09T19:45:39.124838+00:00",
    "translated": false,
    "spark": [
@@ -47,40 +48,35 @@
     14,
     31,
     47,
-    57
+    57,
+    62
    ],
-   "change_pct": 470.0,
+   "change_pct": 520.0,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 1.9939909325213132
+   "velocity": 1.1664348690465798
   },
   {
-   "url": "https://dev.to/devengers/dev-opportunity-radar-20-2m-ai-reasoning-challenge-paypal-ai-hackathon-and-coinbase-analytics-1fec",
-   "title": "Dev Opportunity Radar #20: تحدي التفكير بالذكاء الاصطناعي بقيمة 2 مليون دولار، وPayPal AI Hackathon، وتحدي Coinbase Analytics",
-   "summary": "قائد الفريق ؛الدكتور مرحبًا بك مرة أخرى في رادار فرص التطوير. هذه سلسلة أسبوعية حيث أشارك الفرص،...",
-   "source": "devto",
+   "url": "https://beaksec.github.io/posts/telegram-desktop-one-click-account-takeover/",
+   "title": "سمحت ثغرة سطح مكتب Telegram بسرقة ملف أي مستخدم",
+   "summary": "",
+   "source": "hackernews",
    "source_label": "",
    "image": "",
-   "section": "ai",
-   "score": 89.7,
-   "raw_score": 92,
-   "first_seen": "2026-10-09T19:45:39.124838+00:00",
-   "translated": false,
+   "section": "security",
+   "score": 93.1,
+   "raw_score": 372,
+   "first_seen": "2026-10-10T11:34:35.322089+00:00",
+   "translated": true,
    "spark": [
-    69,
-    69,
-    69,
-    69,
-    69,
-    69,
-    81,
-    90,
-    92
+    0,
+    313,
+    372
    ],
-   "change_pct": 33.3,
-   "trajectory": "stable",
-   "confidence": 1.0,
-   "velocity": 0.39879818650426263
+   "change_pct": null,
+   "trajectory": "rising",
+   "confidence": 0.375,
+   "velocity": 13.763931454749642
   },
   {
    "url": "https://www.unison-lang.org/blog/unison-cloud-open-source/",
@@ -90,8 +86,8 @@
    "source_label": "",
    "image": "",
    "section": "devops",
-   "score": 87.5,
-   "raw_score": 50,
+   "score": 91.3,
+   "raw_score": 58,
    "first_seen": "2026-10-09T19:45:39.124838+00:00",
    "translated": true,
    "spark": [
@@ -103,26 +99,45 @@
     24,
     37,
     46,
-    50
+    50,
+    58
    ],
-   "change_pct": 177.8,
+   "change_pct": 222.2,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 0.7975963730085253
+   "velocity": 1.8662957904745276
   }
  ],
  "latest": [
   {
-   "url": "https://www.youtube.com/watch?v=SoLWCYnc-Bs",
-   "title": "الذكاء الاصطناعي يبقي علماء الرياضيات غاضبين",
-   "summary": "",
-   "source": "youtube",
-   "source_label": "ColdFusion",
-   "image": "https://i.ytimg.com/vi/SoLWCYnc-Bs/hqdefault.jpg",
-   "section": "ai",
-   "score": 70.0,
-   "raw_score": 735000,
-   "first_seen": "2026-10-10T16:35:29.566676+00:00",
+   "url": "https://kotaku.com/we-might-be-cooked-as-these-vibe-coded-web-browser-ports-of-halo-the-simpsons-hit-and-run-and-gta-vice-city-seem-to-work-perfectly-2000743300",
+   "title": "منافذ متصفح Vibe المشفرة لـ Halo، The Simpsons: Hit and Run، GTA تعمل بشكل جيد",
+   "summary": "Article URL: https://kotaku.com/we-might-be-cooked-as-these-vibe-coded-web-browser-ports-of-halo-the-simpsons-hit-and-run-and-",
+   "source": "rss",
+   "source_label": "Hacker News Front Page",
+   "image": "",
+   "section": "misc",
+   "score": 50.0,
+   "raw_score": 0,
+   "first_seen": "2026-10-10T20:52:41.204119+00:00",
+   "translated": false,
+   "spark": [],
+   "change_pct": null,
+   "trajectory": "new",
+   "confidence": 0.0,
+   "velocity": 0.0
+  },
+  {
+   "url": "https://www.reddit.com/r/MachineLearning/comments/1x2lwja/i_built_a_onlogn_attention_system_that_retains_97/",
+   "title": "لقد قمت ببناء نظام الانتباه O(NlogN) الذي يحتفظ بدقة 97 ٪ على المدى الطويل (MQAR)[P]",
+   "summary": "ALHR - التوجيه الهرمي القابل للتعلم التكيفي هو نظام قائم على شجرة ثنائية ثابتة يستخدم وظائف قابلة للتعلم لتقليل كمية المفاتيح المستخدمة. يتطلب ذاكرة أقل ومقاييس أفضل بكثير من ذاكرة الوصول العشوائي الافتراضية",
+   "source": "reddit",
+   "source_label": "",
+   "image": "",
+   "section": "careers",
+   "score": 50.0,
+   "raw_score": 0,
+   "first_seen": "2026-10-10T20:52:41.204119+00:00",
    "translated": true,
    "spark": [],
    "change_pct": null,
@@ -131,15 +146,15 @@
    "velocity": 0.0
   },
   {
-   "url": "https://www.youtube.com/watch?v=iyYpMtZ_9IM",
-   "title": "الشيء الكبير التالي لشركة آبل يصل في 13 أكتوبر",
+   "url": "https://community.bitwarden.com/t/published-version-update-in-app-stores/102750",
+   "title": "طراز ترخيص Bitwarden المزدوج",
    "summary": "",
-   "source": "youtube",
-   "source_label": "MacRumors",
-   "image": "https://i.ytimg.com/vi/iyYpMtZ_9IM/hqdefault.jpg",
-   "section": "web",
-   "score": 65.9,
-   "raw_score": 155000,
+   "source": "hackernews",
+   "source_label": "",
+   "image": "",
+   "section": "ai",
+   "score": 86.2,
+   "raw_score": 294,
    "first_seen": "2026-10-10T16:35:29.566676+00:00",
    "translated": true,
    "spark": [],
@@ -156,8 +171,8 @@
    "source_label": "",
    "image": "",
    "section": "careers",
-   "score": 62.1,
-   "raw_score": 63,
+   "score": 79.3,
+   "raw_score": 74,
    "first_seen": "2026-10-10T16:35:29.566676+00:00",
    "translated": true,
    "spark": [],
@@ -167,33 +182,15 @@
    "velocity": 0.0
   },
   {
-   "url": "https://www.youtube.com/watch?v=S0siON9HYfk",
-   "title": "هل سيتم إطلاق جهاز MacBook Ultra من Apple في غضون أسابيع قليلة ؟ إليك ما نعرفه",
+   "url": "https://www.youtube.com/watch?v=SoLWCYnc-Bs",
+   "title": "الذكاء الاصطناعي يبقي علماء الرياضيات غاضبين",
    "summary": "",
    "source": "youtube",
-   "source_label": "MacRumors",
-   "image": "https://i.ytimg.com/vi/S0siON9HYfk/hqdefault.jpg",
-   "section": "hardware",
-   "score": 61.8,
-   "raw_score": 147000,
-   "first_seen": "2026-10-10T16:35:29.566676+00:00",
-   "translated": true,
-   "spark": [],
-   "change_pct": null,
-   "trajectory": "new",
-   "confidence": 0.0,
-   "velocity": 0.0
-  },
-  {
-   "url": "https://community.bitwarden.com/t/published-version-update-in-app-stores/102750",
-   "title": "طراز ترخيص Bitwarden المزدوج",
-   "summary": "",
-   "source": "hackernews",
-   "source_label": "",
-   "image": "",
+   "source_label": "ColdFusion",
+   "image": "https://i.ytimg.com/vi/SoLWCYnc-Bs/hqdefault.jpg",
    "section": "ai",
-   "score": 58.6,
-   "raw_score": 151,
+   "score": 70.0,
+   "raw_score": 758000,
    "first_seen": "2026-10-10T16:35:29.566676+00:00",
    "translated": true,
    "spark": [],
@@ -205,84 +202,6 @@
  ],
  "radar": [
   {
-   "url": "https://deno.com/blog/cloudflare",
-   "title": "كلاود فلير تستحوذ على دينو",
-   "summary": "",
-   "source": "hackernews",
-   "source_label": "",
-   "image": "",
-   "section": "web",
-   "score": 100.0,
-   "raw_score": 1307,
-   "first_seen": "2026-10-09T19:45:39.124838+00:00",
-   "translated": true,
-   "spark": [
-    44,
-    934,
-    934,
-    934,
-    934,
-    934,
-    1101,
-    1253,
-    1307
-   ],
-   "change_pct": 2870.5,
-   "trajectory": "rising",
-   "confidence": 1.0,
-   "velocity": 10.76755103561509
-  },
-  {
-   "url": "https://carrierexplode.com/",
-   "title": "إظهار HN: Carrier-Explode: تم فك تشفير إعدادات الناقل لـ iPhone وPixel وGalaxy",
-   "summary": "",
-   "source": "hackernews",
-   "source_label": "",
-   "image": "",
-   "section": "mobile",
-   "score": 86.2,
-   "raw_score": 379,
-   "first_seen": "2026-10-09T19:45:39.124838+00:00",
-   "translated": false,
-   "spark": [
-    44,
-    0,
-    0,
-    0,
-    0,
-    0,
-    228,
-    336,
-    379
-   ],
-   "change_pct": 761.4,
-   "trajectory": "stable",
-   "confidence": 1.0,
-   "velocity": 8.574161009841648
-  },
-  {
-   "url": "https://blog.janestreet.com/can-you-use-autoregressive-diffusion-to-generate-market-data/",
-   "title": "هل يمكنك استخدام الانتشار الانحداري التلقائي لتوليد بيانات السوق ؟",
-   "summary": "",
-   "source": "hackernews",
-   "source_label": "",
-   "image": "",
-   "section": "ai",
-   "score": 62.1,
-   "raw_score": 153,
-   "first_seen": "2026-10-10T03:20:25.441641+00:00",
-   "translated": true,
-   "spark": [
-    25,
-    100,
-    153
-   ],
-   "change_pct": 512.0,
-   "trajectory": "rising",
-   "confidence": 0.375,
-   "velocity": 10.56815194236296
-  },
-  {
    "url": "https://www.python.org/downloads/release/python-3150/",
    "title": "Python 3.15.0",
    "summary": "",
@@ -290,8 +209,8 @@
    "source_label": "",
    "image": "",
    "section": "lang",
-   "score": 95.8,
-   "raw_score": 57,
+   "score": 95.7,
+   "raw_score": 62,
    "first_seen": "2026-10-09T19:45:39.124838+00:00",
    "translated": false,
    "spark": [
@@ -303,40 +222,115 @@
     14,
     31,
     47,
-    57
+    57,
+    62
    ],
-   "change_pct": 470.0,
+   "change_pct": 520.0,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 1.9939909325213132
+   "velocity": 1.1664348690465798
   },
   {
-   "url": "https://typesafe.ai/blog/series-ai",
-   "title": "تجمع شركة Typesafe AI مبلغ 870 مليون دولار أمريكي بقيمة 7.5 مليار دولار أمريكي",
+   "url": "https://00f.net/2026/10/09/llvm-compiles-branch-free-code-into-branches-on-risc-v/",
+   "title": "الفروع في رمز خالية من الفروع",
    "summary": "",
-   "source": "hackernews",
+   "source": "lobsters",
+   "source_label": "",
+   "image": "",
+   "section": "lang",
+   "score": 65.2,
+   "raw_score": 25,
+   "first_seen": "2026-10-09T21:30:39.006706+00:00",
+   "translated": true,
+   "spark": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    12,
+    20,
+    23,
+    25
+   ],
+   "change_pct": 316.7,
+   "trajectory": "stable",
+   "confidence": 1.0,
+   "velocity": 0.4665739476186319
+  },
+  {
+   "url": "https://deadsimpletech.com/blog/llms-arent-inevitable",
+   "title": "هناك القليل الذي \"لا مفر منه\" حول الذكاء الاصطناعي",
+   "summary": "",
+   "source": "lobsters",
    "source_label": "",
    "image": "",
    "section": "ai",
-   "score": 89.7,
-   "raw_score": 413,
+   "score": 52.2,
+   "raw_score": 19,
+   "first_seen": "2026-10-10T11:34:35.322089+00:00",
+   "translated": true,
+   "spark": [
+    5,
+    17,
+    19
+   ],
+   "change_pct": 280.0,
+   "trajectory": "stable",
+   "confidence": 0.375,
+   "velocity": 0.4665739476186319
+  },
+  {
+   "url": "https://www.unison-lang.org/blog/unison-cloud-open-source/",
+   "title": "أصبحت سحابة يونيسون الآن مفتوحة المصدر",
+   "summary": "",
+   "source": "lobsters",
+   "source_label": "",
+   "image": "",
+   "section": "devops",
+   "score": 91.3,
+   "raw_score": 58,
    "first_seen": "2026-10-09T19:45:39.124838+00:00",
    "translated": true,
    "spark": [
-    82,
-    0,
-    0,
-    179,
-    179,
-    179,
-    292,
-    379,
-    413
+    18,
+    24,
+    24,
+    24,
+    24,
+    24,
+    37,
+    46,
+    50,
+    58
    ],
-   "change_pct": 403.7,
+   "change_pct": 222.2,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 6.779569170572465
+   "velocity": 1.8662957904745276
+  },
+  {
+   "url": "https://lobste.rs/s/8rrtma/cloudflare_shutting_down_deno_is_news_not",
+   "title": "إغلاق Cloudflare Deno هو الخبر، وليس فقط العلاقات العامة",
+   "summary": "Requesting the currently-removed post for https://deno.com/blog/cloudflare be restored. Thread: https://lobste.rs/s/8hauxs/deno_is_joining_cloudflare My reasoning: It isn't just PR, but significant tech news that…",
+   "source": "lobsters",
+   "source_label": "",
+   "image": "",
+   "section": "web",
+   "score": 87.0,
+   "raw_score": 53,
+   "first_seen": "2026-10-10T03:20:25.441641+00:00",
+   "translated": true,
+   "spark": [
+    26,
+    43,
+    51,
+    53
+   ],
+   "change_pct": 103.8,
+   "trajectory": "stable",
+   "confidence": 0.5,
+   "velocity": 0.4665739476186319
   }
  ],
  "feature": {
@@ -359,6 +353,7 @@
    0,
    0,
    0,
+   0,
    0
   ],
   "change_pct": null,
@@ -367,34 +362,6 @@
   "velocity": 0.0
  },
  "most_engaged": [
-  {
-   "url": "https://deno.com/blog/cloudflare",
-   "title": "كلاود فلير تستحوذ على دينو",
-   "summary": "",
-   "source": "hackernews",
-   "source_label": "",
-   "image": "",
-   "section": "web",
-   "score": 100.0,
-   "raw_score": 1307,
-   "first_seen": "2026-10-09T19:45:39.124838+00:00",
-   "translated": true,
-   "spark": [
-    44,
-    934,
-    934,
-    934,
-    934,
-    934,
-    1101,
-    1253,
-    1307
-   ],
-   "change_pct": 2870.5,
-   "trajectory": "rising",
-   "confidence": 1.0,
-   "velocity": 10.76755103561509
-  },
   {
    "url": "https://dev.to/anthonymax/embedcatalog-is-participating-in-hacktoberfest-2026-7f4",
    "title": "يشارك EmbedCatalog في Hacktoberfest 2026",
@@ -416,6 +383,7 @@
     138,
     138,
     138,
+    138,
     138
    ],
    "change_pct": 0.0,
@@ -424,32 +392,55 @@
    "velocity": 0.0
   },
   {
-   "url": "https://typesafe.ai/blog/series-ai",
-   "title": "تجمع شركة Typesafe AI مبلغ 870 مليون دولار أمريكي بقيمة 7.5 مليار دولار أمريكي",
-   "summary": "",
-   "source": "hackernews",
+   "url": "https://dev.to/devengers/dev-opportunity-radar-20-2m-ai-reasoning-challenge-paypal-ai-hackathon-and-coinbase-analytics-1fec",
+   "title": "Dev Opportunity Radar #20: تحدي التفكير بالذكاء الاصطناعي بقيمة 2 مليون دولار، وPayPal AI Hackathon، وتحدي Coinbase Analytics",
+   "summary": "قائد الفريق ؛الدكتور مرحبًا بك مرة أخرى في رادار فرص التطوير. هذه سلسلة أسبوعية حيث أشارك الفرص،...",
+   "source": "devto",
    "source_label": "",
    "image": "",
    "section": "ai",
    "score": 89.7,
-   "raw_score": 413,
+   "raw_score": 93,
    "first_seen": "2026-10-09T19:45:39.124838+00:00",
-   "translated": true,
+   "translated": false,
    "spark": [
-    82,
-    0,
-    0,
-    179,
-    179,
-    179,
-    292,
-    379,
-    413
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    81,
+    90,
+    92,
+    93
    ],
-   "change_pct": 403.7,
+   "change_pct": 34.8,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 6.779569170572465
+   "velocity": 0.23328697380931596
+  },
+  {
+   "url": "https://cphpost.dk/2026-10-10/news/round-up/123456-password-used-in-massive-danish-cpr-data-breach/",
+   "title": "كلمة المرور `123456' المستخدمة في خرق بيانات الإنعاش القلبي الرئوي الدنماركية",
+   "summary": "",
+   "source": "hackernews",
+   "source_label": "",
+   "image": "",
+   "section": "security",
+   "score": 89.7,
+   "raw_score": 357,
+   "first_seen": "2026-10-10T11:34:35.322089+00:00",
+   "translated": true,
+   "spark": [
+    0,
+    306,
+    357
+   ],
+   "change_pct": null,
+   "trajectory": "rising",
+   "confidence": 0.375,
+   "velocity": 11.897635664275114
   },
   {
    "url": "https://dev.to/hemapriya_kanagala/the-parts-of-a-job-search-we-dont-see-3a6",
@@ -472,40 +463,31 @@
     87,
     87,
     87,
+    88,
     88
    ],
    "change_pct": 1.1,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 0.19939909325213132
+   "velocity": 0.0
   },
   {
-   "url": "https://carrierexplode.com/",
-   "title": "إظهار HN: Carrier-Explode: تم فك تشفير إعدادات الناقل لـ iPhone وPixel وGalaxy",
+   "url": "https://community.bitwarden.com/t/published-version-update-in-app-stores/102750",
+   "title": "طراز ترخيص Bitwarden المزدوج",
    "summary": "",
    "source": "hackernews",
    "source_label": "",
    "image": "",
-   "section": "mobile",
+   "section": "ai",
    "score": 86.2,
-   "raw_score": 379,
-   "first_seen": "2026-10-09T19:45:39.124838+00:00",
-   "translated": false,
-   "spark": [
-    44,
-    0,
-    0,
-    0,
-    0,
-    0,
-    228,
-    336,
-    379
-   ],
-   "change_pct": 761.4,
-   "trajectory": "stable",
-   "confidence": 1.0,
-   "velocity": 8.574161009841648
+   "raw_score": 294,
+   "first_seen": "2026-10-10T16:35:29.566676+00:00",
+   "translated": true,
+   "spark": [],
+   "change_pct": null,
+   "trajectory": "new",
+   "confidence": 0.0,
+   "velocity": 0.0
   }
  ],
  "dev_blogs": [
@@ -530,12 +512,31 @@
     85,
     85,
     85,
+    86,
     86
    ],
    "change_pct": 1.2,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 0.19939909325213132
+   "velocity": 0.0
+  },
+  {
+   "url": "https://dev.to/xulingfeng/what-do-you-drink-while-you-work-17bm",
+   "title": "ماذا تشرب أثناء عملك ؟",
+   "summary": "كتبت سلسلة خيالية من ست شخصيات. كل واحد يشرب قهوة مختلفة. لم أخطط لذلك...",
+   "source": "devto",
+   "source_label": "",
+   "image": "",
+   "section": "careers",
+   "score": 79.3,
+   "raw_score": 74,
+   "first_seen": "2026-10-10T16:35:29.566676+00:00",
+   "translated": true,
+   "spark": [],
+   "change_pct": null,
+   "trajectory": "new",
+   "confidence": 0.0,
+   "velocity": 0.0
   },
   {
    "url": "https://dev.to/james_anderson_h/i-think-were-forgetting-how-to-be-bored-3pe5",
@@ -545,7 +546,7 @@
    "source_label": "",
    "image": "",
    "section": "ai",
-   "score": 79.3,
+   "score": 75.9,
    "raw_score": 72,
    "first_seen": "2026-10-09T19:45:39.124838+00:00",
    "translated": true,
@@ -558,6 +559,7 @@
     68,
     68,
     72,
+    72,
     72
    ],
    "change_pct": 5.9,
@@ -566,60 +568,33 @@
    "velocity": 0.0
   },
   {
-   "url": "https://dev.to/dj29/origintrace-protecting-the-dev-community-from-content-theft-using-sanity-context-mcp-j5c",
-   "title": "OriginTrace: حماية مجتمع DEV من سرقة المحتوى باستخدام Sanity context MCP",
-   "summary": "هذا تقديم لتحدي الصحة العقلية، المسار الأول: إرسال وكيل يستعلم عن المحتوى الحقيقي...",
+   "url": "https://dev.to/gramli/to-retry-or-not-to-retry-that-is-the-question-1j2l",
+   "title": "لإعادة المحاولة أم لا لإعادة المحاولة؟ هذا هو السؤال.",
+   "summary": "هذا تقديم لتحدي Kaggle Benchmarking، أولئك الذين قرأوا مقالاتي يعرفون أن...",
    "source": "devto",
    "source_label": "",
    "image": "",
    "section": "ai",
-   "score": 74.1,
-   "raw_score": 65,
+   "score": 72.4,
+   "raw_score": 66,
    "first_seen": "2026-10-09T19:45:39.124838+00:00",
    "translated": true,
    "spark": [
-    65,
-    65,
-    65,
-    65,
-    65,
-    65,
-    65,
-    65,
-    65
+    52,
+    53,
+    53,
+    53,
+    53,
+    53,
+    55,
+    59,
+    64,
+    66
    ],
-   "change_pct": 0.0,
+   "change_pct": 26.9,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 0.0
-  },
-  {
-   "url": "https://dev.to/nyaomaru/migrating-a-real-typescript-oss-library-from-tsup-to-tsdown-5b80",
-   "title": "ترحيل مكتبة Real TypeScript OSS من tsup إلى tsdown 🔧",
-   "summary": "كانت عملية ترحيل التكوين صغيرة. كان الحفاظ على عقد الحزمة هو الجزء المثير للاهتمام. هوي هوي!...",
-   "source": "devto",
-   "source_label": "",
-   "image": "",
-   "section": "web",
-   "score": 74.1,
-   "raw_score": 65,
-   "first_seen": "2026-10-09T19:45:39.124838+00:00",
-   "translated": false,
-   "spark": [
-    64,
-    64,
-    64,
-    64,
-    64,
-    64,
-    64,
-    65,
-    65
-   ],
-   "change_pct": 1.6,
-   "trajectory": "stable",
-   "confidence": 1.0,
-   "velocity": 0.0
+   "velocity": 0.4665739476186319
   }
  ],
  "sections": [
@@ -636,7 +611,7 @@
      "image": "",
      "section": "ai",
      "score": 89.7,
-     "raw_score": 92,
+     "raw_score": 93,
      "first_seen": "2026-10-09T19:45:39.124838+00:00",
      "translated": false,
      "spark": [
@@ -648,40 +623,31 @@
       69,
       81,
       90,
-      92
+      92,
+      93
      ],
-     "change_pct": 33.3,
+     "change_pct": 34.8,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 0.39879818650426263
+     "velocity": 0.23328697380931596
     },
     {
-     "url": "https://typesafe.ai/blog/series-ai",
-     "title": "تجمع شركة Typesafe AI مبلغ 870 مليون دولار أمريكي بقيمة 7.5 مليار دولار أمريكي",
+     "url": "https://community.bitwarden.com/t/published-version-update-in-app-stores/102750",
+     "title": "طراز ترخيص Bitwarden المزدوج",
      "summary": "",
      "source": "hackernews",
      "source_label": "",
      "image": "",
      "section": "ai",
-     "score": 89.7,
-     "raw_score": 413,
-     "first_seen": "2026-10-09T19:45:39.124838+00:00",
+     "score": 86.2,
+     "raw_score": 294,
+     "first_seen": "2026-10-10T16:35:29.566676+00:00",
      "translated": true,
-     "spark": [
-      82,
-      0,
-      0,
-      179,
-      179,
-      179,
-      292,
-      379,
-      413
-     ],
-     "change_pct": 403.7,
-     "trajectory": "stable",
-     "confidence": 1.0,
-     "velocity": 6.779569170572465
+     "spark": [],
+     "change_pct": null,
+     "trajectory": "new",
+     "confidence": 0.0,
+     "velocity": 0.0
     },
     {
      "url": "https://dev.to/emmasofia/before-the-alarm-screams-at-3-am-predicting-liams-nocturnal-hypoglycemia-with-prior-labs-tabpfn-25mn",
@@ -704,12 +670,35 @@
       85,
       85,
       85,
+      86,
       86
      ],
      "change_pct": 1.2,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 0.19939909325213132
+     "velocity": 0.0
+    },
+    {
+     "url": "https://github.com/rociiu/talorys",
+     "title": "Talorys – وكيل ذكاء اصطناعي شخصي مستضاف ذاتيًا في فئة Cloudflare المجانية",
+     "summary": "",
+     "source": "hackernews",
+     "source_label": "",
+     "image": "",
+     "section": "ai",
+     "score": 75.9,
+     "raw_score": 208,
+     "first_seen": "2026-10-10T11:34:35.322089+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      208
+     ],
+     "change_pct": null,
+     "trajectory": "rising",
+     "confidence": 0.375,
+     "velocity": 48.52369055233772
     },
     {
      "url": "https://dev.to/james_anderson_h/i-think-were-forgetting-how-to-be-bored-3pe5",
@@ -719,7 +708,7 @@
      "source_label": "",
      "image": "",
      "section": "ai",
-     "score": 79.3,
+     "score": 75.9,
      "raw_score": 72,
      "first_seen": "2026-10-09T19:45:39.124838+00:00",
      "translated": true,
@@ -732,12 +721,89 @@
       68,
       68,
       72,
+      72,
       72
      ],
      "change_pct": 5.9,
      "trajectory": "stable",
      "confidence": 1.0,
      "velocity": 0.0
+    },
+    {
+     "url": "https://dev.to/gramli/to-retry-or-not-to-retry-that-is-the-question-1j2l",
+     "title": "لإعادة المحاولة أم لا لإعادة المحاولة؟ هذا هو السؤال.",
+     "summary": "هذا تقديم لتحدي Kaggle Benchmarking، أولئك الذين قرأوا مقالاتي يعرفون أن...",
+     "source": "devto",
+     "source_label": "",
+     "image": "",
+     "section": "ai",
+     "score": 72.4,
+     "raw_score": 66,
+     "first_seen": "2026-10-09T19:45:39.124838+00:00",
+     "translated": true,
+     "spark": [
+      52,
+      53,
+      53,
+      53,
+      53,
+      53,
+      55,
+      59,
+      64,
+      66
+     ],
+     "change_pct": 26.9,
+     "trajectory": "stable",
+     "confidence": 1.0,
+     "velocity": 0.4665739476186319
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=SoLWCYnc-Bs",
+     "title": "الذكاء الاصطناعي يبقي علماء الرياضيات غاضبين",
+     "summary": "",
+     "source": "youtube",
+     "source_label": "ColdFusion",
+     "image": "https://i.ytimg.com/vi/SoLWCYnc-Bs/hqdefault.jpg",
+     "section": "ai",
+     "score": 70.0,
+     "raw_score": 758000,
+     "first_seen": "2026-10-10T16:35:29.566676+00:00",
+     "translated": true,
+     "spark": [],
+     "change_pct": null,
+     "trajectory": "new",
+     "confidence": 0.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://mtlynch.io/why-are-coding-agents-so-dumb/",
+     "title": "لماذا يعتبر وكلاء الترميز أغبياء للغاية ؟",
+     "summary": "",
+     "source": "lobsters",
+     "source_label": "",
+     "image": "",
+     "section": "ai",
+     "score": 69.6,
+     "raw_score": 38,
+     "first_seen": "2026-10-09T19:45:39.124838+00:00",
+     "translated": true,
+     "spark": [
+      23,
+      25,
+      25,
+      25,
+      25,
+      25,
+      31,
+      34,
+      37,
+      38
+     ],
+     "change_pct": 65.2,
+     "trajectory": "stable",
+     "confidence": 1.0,
+     "velocity": 0.23328697380931596
     },
     {
      "url": "https://dev.to/dj29/origintrace-protecting-the-dev-community-from-content-theft-using-sanity-context-mcp-j5c",
@@ -747,11 +813,12 @@
      "source_label": "",
      "image": "",
      "section": "ai",
-     "score": 74.1,
+     "score": 67.2,
      "raw_score": 65,
      "first_seen": "2026-10-09T19:45:39.124838+00:00",
      "translated": true,
      "spark": [
+      65,
       65,
       65,
       65,
@@ -768,142 +835,6 @@
      "velocity": 0.0
     },
     {
-     "url": "https://mtlynch.io/why-are-coding-agents-so-dumb/",
-     "title": "لماذا يعتبر وكلاء الترميز أغبياء للغاية ؟",
-     "summary": "",
-     "source": "lobsters",
-     "source_label": "",
-     "image": "",
-     "section": "ai",
-     "score": 70.8,
-     "raw_score": 37,
-     "first_seen": "2026-10-09T19:45:39.124838+00:00",
-     "translated": true,
-     "spark": [
-      23,
-      25,
-      25,
-      25,
-      25,
-      25,
-      31,
-      34,
-      37
-     ],
-     "change_pct": 60.9,
-     "trajectory": "stable",
-     "confidence": 1.0,
-     "velocity": 0.5981972797563939
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=SoLWCYnc-Bs",
-     "title": "الذكاء الاصطناعي يبقي علماء الرياضيات غاضبين",
-     "summary": "",
-     "source": "youtube",
-     "source_label": "ColdFusion",
-     "image": "https://i.ytimg.com/vi/SoLWCYnc-Bs/hqdefault.jpg",
-     "section": "ai",
-     "score": 70.0,
-     "raw_score": 735000,
-     "first_seen": "2026-10-10T16:35:29.566676+00:00",
-     "translated": true,
-     "spark": [],
-     "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://dev.to/gramli/to-retry-or-not-to-retry-that-is-the-question-1j2l",
-     "title": "لإعادة المحاولة أم لا لإعادة المحاولة؟ هذا هو السؤال.",
-     "summary": "هذا تقديم لتحدي Kaggle Benchmarking، أولئك الذين قرأوا مقالاتي يعرفون أن...",
-     "source": "devto",
-     "source_label": "",
-     "image": "",
-     "section": "ai",
-     "score": 67.2,
-     "raw_score": 64,
-     "first_seen": "2026-10-09T19:45:39.124838+00:00",
-     "translated": true,
-     "spark": [
-      52,
-      53,
-      53,
-      53,
-      53,
-      53,
-      55,
-      59,
-      64
-     ],
-     "change_pct": 23.1,
-     "trajectory": "stable",
-     "confidence": 1.0,
-     "velocity": 0.9969954662606566
-    },
-    {
-     "url": "https://terrytao.wordpress.com/2026/10/09/what-mathematicians-should-know-about-the-lean-theorem-proverquestions-of-reliability-and-ai/",
-     "title": "ما يجب أن يعرفه علماء الرياضيات عن نظرية لين بروفر: الموثوقية والذكاء الاصطناعي",
-     "summary": "",
-     "source": "hackernews",
-     "source_label": "",
-     "image": "",
-     "section": "ai",
-     "score": 65.5,
-     "raw_score": 166,
-     "first_seen": "2026-10-10T03:20:25.441641+00:00",
-     "translated": true,
-     "spark": [
-      43,
-      130,
-      166
-     ],
-     "change_pct": 286.0,
-     "trajectory": "stable",
-     "confidence": 0.375,
-     "velocity": 7.178367357076728
-    },
-    {
-     "url": "https://blog.janestreet.com/can-you-use-autoregressive-diffusion-to-generate-market-data/",
-     "title": "هل يمكنك استخدام الانتشار الانحداري التلقائي لتوليد بيانات السوق ؟",
-     "summary": "",
-     "source": "hackernews",
-     "source_label": "",
-     "image": "",
-     "section": "ai",
-     "score": 62.1,
-     "raw_score": 153,
-     "first_seen": "2026-10-10T03:20:25.441641+00:00",
-     "translated": true,
-     "spark": [
-      25,
-      100,
-      153
-     ],
-     "change_pct": 512.0,
-     "trajectory": "rising",
-     "confidence": 0.375,
-     "velocity": 10.56815194236296
-    },
-    {
-     "url": "https://community.bitwarden.com/t/published-version-update-in-app-stores/102750",
-     "title": "طراز ترخيص Bitwarden المزدوج",
-     "summary": "",
-     "source": "hackernews",
-     "source_label": "",
-     "image": "",
-     "section": "ai",
-     "score": 58.6,
-     "raw_score": 151,
-     "first_seen": "2026-10-10T16:35:29.566676+00:00",
-     "translated": true,
-     "spark": [],
-     "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
-     "velocity": 0.0
-    },
-    {
      "url": "https://dev.to/james_anderson_h/the-witness-was-the-suspect-why-ai-audit-logs-cant-be-trusted-2190",
      "title": "كان الشاهد هو المشتبه به: لماذا لا يمكن الوثوق بسجلات تدقيق الذكاء الاصطناعي",
      "summary": "وكيل الذكاء الاصطناعي يفعل شيئًا لا ينبغي له فعله. يقوم بتسريب البيانات، أو مسح قاعدة البيانات الخاطئة، أو إجراء مكالمة...",
@@ -911,7 +842,7 @@
      "source_label": "",
      "image": "",
      "section": "ai",
-     "score": 58.6,
+     "score": 62.1,
      "raw_score": 61,
      "first_seen": "2026-10-09T19:45:39.124838+00:00",
      "translated": true,
@@ -924,6 +855,7 @@
       60,
       61,
       61,
+      61,
       61
      ],
      "change_pct": 3.4,
@@ -932,22 +864,26 @@
      "velocity": 0.0
     },
     {
-     "url": "https://github.com/rociiu/talorys",
-     "title": "Talorys – وكيل ذكاء اصطناعي شخصي مستضاف ذاتيًا في فئة Cloudflare المجانية",
+     "url": "https://deadsimpletech.com/blog/llms-arent-inevitable",
+     "title": "هناك القليل الذي \"لا مفر منه\" حول الذكاء الاصطناعي",
      "summary": "",
-     "source": "hackernews",
+     "source": "lobsters",
      "source_label": "",
      "image": "",
      "section": "ai",
-     "score": 55.2,
-     "raw_score": 138,
+     "score": 52.2,
+     "raw_score": 19,
      "first_seen": "2026-10-10T11:34:35.322089+00:00",
      "translated": true,
-     "spark": [],
-     "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
-     "velocity": 0.0
+     "spark": [
+      5,
+      17,
+      19
+     ],
+     "change_pct": 280.0,
+     "trajectory": "stable",
+     "confidence": 0.375,
+     "velocity": 0.4665739476186319
     },
     {
      "url": "https://arxiv.org/abs/2610.12466v1",
@@ -962,6 +898,7 @@
      "first_seen": "2026-10-09T21:30:39.006706+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -985,7 +922,7 @@
      "image": "https://opengraph.githubassets.com/1/morluto/rea",
      "section": "ai",
      "score": 50.0,
-     "raw_score": 65696,
+     "raw_score": 69291,
      "first_seen": "2026-10-09T21:30:39.006706+00:00",
      "translated": false,
      "spark": [
@@ -996,12 +933,41 @@
       43129,
       49639,
       60095,
-      65696
+      65696,
+      69291
      ],
-     "change_pct": 52.3,
+     "change_pct": 60.7,
      "trajectory": "rising",
      "confidence": 1.0,
-     "velocity": 1116.8343213051876
+     "velocity": 838.6666708444908
+    },
+    {
+     "url": "https://thehackernews.com/2026/10/anthropic-launches-free-ai.html",
+     "title": "Anthropic تطلق أداة فحص مجانية لثغرات الذكاء الاصطناعي للمشاريع مفتوحة المصدر",
+     "summary": "Anthropic on Thursday unveiled OSS Scanner as an opt-in vulnerability scanner to help secure the open-source ecosystem using artificial intelligence (AI). \"It's an opt-in service informed by our experience using Claude…",
+     "source": "rss",
+     "source_label": "The Hacker News",
+     "image": "",
+     "section": "ai",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-09T21:30:39.006706+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
+     "velocity": 0.0
     },
     {
      "url": "https://aws.amazon.com/blogs/aws/aws-weekly-roundup-gpt-6-sol-and-luna-claude-opus-5-5-on-amazon-bedrock-strands-harness-and-more-september-28-2026/",
@@ -1016,6 +982,7 @@
      "first_seen": "2026-10-09T21:30:39.006706+00:00",
      "translated": false,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -1050,6 +1017,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -1058,11 +1026,39 @@
      "velocity": 0.0
     },
     {
-     "url": "https://thehackernews.com/2026/10/anthropic-launches-free-ai.html",
-     "title": "Anthropic تطلق أداة فحص مجانية لثغرات الذكاء الاصطناعي للمشاريع مفتوحة المصدر",
-     "summary": "Anthropic on Thursday unveiled OSS Scanner as an opt-in vulnerability scanner to help secure the open-source ecosystem using artificial intelligence (AI). \"It's an opt-in service informed by our experience using Claude…",
+     "url": "https://blog.google/innovation-and-ai/technology/ai/ai-for-societal-impact/",
+     "title": "الذكاء الاصطناعي من أجل التأثير المجتمعي",
+     "summary": "استكشف هذه المجموعة لمعرفة كيف يستخدم الخبراء والقادة المحليون اختراقات الذكاء الاصطناعي لضمان قدرة الجميع على مشاركة فرصة الذكاء الاصطناعي.",
      "source": "rss",
-     "source_label": "The Hacker News",
+     "source_label": "Google AI Blog",
+     "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/Health_Header.gif",
+     "section": "ai",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-09T21:30:39.006706+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www.technologyreview.com/2026/10/08/1145923/ai-breakthroughs-in-robotics-wont-change-your-life-any-time-soon/",
+     "title": "لن تغير اختراقات الذكاء الاصطناعي في مجال الروبوتات حياتك في أي وقت قريب",
+     "summary": "القصة عبارة عن تعاون بين MIT Technology Review وAventine، وهي مؤسسة بحثية غير ربحية تعمل على إنشاء ودعم محتوى حول كيفية تغيير التكنولوجيا والعلوم لطريقة حياتنا. ظهر روبوت على شكل إنسان – أبيض برأس وجذع أسود – في مقاطع…",
+     "source": "rss",
+     "source_label": "MIT Technology Review",
      "image": "",
      "section": "ai",
      "score": 50.0,
@@ -1070,6 +1066,35 @@
      "first_seen": "2026-10-09T21:30:39.006706+00:00",
      "translated": true,
      "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://huggingface.co/blog/open-tts-leaderboard",
+     "title": "لوحة المتصدرين المفتوحة لتحويل النص إلى كلام: تقييم قابل للتطوير لتحويل النص إلى كلام متعدد اللغات واستنساخ الصوت",
+     "summary": "",
+     "source": "rss",
+     "source_label": "Hugging Face Blog",
+     "image": "",
+     "section": "ai",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-09T21:30:39.006706+00:00",
+     "translated": true,
+     "spark": [
+      0,
       0,
       0,
       0,
@@ -1098,32 +1123,6 @@
      "translated": true,
      "spark": [
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 1.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://blog.google/innovation-and-ai/technology/ai/ai-for-societal-impact/",
-     "title": "الذكاء الاصطناعي من أجل التأثير المجتمعي",
-     "summary": "استكشف هذه المجموعة لمعرفة كيف يستخدم الخبراء والقادة المحليون اختراقات الذكاء الاصطناعي لضمان قدرة الجميع على مشاركة فرصة الذكاء الاصطناعي.",
-     "source": "rss",
-     "source_label": "Google AI Blog",
-     "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/Health_Header.gif",
-     "section": "ai",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-09T21:30:39.006706+00:00",
-     "translated": true,
-     "spark": [
       0,
       0,
       0,
@@ -1164,6 +1163,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -1184,6 +1184,7 @@
      "first_seen": "2026-10-09T21:30:39.006706+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -1218,6 +1219,35 @@
       0,
       0,
       0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://aitnews.com/2026/10/09/%d8%ac%d9%88%d8%ac%d9%84-%d8%aa%d8%b7%d9%84%d9%82-%d8%a3%d8%af%d8%a7%d8%a9-%d8%b0%d9%83%d8%a7%d8%a1-%d8%a7%d8%b5%d8%b7%d9%86%d8%a7%d8%b9%d9%8a-%d8%aa%d8%b3%d8%ac%d9%84-%d8%a7%d9%84%d8%a7%d8%ac%d8%aa/",
+     "title": "جوجل تطلق أداة ذكاء اصطناعي تسجل الاجتماعات وتفرّغها دون إنترنت",
+     "summary": "",
+     "source": "rss",
+     "source_label": "البوابة العربية للأخبار التقنية",
+     "image": "https://aitnews.com/wp-content/uploads/2026/10/google-ai-edge-foresight-1130x720.jpg",
+     "section": "arabic",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-09T21:30:39.006706+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0
      ],
      "change_pct": null,
@@ -1239,15 +1269,19 @@
      "source_label": "",
      "image": "",
      "section": "security",
-     "score": 82.8,
-     "raw_score": 313,
+     "score": 93.1,
+     "raw_score": 372,
      "first_seen": "2026-10-10T11:34:35.322089+00:00",
      "translated": true,
-     "spark": [],
+     "spark": [
+      0,
+      313,
+      372
+     ],
      "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
-     "velocity": 0.0
+     "trajectory": "rising",
+     "confidence": 0.375,
+     "velocity": 13.763931454749642
     },
     {
      "url": "https://cphpost.dk/2026-10-10/news/round-up/123456-password-used-in-massive-danish-cpr-data-breach/",
@@ -1257,15 +1291,19 @@
      "source_label": "",
      "image": "",
      "section": "security",
-     "score": 79.3,
-     "raw_score": 306,
+     "score": 89.7,
+     "raw_score": 357,
      "first_seen": "2026-10-10T11:34:35.322089+00:00",
      "translated": true,
-     "spark": [],
+     "spark": [
+      0,
+      306,
+      357
+     ],
      "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
-     "velocity": 0.0
+     "trajectory": "rising",
+     "confidence": 0.375,
+     "velocity": 11.897635664275114
     },
     {
      "url": "https://krebsonsecurity.com/2026/08/two-alleged-teampcp-hackers-arrested-in-australia/",
@@ -1280,6 +1318,7 @@
      "first_seen": "2026-10-09T21:30:39.006706+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -1314,6 +1353,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -1335,32 +1375,6 @@
      "translated": true,
      "spark": [
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 1.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://krebsonsecurity.com/2026/09/microsoft-plugs-nearly-1000-security-holes/",
-     "title": "مايكروسوفت تسد ما يقرب من 1000 ثغرة أمنية",
-     "summary": "أصدرت شركة مايكروسوفت اليوم تحديثات لسد ما لا يقل عن 974 ثغرة أمنية في أنظمة التشغيل ويندوز وغيرها من البرامج، وهي أكبر دفعة تصحيحية منفردة على الإطلاق. تقول مايكروسوفت إن الذكاء الاصطناعي يساعد في تسريع اكتشاف الثغرات…",
-     "source": "rss",
-     "source_label": "Krebs on Security",
-     "image": "",
-     "section": "security",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-09T21:30:39.006706+00:00",
-     "translated": true,
-     "spark": [
       0,
       0,
       0,
@@ -1395,6 +1409,35 @@
       0,
       0,
       0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://krebsonsecurity.com/2026/09/microsoft-plugs-nearly-1000-security-holes/",
+     "title": "مايكروسوفت تسد ما يقرب من 1000 ثغرة أمنية",
+     "summary": "أصدرت شركة مايكروسوفت اليوم تحديثات لسد ما لا يقل عن 974 ثغرة أمنية في أنظمة التشغيل ويندوز وغيرها من البرامج، وهي أكبر دفعة تصحيحية منفردة على الإطلاق. تقول مايكروسوفت إن الذكاء الاصطناعي يساعد في تسريع اكتشاف الثغرات…",
+     "source": "rss",
+     "source_label": "Krebs on Security",
+     "image": "",
+     "section": "security",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-09T21:30:39.006706+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0
      ],
      "change_pct": null,
@@ -1416,32 +1459,6 @@
      "translated": true,
      "spark": [
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 1.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://krebsonsecurity.com/2026/09/data-broker-radaris-loses-domains-in-privacy-fight/",
-     "title": "وسيط البيانات Radaris يخسر نطاقاته في معركة الخصوصية",
-     "summary": "لطالما اشتهرت شركة وساطة بيانات المستهلك Radaris.com بتجاهل طلبات إزالة المعلومات الشخصية من إمبراطوريتها الواسعة من خدمات البحث عن الأشخاص عبر الإنترنت. اشتعلت هذه السمعة مع الشركة مؤخرًا في دعوى قضائية تزعم أن Radaris…",
-     "source": "rss",
-     "source_label": "Krebs on Security",
-     "image": "",
-     "section": "security",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-09T21:30:39.006706+00:00",
-     "translated": true,
-     "spark": [
       0,
       0,
       0,
@@ -1476,6 +1493,35 @@
       0,
       0,
       0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://krebsonsecurity.com/2026/09/data-broker-radaris-loses-domains-in-privacy-fight/",
+     "title": "وسيط البيانات Radaris يخسر نطاقاته في معركة الخصوصية",
+     "summary": "لطالما اشتهرت شركة وساطة بيانات المستهلك Radaris.com بتجاهل طلبات إزالة المعلومات الشخصية من إمبراطوريتها الواسعة من خدمات البحث عن الأشخاص عبر الإنترنت. اشتعلت هذه السمعة مع الشركة مؤخرًا في دعوى قضائية تزعم أن Radaris…",
+     "source": "rss",
+     "source_label": "Krebs on Security",
+     "image": "",
+     "section": "security",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-09T21:30:39.006706+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0
      ],
      "change_pct": null,
@@ -1503,6 +1549,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -1517,34 +1564,6 @@
    "name": "تطوير الويب",
    "stories": [
     {
-     "url": "https://deno.com/blog/cloudflare",
-     "title": "كلاود فلير تستحوذ على دينو",
-     "summary": "",
-     "source": "hackernews",
-     "source_label": "",
-     "image": "",
-     "section": "web",
-     "score": 100.0,
-     "raw_score": 1307,
-     "first_seen": "2026-10-09T19:45:39.124838+00:00",
-     "translated": true,
-     "spark": [
-      44,
-      934,
-      934,
-      934,
-      934,
-      934,
-      1101,
-      1253,
-      1307
-     ],
-     "change_pct": 2870.5,
-     "trajectory": "rising",
-     "confidence": 1.0,
-     "velocity": 10.76755103561509
-    },
-    {
      "url": "https://dev.to/anthonymax/embedcatalog-is-participating-in-hacktoberfest-2026-7f4",
      "title": "يشارك EmbedCatalog في Hacktoberfest 2026",
      "summary": "مرحباً جميعاً! ربما يكون الوقت متأخرًا بعض الشيء، ولكن في هذه المقالة، أود أن أشارككم أن مشروعي الجديد هو...",
@@ -1557,6 +1576,7 @@
      "first_seen": "2026-10-09T19:45:39.124838+00:00",
      "translated": false,
      "spark": [
+      138,
       138,
       138,
       138,
@@ -1580,19 +1600,20 @@
      "source_label": "",
      "image": "",
      "section": "web",
-     "score": 91.7,
-     "raw_score": 51,
+     "score": 87.0,
+     "raw_score": 53,
      "first_seen": "2026-10-10T03:20:25.441641+00:00",
      "translated": true,
      "spark": [
       26,
       43,
-      51
+      51,
+      53
      ],
-     "change_pct": 96.2,
+     "change_pct": 103.8,
      "trajectory": "stable",
-     "confidence": 0.375,
-     "velocity": 1.5951927460170505
+     "confidence": 0.5,
+     "velocity": 0.4665739476186319
     },
     {
      "url": "https://dev.to/nyaomaru/migrating-a-real-typescript-oss-library-from-tsup-to-tsdown-5b80",
@@ -1602,7 +1623,7 @@
      "source_label": "",
      "image": "",
      "section": "web",
-     "score": 74.1,
+     "score": 67.2,
      "raw_score": 65,
      "first_seen": "2026-10-09T19:45:39.124838+00:00",
      "translated": false,
@@ -1615,29 +1636,12 @@
       64,
       64,
       65,
+      65,
       65
      ],
      "change_pct": 1.6,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=iyYpMtZ_9IM",
-     "title": "الشيء الكبير التالي لشركة آبل يصل في 13 أكتوبر",
-     "summary": "",
-     "source": "youtube",
-     "source_label": "MacRumors",
-     "image": "https://i.ytimg.com/vi/iyYpMtZ_9IM/hqdefault.jpg",
-     "section": "web",
-     "score": 65.9,
-     "raw_score": 155000,
-     "first_seen": "2026-10-10T16:35:29.566676+00:00",
-     "translated": true,
-     "spark": [],
-     "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
      "velocity": 0.0
     }
    ]
@@ -1647,34 +1651,6 @@
    "name": "تطبيقات الجوال",
    "stories": [
     {
-     "url": "https://carrierexplode.com/",
-     "title": "إظهار HN: Carrier-Explode: تم فك تشفير إعدادات الناقل لـ iPhone وPixel وGalaxy",
-     "summary": "",
-     "source": "hackernews",
-     "source_label": "",
-     "image": "",
-     "section": "mobile",
-     "score": 86.2,
-     "raw_score": 379,
-     "first_seen": "2026-10-09T19:45:39.124838+00:00",
-     "translated": false,
-     "spark": [
-      44,
-      0,
-      0,
-      0,
-      0,
-      0,
-      228,
-      336,
-      379
-     ],
-     "change_pct": 761.4,
-     "trajectory": "stable",
-     "confidence": 1.0,
-     "velocity": 8.574161009841648
-    },
-    {
      "url": "https://www.youtube.com/watch?v=AmoC6hfqYOU",
      "title": "Fitbit Air بعد 120 يومًا: انتهيت من الساعات!",
      "summary": "",
@@ -1682,8 +1658,8 @@
      "source_label": "Android Authority",
      "image": "https://i.ytimg.com/vi/AmoC6hfqYOU/hqdefault.jpg",
      "section": "mobile",
-     "score": 53.5,
-     "raw_score": 91000,
+     "score": 56.9,
+     "raw_score": 98000,
      "first_seen": "2026-10-10T16:35:29.566676+00:00",
      "translated": true,
      "spark": [],
@@ -1705,6 +1681,7 @@
      "first_seen": "2026-10-09T21:30:39.006706+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -1734,11 +1711,12 @@
      "spark": [
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.375,
+     "confidence": 0.5,
      "velocity": 0.0
     },
     {
@@ -1753,28 +1731,14 @@
      "raw_score": 0,
      "first_seen": "2026-10-10T11:34:35.322089+00:00",
      "translated": true,
-     "spark": [],
+     "spark": [
+      0,
+      0,
+      0
+     ],
      "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.androidauthority.com/switching-2fa-service-authy-vs-ente-3719540/",
-     "title": "قضيت عطلة نهاية الأسبوع في تبديل خدمات المصادقة الثنائية، ولم أكن لأتمنى ذلك لأسوأ أعدائي",
-     "summary": "أؤجله لأطول فترة ممكنة.",
-     "source": "rss",
-     "source_label": "Android Authority",
-     "image": "",
-     "section": "mobile",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-10T11:34:35.322089+00:00",
-     "translated": true,
-     "spark": [],
-     "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
+     "trajectory": "dead",
+     "confidence": 0.375,
      "velocity": 0.0
     },
     {
@@ -1788,6 +1752,29 @@
      "score": 50.0,
      "raw_score": 0,
      "first_seen": "2026-10-10T03:20:25.441641+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 0.5,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www.androidauthority.com/switching-2fa-service-authy-vs-ente-3719540/",
+     "title": "قضيت عطلة نهاية الأسبوع في تبديل خدمات المصادقة الثنائية، ولم أكن لأتمنى ذلك لأسوأ أعدائي",
+     "summary": "أؤجله لأطول فترة ممكنة.",
+     "source": "rss",
+     "source_label": "Android Authority",
+     "image": "",
+     "section": "mobile",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-10T11:34:35.322089+00:00",
      "translated": true,
      "spark": [
       0,
@@ -1813,8 +1800,8 @@
      "source_label": "MacRumors",
      "image": "https://i.ytimg.com/vi/S0siON9HYfk/hqdefault.jpg",
      "section": "hardware",
-     "score": 61.8,
-     "raw_score": 147000,
+     "score": 65.6,
+     "raw_score": 153000,
      "first_seen": "2026-10-10T16:35:29.566676+00:00",
      "translated": true,
      "spark": [],
@@ -1831,14 +1818,43 @@
      "source_label": "Asianometry",
      "image": "https://i.ytimg.com/vi/wJRfoWXTU80/hqdefault.jpg",
      "section": "hardware",
-     "score": 57.6,
-     "raw_score": 97000,
+     "score": 61.2,
+     "raw_score": 101000,
      "first_seen": "2026-10-10T16:35:29.566676+00:00",
      "translated": true,
      "spark": [],
      "change_pct": null,
      "trajectory": "new",
      "confidence": 0.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://dev.to/mikachu/i-write-on-a-2006-imac-and-code-on-a-200-laptop-9n4",
+     "title": "أنا أكتب على جهاز iMac موديل 2006 وأكتب على جهاز كمبيوتر محمول بقيمة 200 دولار",
+     "summary": "لطالما أحببت فكرة إعادة استخدام الأجهزة القديمة، خاصة عندما تكون أكثر من قادرة على...",
+     "source": "devto",
+     "source_label": "",
+     "image": "",
+     "section": "hardware",
+     "score": 53.4,
+     "raw_score": 56,
+     "first_seen": "2026-10-09T19:45:39.124838+00:00",
+     "translated": true,
+     "spark": [
+      53,
+      53,
+      53,
+      53,
+      53,
+      53,
+      53,
+      56,
+      56,
+      56
+     ],
+     "change_pct": 5.7,
+     "trajectory": "stable",
+     "confidence": 1.0,
      "velocity": 0.0
     },
     {
@@ -1853,10 +1869,14 @@
      "raw_score": 0,
      "first_seen": "2026-10-10T11:34:35.322089+00:00",
      "translated": true,
-     "spark": [],
+     "spark": [
+      0,
+      0,
+      0
+     ],
      "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
+     "trajectory": "dead",
+     "confidence": 0.375,
      "velocity": 0.0
     }
    ]
@@ -1873,8 +1893,8 @@
      "source_label": "",
      "image": "",
      "section": "devops",
-     "score": 87.5,
-     "raw_score": 50,
+     "score": 91.3,
+     "raw_score": 58,
      "first_seen": "2026-10-09T19:45:39.124838+00:00",
      "translated": true,
      "spark": [
@@ -1886,12 +1906,13 @@
       24,
       37,
       46,
-      50
+      50,
+      58
      ],
-     "change_pct": 177.8,
+     "change_pct": 222.2,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 0.7975963730085253
+     "velocity": 1.8662957904745276
     },
     {
      "url": "https://github.com/boykopovar/AnyPS5",
@@ -1902,7 +1923,7 @@
      "image": "https://opengraph.githubassets.com/1/boykopovar/AnyPS5",
      "section": "devops",
      "score": 50.0,
-     "raw_score": 25467,
+     "raw_score": 26264,
      "first_seen": "2026-10-09T21:30:39.006706+00:00",
      "translated": false,
      "spark": [
@@ -1913,12 +1934,13 @@
       21673,
       22782,
       24336,
-      25467
+      25467,
+      26264
      ],
-     "change_pct": 17.5,
+     "change_pct": 21.2,
      "trajectory": "rising",
      "confidence": 1.0,
-     "velocity": 225.52037446816053
+     "velocity": 185.92971812602482
     },
     {
      "url": "https://aws.amazon.com/blogs/aws/celebrating-our-newest-aws-heroes-september-2026/",
@@ -1933,6 +1955,7 @@
      "first_seen": "2026-10-09T21:30:39.006706+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -1973,6 +1996,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -2000,6 +2024,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -2019,10 +2044,14 @@
      "raw_score": 0,
      "first_seen": "2026-10-10T11:34:35.322089+00:00",
      "translated": true,
-     "spark": [],
+     "spark": [
+      0,
+      0,
+      0
+     ],
      "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
+     "trajectory": "dead",
+     "confidence": 0.375,
      "velocity": 0.0
     },
     {
@@ -2038,6 +2067,7 @@
      "first_seen": "2026-10-09T21:30:39.006706+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -2066,8 +2096,8 @@
      "source_label": "",
      "image": "",
      "section": "lang",
-     "score": 95.8,
-     "raw_score": 57,
+     "score": 95.7,
+     "raw_score": 62,
      "first_seen": "2026-10-09T19:45:39.124838+00:00",
      "translated": false,
      "spark": [
@@ -2079,40 +2109,13 @@
       14,
       31,
       47,
-      57
+      57,
+      62
      ],
-     "change_pct": 470.0,
+     "change_pct": 520.0,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 1.9939909325213132
-    },
-    {
-     "url": "https://dev.to/sizzlebop/turn-your-github-contribution-graph-into-an-ascii-city-ic5",
-     "title": "قم بتحويل الرسم البياني لمساهمة GitHub إلى مدينة ASCII",
-     "summary": "قررت أن الرسم البياني العادي لمساهمة GitHub ليس كافيًا. لذلك حولت ملكيتي إلى مدينة. و...",
-     "source": "devto",
-     "source_label": "",
-     "image": "",
-     "section": "lang",
-     "score": 67.2,
-     "raw_score": 64,
-     "first_seen": "2026-10-09T19:45:39.124838+00:00",
-     "translated": true,
-     "spark": [
-      64,
-      64,
-      64,
-      64,
-      64,
-      64,
-      64,
-      64,
-      64
-     ],
-     "change_pct": 0.0,
-     "trajectory": "stable",
-     "confidence": 1.0,
-     "velocity": 0.0
+     "velocity": 1.1664348690465798
     },
     {
      "url": "https://00f.net/2026/10/09/llvm-compiles-branch-free-code-into-branches-on-risc-v/",
@@ -2122,8 +2125,8 @@
      "source_label": "",
      "image": "",
      "section": "lang",
-     "score": 66.7,
-     "raw_score": 23,
+     "score": 65.2,
+     "raw_score": 25,
      "first_seen": "2026-10-09T21:30:39.006706+00:00",
      "translated": true,
      "spark": [
@@ -2134,12 +2137,13 @@
       6,
       12,
       20,
-      23
+      23,
+      25
      ],
-     "change_pct": 283.3,
+     "change_pct": 316.7,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 0.5981972797563939
+     "velocity": 0.4665739476186319
     },
     {
      "url": "https://github.com/storytold/artcraft",
@@ -2150,7 +2154,7 @@
      "image": "https://opengraph.githubassets.com/1/storytold/artcraft",
      "section": "lang",
      "score": 50.0,
-     "raw_score": 13522,
+     "raw_score": 14066,
      "first_seen": "2026-10-09T21:30:39.006706+00:00",
      "translated": false,
      "spark": [
@@ -2161,12 +2165,13 @@
       11124,
       11814,
       12840,
-      13522
+      13522,
+      14066
      ],
-     "change_pct": 21.6,
+     "change_pct": 26.4,
      "trajectory": "rising",
      "confidence": 1.0,
-     "velocity": 135.99018159795355
+     "velocity": 126.90811375226788
     }
    ]
   },
@@ -2187,6 +2192,7 @@
      "first_seen": "2026-10-09T21:30:39.006706+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -2221,6 +2227,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -2248,6 +2255,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -2268,6 +2276,7 @@
      "first_seen": "2026-10-09T21:30:39.006706+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -2309,12 +2318,13 @@
       87,
       87,
       87,
+      88,
       88
      ],
      "change_pct": 1.1,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 0.19939909325213132
+     "velocity": 0.0
     },
     {
      "url": "https://dev.to/xulingfeng/what-do-you-drink-while-you-work-17bm",
@@ -2324,8 +2334,8 @@
      "source_label": "",
      "image": "",
      "section": "careers",
-     "score": 62.1,
-     "raw_score": 63,
+     "score": 79.3,
+     "raw_score": 74,
      "first_seen": "2026-10-10T16:35:29.566676+00:00",
      "translated": true,
      "spark": [],
@@ -2347,6 +2357,7 @@
      "first_seen": "2026-10-09T21:30:39.006706+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -2381,11 +2392,30 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
      "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www.reddit.com/r/MachineLearning/comments/1x2lwja/i_built_a_onlogn_attention_system_that_retains_97/",
+     "title": "لقد قمت ببناء نظام الانتباه O(NlogN) الذي يحتفظ بدقة 97 ٪ على المدى الطويل (MQAR)[P]",
+     "summary": "ALHR - التوجيه الهرمي القابل للتعلم التكيفي هو نظام قائم على شجرة ثنائية ثابتة يستخدم وظائف قابلة للتعلم لتقليل كمية المفاتيح المستخدمة. يتطلب ذاكرة أقل ومقاييس أفضل بكثير من ذاكرة الوصول العشوائي الافتراضية",
+     "source": "reddit",
+     "source_label": "",
+     "image": "",
+     "section": "careers",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-10T20:52:41.204119+00:00",
+     "translated": true,
+     "spark": [],
+     "change_pct": null,
+     "trajectory": "new",
+     "confidence": 0.0,
      "velocity": 0.0
     }
    ]
@@ -2395,17 +2425,17 @@
    "name": "منوعات تقنية",
    "stories": [
     {
-     "url": "https://www.panarchy.org/roszak/politics.html",
-     "title": "المرض المسمى السياسة (1962)",
-     "summary": "Article URL: https://www.panarchy.org/roszak/politics.html Comments URL: https://news.ycombinator.com/item?id=50034141 Points: 20 # Comments: 11",
+     "url": "https://kotaku.com/we-might-be-cooked-as-these-vibe-coded-web-browser-ports-of-halo-the-simpsons-hit-and-run-and-gta-vice-city-seem-to-work-perfectly-2000743300",
+     "title": "منافذ متصفح Vibe المشفرة لـ Halo، The Simpsons: Hit and Run، GTA تعمل بشكل جيد",
+     "summary": "Article URL: https://kotaku.com/we-might-be-cooked-as-these-vibe-coded-web-browser-ports-of-halo-the-simpsons-hit-and-run-and-",
      "source": "rss",
      "source_label": "Hacker News Front Page",
      "image": "",
      "section": "misc",
      "score": 50.0,
      "raw_score": 0,
-     "first_seen": "2026-10-10T16:35:29.566676+00:00",
-     "translated": true,
+     "first_seen": "2026-10-10T20:52:41.204119+00:00",
+     "translated": false,
      "spark": [],
      "change_pct": null,
      "trajectory": "new",
@@ -2413,12 +2443,12 @@
      "velocity": 0.0
     },
     {
-     "url": "https://9to5mac.com/2026/10/09/daily-october-9-2026/",
-     "title": "9to5Mac يوميًا: 9 أكتوبر 2026 - الإعلان عن إطلاق \"Welcome Home\" من Apple، المزيد",
-     "summary": "استمع إلى إعادة",
+     "url": "https://9to5mac.com/2026/10/09/9to5mac-overtime-085-here-comes-the-homepad/",
+     "title": "9to5Mac العمل الإضافي 085: هنا يأتي HomePad",
+     "summary": "انضم إلى جيف و فرناندو أثناء الغوص في",
      "source": "rss",
      "source_label": "9to5Mac",
-     "image": "https://9to5mac.com/wp-content/uploads/sites/6/2021/12/9to5Mac-Daily-art-lead.jpg?quality=82&strip=all&w=1600",
+     "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/10/9to5Mac-Overtime-085-Here-comes-the-HomePad.jpg?quality=82&strip=all&w=1600",
      "section": "misc",
      "score": 50.0,
      "raw_score": 0,
@@ -2432,6 +2462,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -2440,16 +2471,16 @@
      "velocity": 0.0
     },
     {
-     "url": "https://www.theverge.com/entertainment/1008748/fjord-cristian-mungiu-interview",
-     "title": "يتخذ مدير المضيق البحري \"موقفًا محفوفًا بالمخاطر\" كمشرف",
+     "url": "https://www.theverge.com/tech/1008836/social-reckoning-cupertino-techlash-installer",
+     "title": "ذهب الـ techlash إلى هوليوود",
      "summary": "",
      "source": "rss",
      "source_label": "The Verge",
-     "image": "",
+     "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/Installer-147.jpg?quality=90&strip=all&crop=0,0,100,100",
      "section": "misc",
      "score": 50.0,
      "raw_score": 0,
-     "first_seen": "2026-10-10T11:34:35.322089+00:00",
+     "first_seen": "2026-10-10T16:35:29.566676+00:00",
      "translated": true,
      "spark": [],
      "change_pct": null,
@@ -2471,32 +2502,6 @@
      "translated": true,
      "spark": [
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 1.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://9to5mac.com/2026/10/09/9to5mac-overtime-085-here-comes-the-homepad/",
-     "title": "9to5Mac العمل الإضافي 085: هنا يأتي HomePad",
-     "summary": "انضم إلى جيف و فرناندو أثناء الغوص في",
-     "source": "rss",
-     "source_label": "9to5Mac",
-     "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/10/9to5Mac-Overtime-085-Here-comes-the-HomePad.jpg?quality=82&strip=all&w=1600",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-09T21:30:39.006706+00:00",
-     "translated": true,
-     "spark": [
       0,
       0,
       0,
@@ -2531,29 +2536,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
      "confidence": 1.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.theverge.com/transportation/1005502/telo-mt1-review-ev-tiny-truck",
-     "title": "تيلو MT1 هي شاحنة كبيرة محاصرة في جسم شاحنة صغيرة",
-     "summary": "",
-     "source": "rss",
-     "source_label": "The Verge",
-     "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/telo_lifestyle_07.jpg?quality=90&strip=all&crop=0,0,100,100",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-10T11:34:35.322089+00:00",
-     "translated": true,
-     "spark": [],
-     "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
      "velocity": 0.0
     },
     {
@@ -2569,6 +2557,7 @@
      "first_seen": "2026-10-09T21:30:39.006706+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -2603,6 +2592,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -2625,20 +2615,44 @@
      "spark": [
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.375,
+     "confidence": 0.5,
      "velocity": 0.0
     },
     {
-     "url": "https://www.theverge.com/tech/1008836/social-reckoning-cupertino-techlash-installer",
-     "title": "ذهب الـ techlash إلى هوليوود",
+     "url": "https://techcrunch.com/2026/10/09/elon-musk-intensifies-attack-on-ambani-over-starlink-india-launch-delay/",
+     "title": "إيلون ماسك يكثف هجومه على أمباني بسبب تأخير إطلاق ستارلينك الهند",
+     "summary": "اتهم إيلون ماسك الملياردير الهندي موكيش أمباني بمنع المنافسة.",
+     "source": "rss",
+     "source_label": "TechCrunch",
+     "image": "",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-10T03:20:25.441641+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 0.5,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www.theverge.com/tech/1008957/lg-mrgb95b-rgb-led-tv-review",
+     "title": "يعد تلفزيون LED RGB من LG مناسبًا لمواقف معينة، لكن OLED أفضل",
      "summary": "",
      "source": "rss",
      "source_label": "The Verge",
-     "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/Installer-147.jpg?quality=90&strip=all&crop=0,0,100,100",
+     "image": "",
      "section": "misc",
      "score": 50.0,
      "raw_score": 0,
@@ -2648,6 +2662,29 @@
      "change_pct": null,
      "trajectory": "new",
      "confidence": 0.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://9to5mac.com/2026/10/09/trendforce-warns-of-higher-notebook-prices-and-weaker-demand-in-2027/",
+     "title": "تريند فورس تحذر من ارتفاع أسعار أجهزة الكمبيوتر المحمولة وضعف الطلب في عام 2027",
+     "summary": "TrendForce projects that global notebook shipments could de",
+     "source": "rss",
+     "source_label": "9to5Mac",
+     "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/08/A-serious-Mac-screen-sharing-vulnerability-is-being-actively-exploited.jpg?quality=82&strip=all&w=1600",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-10T03:20:25.441641+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 0.5,
      "velocity": 0.0
     },
     {
@@ -2665,11 +2702,30 @@
      "spark": [
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.375,
+     "confidence": 0.5,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www.theverge.com/podcast/1008733/warner-skydance-paramount-ellison-debt-failure",
+     "title": "هل ستقتل Warner Bros. Skydance — أم سيقتل David Ellison Warner Bros ؟",
+     "summary": "",
+     "source": "rss",
+     "source_label": "The Verge",
+     "image": "",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-10T16:35:29.566676+00:00",
+     "translated": false,
+     "spark": [],
+     "change_pct": null,
+     "trajectory": "new",
+     "confidence": 0.0,
      "velocity": 0.0
     }
    ]
@@ -2682,7 +2738,7 @@
    "channel": "CNET",
    "image": "https://i.ytimg.com/vi/Nm4lbhLaESs/hqdefault.jpg",
    "published": "2026-10-10T00:00:00+00:00",
-   "views": 88000,
+   "views": 96000,
    "duration": 373
   },
   {
@@ -2691,7 +2747,7 @@
    "channel": "Engadget",
    "image": "https://i.ytimg.com/vi/gDayhWUyXOs/hqdefault.jpg",
    "published": "2026-10-10T00:00:00+00:00",
-   "views": 6600,
+   "views": 6900,
    "duration": 204
   },
   {
@@ -2700,7 +2756,7 @@
    "channel": "TechCrunch",
    "image": "https://i.ytimg.com/vi/ZDKNAbPjwLw/hqdefault.jpg",
    "published": "2026-10-10T00:00:00+00:00",
-   "views": 1000,
+   "views": 1100,
    "duration": 2155
   },
   {
@@ -2709,7 +2765,7 @@
    "channel": "TechCrunch",
    "image": "https://i.ytimg.com/vi/cRdy7DXdJiY/hqdefault.jpg",
    "published": "2026-10-10T00:00:00+00:00",
-   "views": 869,
+   "views": 896,
    "duration": 3404
   },
   {
@@ -2718,7 +2774,7 @@
    "channel": "Android Authority",
    "image": "https://i.ytimg.com/vi/VaxjK_zoZdA/hqdefault.jpg",
    "published": "2026-10-10T00:00:00+00:00",
-   "views": 86000,
+   "views": 91000,
    "duration": 661
   },
   {
@@ -2727,7 +2783,7 @@
    "channel": "MacRumors",
    "image": "https://i.ytimg.com/vi/xFd_ZXri820/hqdefault.jpg",
    "published": "2026-10-10T00:00:00+00:00",
-   "views": 78000,
+   "views": 80000,
    "duration": 368
   },
   {
@@ -2736,7 +2792,7 @@
    "channel": "Matt Wolfe",
    "image": "https://i.ytimg.com/vi/NUizyuGj-kE/hqdefault.jpg",
    "published": "2026-10-10T00:00:00+00:00",
-   "views": 78000,
+   "views": 85000,
    "duration": 2128
   },
   {
@@ -2754,26 +2810,8 @@
    "channel": "Asianometry",
    "image": "https://i.ytimg.com/vi/wJRfoWXTU80/hqdefault.jpg",
    "published": "2026-10-10T00:00:00+00:00",
-   "views": 97000,
+   "views": 101000,
    "duration": 817
-  },
-  {
-   "url": "https://www.youtube.com/watch?v=SoLWCYnc-Bs",
-   "title": "الذكاء الاصطناعي يبقي علماء الرياضيات غاضبين",
-   "channel": "ColdFusion",
-   "image": "https://i.ytimg.com/vi/SoLWCYnc-Bs/hqdefault.jpg",
-   "published": "2026-10-10T00:00:00+00:00",
-   "views": 735000,
-   "duration": 1337
-  },
-  {
-   "url": "https://www.youtube.com/watch?v=K6QJp1edjmU",
-   "title": "أبرز أحداث Windows وSurface وNvidia: تم الإعلان عن كل شيء في 16 دقيقة",
-   "channel": "CNET",
-   "image": "https://i.ytimg.com/vi/K6QJp1edjmU/hqdefault.jpg",
-   "published": "2026-10-09T00:00:00+00:00",
-   "views": 0,
-   "duration": 974
   },
   {
    "url": "https://www.youtube.com/watch?v=bIjZrAHtTa0",
@@ -2781,7 +2819,7 @@
    "channel": "Engadget",
    "image": "https://i.ytimg.com/vi/bIjZrAHtTa0/hqdefault.jpg",
    "published": "2026-10-09T00:00:00+00:00",
-   "views": 50000,
+   "views": 53000,
    "duration": 280
   },
   {
@@ -2790,7 +2828,7 @@
    "channel": "Engadget",
    "image": "https://i.ytimg.com/vi/2xJj_ycqXdo/hqdefault.jpg",
    "published": "2026-10-09T00:00:00+00:00",
-   "views": 81000,
+   "views": 86000,
    "duration": 237
   },
   {
@@ -2799,7 +2837,7 @@
    "channel": "Android Authority",
    "image": "https://i.ytimg.com/vi/AmoC6hfqYOU/hqdefault.jpg",
    "published": "2026-10-09T00:00:00+00:00",
-   "views": 91000,
+   "views": 98000,
    "duration": 482
   },
   {
@@ -2808,7 +2846,7 @@
    "channel": "MacRumors",
    "image": "https://i.ytimg.com/vi/S0siON9HYfk/hqdefault.jpg",
    "published": "2026-10-09T00:00:00+00:00",
-   "views": 147000,
+   "views": 153000,
    "duration": 396
   },
   {
@@ -2821,22 +2859,31 @@
    "duration": 1243
   },
   {
+   "url": "https://www.youtube.com/watch?v=SoLWCYnc-Bs",
+   "title": "الذكاء الاصطناعي يبقي علماء الرياضيات غاضبين",
+   "channel": "ColdFusion",
+   "image": "https://i.ytimg.com/vi/SoLWCYnc-Bs/hqdefault.jpg",
+   "published": "2026-10-09T00:00:00+00:00",
+   "views": 758000,
+   "duration": 1337
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=K6QJp1edjmU",
+   "title": "أبرز أحداث Windows وSurface وNvidia: تم الإعلان عن كل شيء في 16 دقيقة",
+   "channel": "CNET",
+   "image": "https://i.ytimg.com/vi/K6QJp1edjmU/hqdefault.jpg",
+   "published": "2026-10-08T00:00:00+00:00",
+   "views": 0,
+   "duration": 974
+  },
+  {
    "url": "https://www.youtube.com/watch?v=qdqzAv5F1oo",
    "title": "يعمل منفذ USB - C الخاص بهاتفك أكثر بكثير من مجرد الشحن - إليك ما يمكنه فعله أيضًا",
    "channel": "Engadget",
    "image": "https://i.ytimg.com/vi/qdqzAv5F1oo/hqdefault.jpg",
    "published": "2026-10-08T00:00:00+00:00",
-   "views": 15000,
+   "views": 16000,
    "duration": 216
-  },
-  {
-   "url": "https://www.youtube.com/watch?v=iyYpMtZ_9IM",
-   "title": "الشيء الكبير التالي لشركة آبل يصل في 13 أكتوبر",
-   "channel": "MacRumors",
-   "image": "https://i.ytimg.com/vi/iyYpMtZ_9IM/hqdefault.jpg",
-   "published": "2026-10-08T00:00:00+00:00",
-   "views": 155000,
-   "duration": 265
   }
  ]
 }
