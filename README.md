@@ -8,7 +8,89 @@
 
 في كل ثلاث ساعات يجري خط إنتاج واحد: **جمع** العناصر من المصادر ← **فلترتها** (حد أدنى للنتيجة التحريرية وعمر أقصى وقائمة حجب) ← **ترجمتها** إلى العربية ← قياس **الزخم** من سجل الأيام السابقة (مسار، تسارع، شرارة) ← تجميع **عدد** يومي بأقسام (ذكاء اصطناعي، أمن رقمي، ويب…) ← **موقع**: توليد HTML وRSS وPDF في مجلد `site/` ونشرها على GitHub Pages؛ وإن قلّت العناصر عن الحد الأدنى يُجهض البناء ويبقى الموقع السابق كما هو.
 
+## البنية
+
+### نظرة عامة
+
+```mermaid
+flowchart LR
+    subgraph SRC["المصادر الخارجية"]
+        direction TB
+        S1["GitHub · Hacker News · Reddit<br/>arXiv · Product Hunt · YouTube"]
+        S2["dev.to · Lobsters · Medium"]
+        S3["تغذيات RSS المختارة<br/>(منها تغذية عربية)"]
+    end
+
+    TR["trend_radar<br/>(مكتبة، submodule)"]
+
+    subgraph GHA["GitHub Actions — كل 3 ساعات"]
+        BUILD["ntech build"]
+    end
+
+    DATA[("data/<br/>الحالة الدائمة في git")]
+    SITE["site/<br/>HTML · RSS · PDF"]
+    PAGES(["GitHub Pages"])
+    CFG[/"ntech.yaml"/]
+
+    SRC --> TR --> BUILD
+    CFG --> BUILD
+    BUILD <--> DATA
+    BUILD --> SITE --> PAGES
+    DATA -. "commit تلقائي" .-> GHA
+```
+
+### خط البناء
+
+```mermaid
+flowchart TD
+    A["config.py<br/>تحميل ntech.yaml والتحقق منه"] -->|غير صالح| X2(["خروج 2"])
+    A --> B["collect.py<br/>جلب المصادر والتغذيات<br/>(فشل مصدر لا يوقف البناء)"]
+    B --> C["trend_radar.translate<br/>ترجمة إلى العربية + ذاكرة ترجمة"]
+    C --> D["history.py<br/>تسجيل الدرجة لكل رابط"]
+    D --> E["curate.py + keywords.py<br/>فلاتر · حجب · سبام · إزالة تكرار<br/>نتيجة تحريرية · تصنيف الأقسام"]
+    E -->|"أقل من min_items"| X1(["خروج 1<br/>يبقى الموقع السابق"])
+    E --> F["issue.py<br/>تجميد عدد الأمس إن لزم<br/>ثم تجميع العدد الحالي"]
+    F --> G["render.py + feed.py<br/>Jinja2 → مجلد مؤقت → استبدال ذرّي لـ site/"]
+    G -->|خطأ في القالب| X1
+    G --> H["pdf.py<br/>PDF للأعداد المؤرشفة عبر Chrome<br/>(يُتخطّى إن غاب Chrome)"]
+    H --> I["حفظ history.json · current.json<br/>وطباعة ملخص البناء"]
+```
+
+### الوحدات
+
+| الوحدة | الوظيفة |
+|---|---|
+| `cli.py` | الأوامر `ntech build` و`ntech serve`، وتنسيق خط البناء كله |
+| `config.py` | تحميل `ntech.yaml` والتحقق من كل مفتاح |
+| `collect.py` | الجلب عبر Trend Radar والتغذيات، أو القراءة من ملف JSON (`--offline`) |
+| `curate.py`, `keywords.py` | الفلاتر وإزالة التكرار والنتيجة التحريرية 0–100 وربط كل عنصر بقسم |
+| `history.py` | سجل الدرجات لآخر 7 أيام وحساب الزخم وبيانات الخط |
+| `models.py` | النماذج `Story` و`Section` و`Issue` |
+| `issue.py` | ملء مواضع الصفحة، والترقيم، والتجميد عند منتصف الليل، وتحميل الأرشيف |
+| `render.py`, `feed.py` | توليد HTML (autoescape دائمًا) وRSS بكتابة ذرّية |
+| `pdf.py` | طباعة صفحات الأعداد المؤرشفة إلى PDF عبر Chrome بلا واجهة |
+
+### الحالة الدائمة (`data/`)
+
+| المسار | المحتوى |
+|---|---|
+| `history.json` | نقاط (الوقت، الدرجة) لكل رابط، تُقلَّم إلى 7 أيام |
+| `current.json` | العدد الجاري، يُحدَّث بعد كل بناء ناجح |
+| `issues/YYYY-MM-DD.json` | الأعداد المجمّدة؛ تُعاد رسمها في كل بناء |
+| `pdfs/` | ملفات PDF للأعداد المؤرشفة |
+| `translations_ar.json` | ذاكرة الترجمة |
+
+مجلد `site/` ناتج البناء ولا يُحفظ في git.
+
 ## التشغيل المحلي
+
+أسرع طريقة (تُنشئ البيئة وتثبّت الاعتماديات وتبني وتعرض الموقع):
+
+```bash
+./start.sh
+```
+
+أو خطوة بخطوة:
 
 ```bash
 git clone --recurse-submodules https://github.com/Ahmed-Ihsan/NTech.git
