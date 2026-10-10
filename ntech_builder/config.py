@@ -22,6 +22,14 @@ class Feed:
     lang: str = "en"
 
 
+@dataclass
+class YouTubeChannel:
+    name: str
+    id: str
+
+
+_CHANNEL_ID_RE = re.compile(r"UC[A-Za-z0-9_-]{22}")
+
 _DEFAULT_SOURCES = [
     "github",
     "hackernews",
@@ -56,6 +64,22 @@ _DEFAULT_FEEDS = [
         url="https://aitnews.com/feed/",
         lang="ar",
     ),
+]
+
+# Channels that publish news or analysis of current releases; tutorial channels
+# are left out because their years-old videos keep high view counts.
+_DEFAULT_YOUTUBE_CHANNELS = [
+    YouTubeChannel(name="AI Explained", id="UCNJ1Ymd5yFuUPtn21xtRbbw"),
+    YouTubeChannel(name="Two Minute Papers", id="UCbfYPyITQ-7l4upoX8nvctg"),
+    YouTubeChannel(name="Fireship", id="UCsBjURrPoezykLs9EqgamOA"),
+    YouTubeChannel(name="The Verge", id="UCddiUEpeqJcYeBxX1IVBKvQ"),
+    YouTubeChannel(name="TechLinked", id="UCeeFfhMcJa1kjtfZAGskOCA"),
+    YouTubeChannel(name="Marques Brownlee", id="UCBJycsmduvYEL83R_U4JriQ"),
+    YouTubeChannel(name="Gamers Nexus", id="UChIs72whgZI9w6d6FhwGGHA"),
+    YouTubeChannel(name="Low Level", id="UC6biysICWOJ-C3P4Tyeggzg"),
+    YouTubeChannel(name="John Hammond", id="UCVeW9qkBjo3zosnqUbG7CFw"),
+    YouTubeChannel(name="ThePrimeTime", id="UCUyeluBRhGPCW4rPe_UvBZQ"),
+    YouTubeChannel(name="Google for Developers", id="UC_x5XG1OV2P6uZZ5FSM9Ttw"),
 ]
 
 # Applied to every item's title/description/URL (originals included).  The crack
@@ -122,6 +146,9 @@ class Config:
     github_repo_spam: list[str] = field(default_factory=lambda: list(_DEFAULT_GITHUB_REPO_SPAM))
     source_weights: dict[str, float] = field(default_factory=lambda: {"youtube": 0.7})
     require_topic: list[str] = field(default_factory=list)
+    youtube_channels: list[YouTubeChannel] = field(
+        default_factory=lambda: list(_DEFAULT_YOUTUBE_CHANNELS)
+    )
     max_stories: int = 80
     max_source_share: float = 0.25
     max_per_section: int = 20
@@ -238,6 +265,27 @@ def _feeds(raw: dict, key: str, dotted: str, default: list[Feed]) -> list[Feed]:
     return feeds
 
 
+def _youtube_channels(section: dict, dotted: str) -> list[YouTubeChannel]:
+    value = section.get("channels")
+    if value is None:
+        return [YouTubeChannel(channel.name, channel.id) for channel in _DEFAULT_YOUTUBE_CHANNELS]
+    if not isinstance(value, list):
+        raise ConfigError(f"{dotted} must be a list of channels")
+    channels: list[YouTubeChannel] = []
+    for index, entry in enumerate(value):
+        prefix = f"{dotted}[{index}]"
+        if not isinstance(entry, dict):
+            raise ConfigError(f"{prefix} must be a mapping")
+        name = entry.get("name")
+        if not isinstance(name, str) or not name.strip():
+            raise ConfigError(f"{prefix}.name must be a non-empty string")
+        channel_id = entry.get("id")
+        if not isinstance(channel_id, str) or not _CHANNEL_ID_RE.fullmatch(channel_id):
+            raise ConfigError(f"{prefix}.id must be a YouTube channel id (UC + 22 characters)")
+        channels.append(YouTubeChannel(name=name, id=channel_id))
+    return channels
+
+
 def load_config(path: Path) -> Config:
     try:
         raw = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -254,6 +302,7 @@ def load_config(path: Path) -> Config:
     blocklist = _section(filters, "blocklist")
     ranking = _section(raw, "ranking")
     issue = _section(raw, "issue")
+    youtube = _section(raw, "youtube")
 
     spam_patterns = _string_list(
         filters, "spam_patterns", "filters.spam_patterns", _DEFAULT_SPAM_PATTERNS
@@ -297,6 +346,7 @@ def load_config(path: Path) -> Config:
             ranking, "source_weights", "ranking.source_weights", {"youtube": 0.7}
         ),
         require_topic=_string_list(filters, "require_topic", "filters.require_topic", []),
+        youtube_channels=_youtube_channels(youtube, "youtube.channels"),
         max_stories=_positive_integer(issue, "max_stories", "issue.max_stories", 80),
         max_source_share=_share(issue, "max_source_share", "issue.max_source_share", 0.25),
         max_per_section=_positive_integer(issue, "max_per_section", "issue.max_per_section", 20),

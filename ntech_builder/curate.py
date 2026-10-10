@@ -130,6 +130,17 @@ def _is_spam(item: IntelItem, generic: list[re.Pattern], repo_names: list[re.Pat
     return False
 
 
+def _published(item: IntelItem) -> datetime | None:
+    """A YouTube video's own publish date; first sighting would make old videos look new."""
+    if item.source is not SourceType.YOUTUBE:
+        return None
+    try:
+        published = datetime.fromisoformat(str(item.extra.get("published") or ""))
+    except ValueError:
+        return None
+    return published if published.tzinfo is not None else None
+
+
 def _editorial_scores(items: list[IntelItem], cfg: Config) -> None:
     groups: dict[str, list[IntelItem]] = {}
     for item in items:
@@ -186,8 +197,7 @@ def curate(
         if item.extra["editorial_score"] < cfg.min_score:
             drops["low_score"] += 1
             continue
-        seen = history.first_seen(item.url)
-        if now - (seen or now) > max_age:
+        if now - (_published(item) or history.first_seen(item.url) or now) > max_age:
             drops["too_old"] += 1
             continue
         section = assign_section(item)

@@ -57,12 +57,30 @@ class FakeRSS:
         return items
 
 
+class FakeYouTube:
+    channels_arg = None
+
+    @staticmethod
+    def fetch(channels):
+        FakeYouTube.channels_arg = list(channels)
+        item = IntelItem(
+            title="Fresh video",
+            source=SourceType.YOUTUBE,
+            url="https://www.youtube.com/watch?v=abc123DEF45",
+            score=1000,
+        )
+        item.extra["published"] = "2026-10-09T10:00:00+00:00"
+        return [item], ["youtube: 1/11 channels unavailable (X)"]
+
+
 @pytest.fixture(autouse=True)
 def reset_fakes(monkeypatch):
     import ntech_builder.collect as collect_module
 
     monkeypatch.setattr(collect_module, "TrendRadar", FakeTrendRadar)
     monkeypatch.setattr(collect_module, "RSSSource", FakeRSS)
+    monkeypatch.setattr(collect_module, "fetch_youtube", FakeYouTube.fetch)
+    FakeYouTube.channels_arg = None
     FakeRSS.feeds_arg = None
     FakeRSS.fetch_args = None
     FakeRSS.failure = None
@@ -73,10 +91,10 @@ def test_collect_fetches_trend_radar_and_feeds():
     cfg = Config()
     items, errors = collect(cfg)
 
-    assert FakeTrendRadar.last_sources == cfg.sources
+    assert FakeTrendRadar.last_sources == [s for s in cfg.sources if s != "youtube"]
     assert [item.title for item in items if item.source is SourceType.HACKERNEWS]
     assert len([item for item in items if item.source is SourceType.RSS]) == len(cfg.feeds)
-    assert errors == ["hackernews: boom"]
+    assert errors == ["hackernews: boom", "youtube: 1/11 channels unavailable (X)"]
     assert FakeRSS.feeds_arg == {feed.name: feed.url for feed in cfg.feeds}
     assert FakeRSS.fetch_args == (len(cfg.feeds) * cfg.limit_per_feed, cfg.limit_per_feed)
 
@@ -90,7 +108,7 @@ def test_collect_sets_feed_lang_on_items():
 
 def test_collect_feed_failure_becomes_error_string():
     FakeRSS.failure = RuntimeError("all 18 feeds failed")
-    items, errors = collect(Config())
+    items, errors = collect(Config(sources=["hackernews"]))
 
     assert [item.title for item in items] == ["Hacker News story"]
     assert len(errors) == 2
@@ -99,7 +117,21 @@ def test_collect_feed_failure_becomes_error_string():
 
 def test_collect_without_feeds_skips_rss():
     FakeRSS.failure = AssertionError("RSSSource must not be used without feeds")
-    items, errors = collect(Config(feeds=[]))
+    items, errors = collect(Config(feeds=[], sources=["hackernews"]))
 
     assert [item.title for item in items] == ["Hacker News story"]
+    assert errors == ["hackernews: boom"]
+
+
+def test_collect_fetches_youtube_from_configured_channels():
+    cfg = Config(feeds=[])
+    items, _errors = collect(cfg)
+    assert FakeYouTube.channels_arg == cfg.youtube_channels
+    assert [item.title for item in items if item.source is SourceType.YOUTUBE] == ["Fresh video"]
+
+
+def test_collect_skips_youtube_when_not_a_source():
+    cfg = Config(feeds=[], sources=["hackernews"])
+    _items, errors = collect(cfg)
+    assert FakeYouTube.channels_arg is None
     assert errors == ["hackernews: boom"]

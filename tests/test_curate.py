@@ -141,6 +141,32 @@ def test_min_score_and_age():
     assert {item.url for item in kept} == {high.url, fresh.url}
 
 
+def test_youtube_age_uses_publish_date():
+    cfg = Config(min_score=0)
+    history = History()
+    old_video = make_item(
+        source=SourceType.YOUTUBE,
+        url="https://www.youtube.com/watch?v=oldvideo001",
+        extra={"published": (BASE - timedelta(days=700)).isoformat()},
+    )
+    fresh_video = make_item(
+        source=SourceType.YOUTUBE,
+        url="https://www.youtube.com/watch?v=newvideo001",
+        extra={"published": (BASE - timedelta(hours=5)).isoformat()},
+    )
+    undated_video = make_item(source=SourceType.YOUTUBE, url="https://www.youtube.com/watch?v=nodate00001")
+    old_post = make_item(
+        source=SourceType.RSS,
+        url="https://blog.example/old",
+        extra={"feed": "Blog", "published": (BASE - timedelta(days=30)).isoformat()},
+    )
+    for item in (old_video, fresh_video, undated_video, old_post):
+        history.record(item.url, 5, BASE)
+    kept, drops = curate([old_video, fresh_video, undated_video, old_post], cfg, history, BASE)
+    assert drops["too_old"] == 1
+    assert {item.url for item in kept} == {fresh_video.url, undated_video.url, old_post.url}
+
+
 def test_ai_token_not_substring():
     assert assign_section(make_item(title="Thailand said hello")) == "misc"
     assert assign_section(make_item(title="New LLM agent framework")) == "ai"

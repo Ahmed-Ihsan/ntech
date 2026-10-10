@@ -30,7 +30,8 @@
 NTech/
   ntech_builder/            حزمة Python
     config.py               تحميل ntech.yaml والتحقق منه
-    collect.py              جلب مصادر Trend Radar وتغذيات RSS → قائمة IntelItem، أو قراءة JSON
+    collect.py              جلب مصادر Trend Radar وتغذيات RSS وYouTube → قائمة IntelItem، أو قراءة JSON
+    youtube.py              قراءة تغذيات قنوات YouTube مع تاريخ النشر، وإعادة المحاولة عند أعطال YouTube
     curate.py               الفلاتر، كشف السبام، إزالة التكرار، النتيجة التحريرية، ربط القسم، اختيار العدد بحدوده، استخراج الصورة
     keywords.py             جداول التصنيف: كلمات لكل قسم + عبارات متعددة الكلمات وعربية
     history.py              قراءة/كتابة data/history.json وحساب الزخم
@@ -86,7 +87,7 @@ flowchart TD
     H --> I["history.prune/save · save_current · ملخص"]
 ```
 
-1. **collect:** يستدعي جالب Trend Radar لكل مصدر في `build.sources` (حتى `limit_per_source`)، ويقرأ كل تغذية في `feeds` (حتى `limit_per_feed`). الأخطاء لكل مصدر تُسجَّل ولا توقف البناء. مع `--offline` يُقرأ ملف JSON بدل الشبكة.
+1. **collect:** يستدعي جالب Trend Radar لكل مصدر في `build.sources` (حتى `limit_per_source`)، ويقرأ كل تغذية في `feeds` (حتى `limit_per_feed`). أما `youtube` فلا يمر عبر Trend Radar (جالبه يحذف تاريخ النشر)، بل يقرأ `youtube.py` تغذية كل قناة في `youtube.channels` مع تاريخ نشر كل فيديو. الأخطاء لكل مصدر تُسجَّل ولا توقف البناء. مع `--offline` يُقرأ ملف JSON بدل الشبكة.
 2. **translate:** عند `build.translate: true` في الوضع الحي، يترجم العنوان والوصف عبر `trend_radar.translate` مع ذاكرة `data/translations_ar.json`. عناصر التغذيات ذات `lang: ar` لا تُترجم. عناوين GitHub وProduct Hunt أسماء لا جمل، فتُعاد إلى أصلها ويُترجم الوصف فقط.
 3. **history.record:** يضيف نقطة (الوقت، الدرجة الخام) لكل رابط.
 4. **curate:** يطبّق الفلاتر (القسم 5)، ويزيل التكرار عبر `trend_radar.dedup`، ويحسب النتيجة التحريرية، ويحدد قسم كل عنصر، ويرتب الناتج تنازلياً بالنتيجة.
@@ -147,7 +148,7 @@ flowchart TD
 | `spam` | نمط من `filters.spam_patterns` يطابق العنوان أو الوصف أو الرابط أو أصلهما؛ أو، لمستودعات GitHub فقط، نمط من `filters.github_repo_spam` يطابق اسم المستودع |
 | `duplicate` | مكرر حسب `trend_radar.dedup.DedupEngine` |
 | `low_score` | النتيجة التحريرية أقل من `filters.min_score` (افتراضي 20) |
-| `too_old` | مضى على أول ظهوره في السجل أكثر من `filters.max_age_hours` (افتراضي 72) |
+| `too_old` | مضى على أول ظهوره في السجل أكثر من `filters.max_age_hours` (افتراضي 72). لفيديوهات YouTube يُحسب العمر من تاريخ النشر في التغذية، لأن أول ظهور يجعل الفيديوهات القديمة تبدو جديدة |
 | `off_topic` | مصدره في `filters.require_topic` ولم يطابق أي قسم (وقع في `misc`). القيمة الافتراضية في الكود فارغة؛ `ntech.yaml` يضع فيها كل المصادر المفتوحة، والتغذيات المختارة (`rss`) معفاة |
 | `over_cap` | تجاوز حدود العدد عند الاختيار (انظر أدناه) |
 
@@ -214,6 +215,7 @@ flowchart TD
 ## 11. ملاحظات
 
 - `trend-radar-main` مضاف كـ git submodule ويُثبَّت بـ `pip install -e ./trend-radar-main`؛ لا يُعدَّل كوده.
+- تغذيات YouTube (`feeds/videos.xml`) ترجع منذ سبتمبر 2026 أخطاء 404/500 متقطعة لقنوات سليمة. يعيد `youtube.py` المحاولة مرة ثم يتخطى القناة، فقد يخلو بعض البناءات من الفيديوهات.
 - الترجمة تعتمد على نقطة Google العامة غير الرسمية؛ قد تُحظر من عناوين GitHub Actions. ذاكرة الترجمة المحفوظة في `data/` تخفف ذلك.
 - الزخم يحتاج تاريخاً: في اليوم الأول تظهر معظم العناصر بوسم «جديد» بلا خط؛ بعد عدة بناءات يمتلئ السجل.
 - السجل يحفظ الدرجة الخام لكل مصدر، فالزخم يقيس تغيّر العنصر نفسه عبر الوقت لا مقارنته بغيره.

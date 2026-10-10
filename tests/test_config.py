@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from ntech_builder.config import Config, ConfigError, Feed, load_config
+from ntech_builder.config import Config, ConfigError, Feed, YouTubeChannel, load_config
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -169,6 +169,40 @@ def test_issue_caps_defaults_match_yaml():
 def test_invalid_issue_caps_name_key(tmp_path, yaml_text, key):
     path = tmp_path / "config.yaml"
     path.write_text(yaml_text, encoding="utf-8")
+    with pytest.raises(ConfigError) as exc_info:
+        load_config(path)
+    assert key in str(exc_info.value)
+
+
+def test_youtube_channels_default_match_yaml():
+    channels = Config().youtube_channels
+    assert load_config(REPO_ROOT / "ntech.yaml").youtube_channels == channels
+    assert len(channels) == 11
+    assert "Andrej Karpathy" not in {channel.name for channel in channels}
+    assert all(channel.id.startswith("UC") and len(channel.id) == 24 for channel in channels)
+
+
+def test_youtube_channels_loaded_from_config(tmp_path):
+    path = tmp_path / "config.yaml"
+    path.write_text(
+        "youtube:\n  channels:\n    - name: Fireship\n      id: UCsBjURrPoezykLs9EqgamOA\n",
+        encoding="utf-8",
+    )
+    assert load_config(path).youtube_channels == [
+        YouTubeChannel(name="Fireship", id="UCsBjURrPoezykLs9EqgamOA")
+    ]
+
+
+@pytest.mark.parametrize(
+    ("entry", "key"),
+    [
+        ("    - id: UCsBjURrPoezykLs9EqgamOA\n", "youtube.channels[0].name"),
+        ("    - name: X\n      id: not-a-channel\n", "youtube.channels[0].id"),
+    ],
+)
+def test_invalid_youtube_channel_names_key(tmp_path, entry, key):
+    path = tmp_path / "config.yaml"
+    path.write_text("youtube:\n  channels:\n" + entry, encoding="utf-8")
     with pytest.raises(ConfigError) as exc_info:
         load_config(path)
     assert key in str(exc_info.value)
