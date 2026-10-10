@@ -167,6 +167,26 @@ def test_youtube_age_uses_publish_date():
     assert {item.url for item in kept} == {fresh_video.url, undated_video.url, old_post.url}
 
 
+def test_old_items_do_not_dilute_scores_of_fresh_ones():
+    cfg = Config()
+    old_hit = make_item(
+        source=SourceType.YOUTUBE,
+        url="https://www.youtube.com/watch?v=oldhit00001",
+        score=10_000_000,
+        extra={"published": (BASE - timedelta(days=700)).isoformat()},
+    )
+    fresh = make_item(
+        source=SourceType.YOUTUBE,
+        url="https://www.youtube.com/watch?v=fresh000001",
+        score=1_000,
+        extra={"published": (BASE - timedelta(hours=5)).isoformat()},
+    )
+    kept, drops = curate([old_hit, fresh], cfg, History(), BASE)
+    assert drops["too_old"] == 1
+    assert drops["low_score"] == 0
+    assert [item.url for item in kept] == [fresh.url]
+
+
 def test_ai_token_not_substring():
     assert assign_section(make_item(title="Thailand said hello")) == "misc"
     assert assign_section(make_item(title="New LLM agent framework")) == "ai"

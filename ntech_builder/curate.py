@@ -188,17 +188,23 @@ def curate(
     unique, _groups = DedupEngine().deduplicate(kept)
     drops["duplicate"] += len(kept) - len(unique)
 
-    enrich_with_normalized(unique)
-    _editorial_scores(unique, cfg)
-
-    survivors: list[IntelItem] = []
+    # Age goes before scoring: scores are percentiles within a source, so old
+    # items with years of accumulated views would push fresh ones below min_score.
     max_age = timedelta(hours=cfg.max_age_hours)
+    fresh: list[IntelItem] = []
     for item in unique:
-        if item.extra["editorial_score"] < cfg.min_score:
-            drops["low_score"] += 1
-            continue
         if now - (_published(item) or history.first_seen(item.url) or now) > max_age:
             drops["too_old"] += 1
+        else:
+            fresh.append(item)
+
+    enrich_with_normalized(fresh)
+    _editorial_scores(fresh, cfg)
+
+    survivors: list[IntelItem] = []
+    for item in fresh:
+        if item.extra["editorial_score"] < cfg.min_score:
+            drops["low_score"] += 1
             continue
         section = assign_section(item)
         if section == "misc" and item.source.value in cfg.require_topic:
