@@ -150,7 +150,7 @@ python -m venv .venv
 | `issue.max_source_share` | `0.25` | أقصى حصة لمصدر واحد من `max_stories`؛ كل تغذية RSS تُحسب مصدرًا مستقلًا |
 | `issue.max_per_section` | `20` | أقصى عدد أخبار في القسم الواحد |
 | `ranking.source_weights` | `youtube: 0.7` | وزن يضرب في نتيجة كل مصدر (الباقي 1.0) |
-| `youtube.channels` | 11 قناة أخبار وتحليل (انظر `ntech.yaml`) | قنوات YouTube، كل عنصر `{name, id}` و`id` معرّف القناة (`UC` + 22 حرفًا). عمر الفيديو يُحسب من تاريخ نشره لا من أول ظهوره |
+| `youtube.channels` | 9 قنوات أخبار تقنية (انظر `ntech.yaml`) | قنوات YouTube، كل عنصر `{name, id}` و`id` معرّف القناة (`UC` + 22 حرفًا). عمر الفيديو يُحسب من تاريخ نشره لا من أول ظهوره |
 
 ## النشر على GitHub Pages
 

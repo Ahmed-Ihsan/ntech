@@ -49,20 +49,18 @@ feeds:
     url: https://aitnews.com/feed/
     lang: ar
 youtube:
-  # News and analysis channels only; a video counts toward max_age_hours from
+  # Tech news channels only; a video counts toward max_age_hours from
   # its own publish date, so channels that post rarely simply contribute nothing.
   channels:
-    - {name: AI Explained, id: UCNJ1Ymd5yFuUPtn21xtRbbw}
-    - {name: Two Minute Papers, id: UCbfYPyITQ-7l4upoX8nvctg}
-    - {name: Fireship, id: UCsBjURrPoezykLs9EqgamOA}
-    - {name: The Verge, id: UCddiUEpeqJcYeBxX1IVBKvQ}
-    - {name: TechLinked, id: UCeeFfhMcJa1kjtfZAGskOCA}
-    - {name: Marques Brownlee, id: UCBJycsmduvYEL83R_U4JriQ}
-    - {name: Gamers Nexus, id: UChIs72whgZI9w6d6FhwGGHA}
-    - {name: Low Level, id: UC6biysICWOJ-C3P4Tyeggzg}
-    - {name: John Hammond, id: UCVeW9qkBjo3zosnqUbG7CFw}
-    - {name: ThePrimeTime, id: UCUyeluBRhGPCW4rPe_UvBZQ}
-    - {name: Google for Developers, id: UC_x5XG1OV2P6uZZ5FSM9Ttw}
+    - {name: CNET, id: UCOmcA3f_RrH6b9NmcNa4tdg}
+    - {name: Engadget, id: UC-6OW5aJYBFM33zXQlBKPNA}
+    - {name: TechCrunch, id: UCCjyq_K1Xwfg8Lndy7lKMpA}
+    - {name: Android Authority, id: UCgyqtNWZmIxTx3b6OxTSALw}
+    - {name: MacRumors, id: UCaFGDBmGK_jw66u3av2Ysjw}
+    - {name: Matt Wolfe, id: UChpleBmo18P08aKCIgti38g}
+    - {name: IBM Technology, id: UCKWaEZ-_VweaEx1j62do_vQ}
+    - {name: Asianometry, id: UC1LpsuAUaKoMzzJSEt5WImw}
+    - {name: ColdFusion, id: UC4QZ_LsYcvcq7qOsOhpAX4A}
 issue:
   max_stories: 80
   max_source_share: 0.25

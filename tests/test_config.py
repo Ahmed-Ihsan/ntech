@@ -177,8 +177,8 @@ def test_invalid_issue_caps_name_key(tmp_path, yaml_text, key):
 def test_youtube_channels_default_match_yaml():
     channels = Config().youtube_channels
     assert load_config(REPO_ROOT / "ntech.yaml").youtube_channels == channels
-    assert len(channels) == 11
-    assert "Andrej Karpathy" not in {channel.name for channel in channels}
+    assert len(channels) == 9
+    assert {"CNET", "TechCrunch", "Matt Wolfe"} <= {channel.name for channel in channels}
     assert all(channel.id.startswith("UC") and len(channel.id) == 24 for channel in channels)
 
 

@@ -66,20 +66,18 @@ _DEFAULT_FEEDS = [
     ),
 ]
 
-# Channels that publish news or analysis of current releases; tutorial channels
-# are left out because their years-old videos keep high view counts.
+# News channels that publish several times a month; a channel that posts
+# rarely contributes nothing once videos older than max_age_hours are dropped.
 _DEFAULT_YOUTUBE_CHANNELS = [
-    YouTubeChannel(name="AI Explained", id="UCNJ1Ymd5yFuUPtn21xtRbbw"),
-    YouTubeChannel(name="Two Minute Papers", id="UCbfYPyITQ-7l4upoX8nvctg"),
-    YouTubeChannel(name="Fireship", id="UCsBjURrPoezykLs9EqgamOA"),
-    YouTubeChannel(name="The Verge", id="UCddiUEpeqJcYeBxX1IVBKvQ"),
-    YouTubeChannel(name="TechLinked", id="UCeeFfhMcJa1kjtfZAGskOCA"),
-    YouTubeChannel(name="Marques Brownlee", id="UCBJycsmduvYEL83R_U4JriQ"),
-    YouTubeChannel(name="Gamers Nexus", id="UChIs72whgZI9w6d6FhwGGHA"),
-    YouTubeChannel(name="Low Level", id="UC6biysICWOJ-C3P4Tyeggzg"),
-    YouTubeChannel(name="John Hammond", id="UCVeW9qkBjo3zosnqUbG7CFw"),
-    YouTubeChannel(name="ThePrimeTime", id="UCUyeluBRhGPCW4rPe_UvBZQ"),
-    YouTubeChannel(name="Google for Developers", id="UC_x5XG1OV2P6uZZ5FSM9Ttw"),
+    YouTubeChannel(name="CNET", id="UCOmcA3f_RrH6b9NmcNa4tdg"),
+    YouTubeChannel(name="Engadget", id="UC-6OW5aJYBFM33zXQlBKPNA"),
+    YouTubeChannel(name="TechCrunch", id="UCCjyq_K1Xwfg8Lndy7lKMpA"),
+    YouTubeChannel(name="Android Authority", id="UCgyqtNWZmIxTx3b6OxTSALw"),
+    YouTubeChannel(name="MacRumors", id="UCaFGDBmGK_jw66u3av2Ysjw"),
+    YouTubeChannel(name="Matt Wolfe", id="UChpleBmo18P08aKCIgti38g"),
+    YouTubeChannel(name="IBM Technology", id="UCKWaEZ-_VweaEx1j62do_vQ"),
+    YouTubeChannel(name="Asianometry", id="UC1LpsuAUaKoMzzJSEt5WImw"),
+    YouTubeChannel(name="ColdFusion", id="UC4QZ_LsYcvcq7qOsOhpAX4A"),
 ]
 
 # Applied to every item's title/description/URL (originals included).  The crack
