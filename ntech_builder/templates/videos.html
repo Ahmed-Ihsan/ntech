@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "partials/story_card.html" import ltr_text %}
+
+{% block title %}فيديو | {{ cfg.title }}{% endblock %}
+
+{% macro thumb(video, eager=False) -%}
+<figure class="ph video-thumb" aria-hidden="true">
+  {%- if video.image %}<img src="{{ video.image }}" alt="" {% if not eager %}loading="lazy" {% endif %}decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif -%}
+  {%- if video.duration %}<span class="video-duration" dir="ltr">{{ video.duration | duration }}</span>{% endif -%}
+</figure>
+{%- endmacro %}
+
+{% block content %}
+<h1 class="sr-only">فيديو {{ cfg.title }}</h1>
+
+<section class="stage" aria-labelledby="stage-h">
+  <div class="wrap stage-grid">
+    <a class="stage-shot" href="{{ featured.url }}" rel="noopener" tabindex="-1" aria-hidden="true">
+      {{ thumb(featured, eager=True) }}
+      <span class="stage-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+    </a>
+    <div class="stage-text">
+      <p class="stage-note">الأكثر مشاهدة بين مقاطع هذا العدد</p>
+      <p class="stage-channel">{{ featured.channel }}</p>
+      <h2 id="stage-h"><a href="{{ featured.url }}" rel="noopener">{{ ltr_text(featured.title) }}</a></h2>
+      <p class="stage-facts">
+        {%- if featured.views %}<span>{{ featured.views | views }}</span>{% endif -%}
+        {%- if featured.duration %}<span>المدة <bdi dir="ltr">{{ featured.duration | duration }}</bdi></span>{% endif -%}
+        <span>{{ featured_day }}</span>
+      </p>
+      <a class="btn btn-stage" href="{{ featured.url }}" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+        <span>شاهد على YouTube</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% if days %}
+<section class="section videos" aria-labelledby="videos-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="videos-h">آخر المقاطع</h2>
+      <p>{{ summary }}</p>
+    </div>
+
+    {% if channels | length > 1 %}
+    <div class="channel-filter" role="group" aria-label="عرض مقاطع قناة واحدة" data-channel-filter hidden>
+      <button type="button" aria-pressed="true" data-channel="">كل القنوات <span>{{ rest_count }}</span></button>
+      {%- for name, count in channels %}
+      <button type="button" aria-pressed="false" data-channel="{{ name }}">{{ name }} <span>{{ count }}</span></button>
+      {%- endfor %}
+    </div>
+    {% endif %}
+
+    <div class="video-days">
+      {% for label, day_videos in days %}
+      <section class="video-day" aria-labelledby="day-{{ loop.index }}">
+        <h3 id="day-{{ loop.index }}">{{ label }}</h3>
+        <ul class="video-grid">
+          {% for video in day_videos %}
+          <li class="video-card" data-channel="{{ video.channel }}">
+            <a class="video-shot" href="{{ video.url }}" rel="noopener" tabindex="-1" aria-hidden="true">{{ thumb(video) }}</a>
+            <h4><a href="{{ video.url }}" rel="noopener">{{ ltr_text(video.title) }}</a></h4>
+            <p class="video-meta">
+              <span class="video-channel">{{ video.channel }}</span>
+              {%- if video.views %}<span>{{ video.views | views }}</span>{% endif %}
+            </p>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

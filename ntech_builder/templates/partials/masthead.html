@@ -40,6 +40,9 @@
 <nav class="nav" aria-label="الأقسام">
   <ul class="wrap">
     <li><a href="{{ root }}index.html"{% if active == 'home' %} aria-current="page"{% endif %}>الرئيسية</a></li>
+    {% if has_videos %}
+    <li><a href="{{ root }}videos.html"{% if active == 'videos' %} aria-current="page"{% endif %}>فيديو</a></li>
+    {% endif %}
     {% for nav_section in nav_sections %}
     <li><a href="{{ root }}sections/{{ nav_section.slug }}.html"{% if active == nav_section.slug %} aria-current="page"{% endif %}>{{ nav_section.name }}</a></li>
     {% endfor %}

@@ -1,6 +1,6 @@
 """Data models for the NTech magazine: stories, sections and issues."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime
 
 SOURCE_NAMES: dict[str, str] = {
@@ -87,6 +87,34 @@ class Story:
 
 
 @dataclass
+class Video:
+    url: str
+    title: str
+    channel: str
+    image: str
+    published: datetime
+    views: int
+    duration: int | None
+
+    def to_dict(self) -> dict:
+        return {
+            "url": self.url,
+            "title": self.title,
+            "channel": self.channel,
+            "image": self.image,
+            "published": self.published.isoformat(),
+            "views": self.views,
+            "duration": self.duration,
+        }
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "Video":
+        data = dict(d)
+        data["published"] = datetime.fromisoformat(data["published"])
+        return cls(**data)
+
+
+@dataclass
 class Section:
     slug: str
     name: str
@@ -122,6 +150,7 @@ class Issue:
     most_engaged: list[Story]
     dev_blogs: list[Story]
     sections: list[Section]
+    videos: list[Video] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return {
@@ -137,6 +166,7 @@ class Issue:
             "most_engaged": [story.to_dict() for story in self.most_engaged],
             "dev_blogs": [story.to_dict() for story in self.dev_blogs],
             "sections": [section.to_dict() for section in self.sections],
+            "videos": [video.to_dict() for video in self.videos],
         }
 
     @classmethod
@@ -154,4 +184,6 @@ class Issue:
             most_engaged=[Story.from_dict(story) for story in d["most_engaged"]],
             dev_blogs=[Story.from_dict(story) for story in d["dev_blogs"]],
             sections=[Section.from_dict(section) for section in d["sections"]],
+            # Issues frozen before the video tab existed have no "videos" key.
+            videos=[Video.from_dict(video) for video in d.get("videos", [])],
         )

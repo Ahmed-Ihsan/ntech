@@ -1,7 +1,7 @@
 """Tests for ntech_builder.issue."""
 
 import json
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta, timezone
 
 import pytest
 from conftest import make_item
@@ -17,6 +17,7 @@ from ntech_builder.issue import (
     load_archive,
     save_current,
     to_story,
+    to_video,
 )
 from ntech_builder.models import Issue
 
@@ -266,3 +267,33 @@ def test_load_archive_newest_first(tmp_path):
         date(2026, 10, 7),
     ]
     assert load_archive(tmp_path / "missing") == []
+
+
+def test_to_video_fields():
+    item = make_item(
+        source=SourceType.YOUTUBE,
+        url="https://www.youtube.com/watch?v=abc123DEF45",
+        title="نموذج جديد يتفوق",
+        score=1_800_000,
+        extra={"feed": "Fireship", "published": "2026-10-08T00:00:00+00:00", "duration": 370},
+    )
+    video = to_video(item)
+    assert video.url == item.url
+    assert video.title == "نموذج جديد يتفوق"
+    assert video.channel == "Fireship"
+    assert video.image == "https://i.ytimg.com/vi/abc123DEF45/hqdefault.jpg"
+    assert video.published == datetime(2026, 10, 8, tzinfo=UTC)
+    assert video.views == 1_800_000
+    assert video.duration == 370
+
+
+def test_assemble_carries_videos(fixture_items):
+    history = History()
+    kept, _drops = curate(fixture_items, Config(spam_patterns=[], github_repo_spam=[]), history, NOW)
+    video = make_item(
+        source=SourceType.YOUTUBE,
+        url="https://www.youtube.com/watch?v=abc123DEF45",
+        extra={"feed": "Fireship", "published": "2026-10-08T00:00:00+00:00"},
+    )
+    issue = assemble(kept, history, 1, TODAY, NOW, videos=[video])
+    assert [v.url for v in issue.videos] == [video.url]

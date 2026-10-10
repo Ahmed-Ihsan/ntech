@@ -8,7 +8,7 @@ from trend_radar.models import IntelItem
 
 from ntech_builder.curate import assign_section, clean_summary, extract_image, is_arabic
 from ntech_builder.history import History, momentum
-from ntech_builder.models import SECTIONS, Issue, Section, Story
+from ntech_builder.models import SECTIONS, Issue, Section, Story, Video
 
 # classify_trajectory calls a spike "viral" on absolute score growth, which
 # view-count sources clear every run; relative growth is what readers mean.
@@ -46,12 +46,26 @@ def to_story(item: IntelItem, history: History) -> Story:
     )
 
 
+def to_video(item: IntelItem) -> Video:
+    duration = item.extra.get("duration")
+    return Video(
+        url=item.url,
+        title=item.title,
+        channel=str(item.extra.get("feed") or item.author),
+        image=extract_image(item),
+        published=datetime.fromisoformat(str(item.extra["published"])),
+        views=int(item.score or 0),
+        duration=int(duration) if duration else None,
+    )
+
+
 def assemble(
     items: list[IntelItem],
     history: History,
     number: int,
     today: date,
     now: datetime,
+    videos: list[IntelItem] | None = None,
 ) -> Issue:
     stories = [to_story(item, history) for item in items]
 
@@ -158,6 +172,7 @@ def assemble(
         most_engaged=most_engaged,
         dev_blogs=dev_blogs,
         sections=sections,
+        videos=[to_video(item) for item in videos or []],
     )
 
 

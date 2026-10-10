@@ -3,7 +3,7 @@
 import json
 from datetime import UTC, date, datetime
 
-from ntech_builder.models import SECTIONS, Issue, Section, Story
+from ntech_builder.models import SECTIONS, Issue, Section, Story, Video
 
 
 def make_story(**kw) -> Story:
@@ -47,9 +47,47 @@ def test_issue_roundtrip():
         most_engaged=[],
         dev_blogs=[],
         sections=[Section(slug="ai", name="الذكاء الاصطناعي", stories=[lead])],
+        videos=[make_video()],
     )
     restored = Issue.from_dict(json.loads(json.dumps(issue.to_dict())))
     assert restored == issue
+
+
+def make_video(**kw) -> Video:
+    defaults = {
+        "url": "https://www.youtube.com/watch?v=abc123DEF45",
+        "title": "عنوان المقطع",
+        "channel": "Fireship",
+        "image": "https://i.ytimg.com/vi/abc123DEF45/hqdefault.jpg",
+        "published": datetime(2026, 10, 8, tzinfo=UTC),
+        "views": 1_800_000,
+        "duration": 370,
+    }
+    defaults.update(kw)
+    return Video(**defaults)
+
+
+def test_video_roundtrip_with_missing_numbers():
+    video = make_video(views=0, duration=None)
+    assert Video.from_dict(json.loads(json.dumps(video.to_dict()))) == video
+
+
+def test_issue_from_dict_without_videos():
+    data = {
+        "number": 1,
+        "date": "2026-10-09",
+        "built_at": "2026-10-09T12:00:00+00:00",
+        "breaking": None,
+        "lead": None,
+        "seconds": [],
+        "latest": [],
+        "radar": [],
+        "feature": None,
+        "most_engaged": [],
+        "dev_blogs": [],
+        "sections": [],
+    }
+    assert Issue.from_dict(data).videos == []
 
 
 def test_source_name():

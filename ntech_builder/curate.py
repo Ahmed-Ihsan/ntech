@@ -217,6 +217,33 @@ def curate(
     return survivors, drops
 
 
+def fresh_videos(items: list[IntelItem], cfg: Config, now: datetime) -> list[IntelItem]:
+    """Every safe YouTube video published within max_age_hours, newest first.
+
+    The video tab is not bound by the issue's score, topic or size limits, so
+    only the safety filters and the age filter apply here.
+    """
+    generic_spam = _compile(cfg.spam_patterns)
+    repo_spam = _compile(cfg.github_repo_spam)
+    max_age = timedelta(hours=cfg.max_age_hours)
+    seen: set[str] = set()
+    picked: list[tuple[datetime, IntelItem]] = []
+    for item in items:
+        if item.source is not SourceType.YOUTUBE or item.url in seen:
+            continue
+        if not _http_url(item.url) or _is_spam(item, generic_spam, repo_spam):
+            continue
+        if _blocked_word(item, cfg.block_words) or _blocked_domain(item.url, cfg.block_domains):
+            continue
+        published = _published(item)
+        if published is None or now - published > max_age:
+            continue
+        seen.add(item.url)
+        picked.append((published, item))
+    picked.sort(key=lambda entry: entry[0], reverse=True)
+    return [item for _published_at, item in picked]
+
+
 def _cap_key(item: IntelItem) -> str:
     # Curated feeds all arrive as the single "rss" source; each feed is its own
     # outlet, so the share cap counts them separately.

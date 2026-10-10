@@ -15,6 +15,7 @@
   --fall: #B23A5E;
   --bar: #142036;
   --bar-ink: #C3CBDA;
+  --stage-ink: #F3F5F7;
 
   --ui: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
   --display: var(--ui);
@@ -487,3 +488,104 @@ figcaption { font-size: 14px; color: var(--meta); margin-top: 8px; line-height: 
 /* The title shrinks and wraps; the momentum label keeps its width. */
 .cat-list a { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
 .cat-list .mo { flex: none; }
+
+
+/* ---------- Video desk ---------- */
+/* The stage borrows the masthead's navy bar: a screening room for one film,
+   with the rest of the page in the magazine's ordinary paper. */
+.stage { background: var(--bar); color: var(--bar-ink); }
+.stage-grid {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 44px; align-items: center; padding-block: 44px 48px;
+}
+.stage-shot { position: relative; display: block; }
+.stage-shot .ph { border-radius: 4px; }
+.stage-play {
+  position: absolute; inset: 0; z-index: 2; margin: auto;
+  width: 76px; height: 76px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: color-mix(in srgb, var(--bar) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--stage-ink) 40%, transparent);
+  transition: background-color .2s;
+}
+.stage-play svg { width: 30px; height: 30px; fill: var(--stage-ink); margin-inline-end: -3px; }
+.stage-shot:hover .stage-play { background: var(--brand); border-color: var(--brand); }
+
+.stage-note { font-size: 14px; color: var(--bar-ink); }
+.stage-channel { margin-top: 18px; color: var(--rise-fill); font-size: 16px; font-weight: 600; }
+.stage h2 {
+  margin-block: 6px 18px; color: var(--stage-ink);
+  font-size: clamp(25px, 2.6vw, 34px); line-height: 1.5; font-weight: 700; text-wrap: balance;
+}
+.stage h2 a:hover { color: var(--stage-ink); text-decoration-color: var(--rise-fill); }
+.stage-facts { display: flex; flex-wrap: wrap; gap: 6px 0; font-size: 15px; font-variant-numeric: tabular-nums; }
+.stage-facts span + span {
+  margin-inline-start: 16px; padding-inline-start: 16px;
+  border-inline-start: 1px solid color-mix(in srgb, var(--bar-ink) 35%, transparent);
+}
+.btn-stage {
+  margin-top: 26px; background: var(--rise-fill); border-color: var(--rise-fill);
+  color: #142036; font-weight: 600;
+}
+.btn-stage:hover { color: #142036; border-color: var(--stage-ink); filter: brightness(1.06); }
+.btn-stage svg { width: 16px; height: 16px; }
+.stage :focus-visible { outline-color: var(--rise-fill); }
+
+.channel-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.channel-filter button {
+  font: inherit; font-size: 14px; font-weight: 500; line-height: 1.4;
+  padding: 6px 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--rule); background: var(--surface); color: var(--ink-2);
+}
+.channel-filter button span { color: var(--meta); font-variant-numeric: tabular-nums; margin-inline-start: 4px; }
+.channel-filter button:hover { border-color: var(--ink-2); color: var(--ink); }
+.channel-filter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.channel-filter button[aria-pressed="true"] span { color: inherit; opacity: .7; }
+
+/* Each day is a heading with a rule running to the far edge. */
+.video-day + .video-day { margin-top: 40px; }
+.video-day h3 {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 18px;
+  font-size: 17px; font-weight: 600; color: var(--ink-2);
+}
+.video-day h3::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.video-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; }
+.video-shot { display: block; }
+.video-card h4 {
+  margin-top: 12px; font-size: 16px; font-weight: 600; line-height: 1.65;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.video-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 4px; color: var(--meta); font-size: 13px; }
+.video-channel { color: var(--ink-2); font-weight: 500; }
+
+/* Duration sits on the thumbnail's outer corner, as on YouTube itself. */
+.video-duration {
+  position: absolute; z-index: 2; inset-block-end: 8px; inset-inline-end: 8px;
+  padding: 1px 7px; border-radius: 3px;
+  background: rgba(8, 13, 24, .84); color: #FFFFFF;
+  font-size: 12px; font-weight: 500; line-height: 1.6; font-variant-numeric: tabular-nums;
+}
+
+.channel-filter[hidden], .video-day[hidden], .video-card[hidden] { display: none; }
+
+@media screen and (max-width: 1024px) {
+  .stage-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; padding-block: 32px 36px; }
+  .video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 760px) {
+  .stage-grid { grid-template-columns: 1fr; gap: 20px; padding-block: 20px 32px; }
+  .stage-channel { margin-top: 10px; }
+  .videos .section-head { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .stage-play { width: 60px; height: 60px; }
+  .stage-play svg { width: 24px; height: 24px; }
+  .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .channel-filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .channel-filter::-webkit-scrollbar { display: none; }
+  .channel-filter button { flex: none; }
+}
+@media screen and (max-width: 520px) {
+  .video-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-play { transition: none; }
+}

@@ -7,7 +7,14 @@ from conftest import make_item
 from trend_radar.models import IntelItem, SourceType
 
 from ntech_builder.config import Config, load_config
-from ntech_builder.curate import assign_section, clean_summary, curate, is_arabic, select
+from ntech_builder.curate import (
+    assign_section,
+    clean_summary,
+    curate,
+    fresh_videos,
+    is_arabic,
+    select,
+)
 from ntech_builder.history import History
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -375,3 +382,28 @@ def test_extract_image_per_source():
     assert extract_image(insecure) == ""
     plain = make_item(source=SourceType.HACKERNEWS, description="no picture")
     assert extract_image(plain) == ""
+
+
+def _video(video_id: str, hours_ago: float | None, **kw) -> IntelItem:
+    extra = {"feed": "Fireship"}
+    extra["published"] = (BASE - timedelta(hours=hours_ago)).isoformat() if hours_ago is not None else ""
+    return make_item(
+        source=SourceType.YOUTUBE,
+        url=f"https://www.youtube.com/watch?v={video_id}",
+        title=kw.pop("title", f"Video {video_id}"),
+        extra=extra,
+        **kw,
+    )
+
+
+def test_fresh_videos_keeps_recent_safe_videos_newest_first():
+    cfg = Config()
+    older = _video("older000001", 40)
+    newest = _video("newest00001", 2)
+    stale = _video("stale000001", 24 * 10)
+    undated = _video("undated0001", None)
+    spam = _video("spam0000001", 3, title="Free robux generator")
+    duplicate = _video("newest00001", 2)
+    article = make_item(source=SourceType.HACKERNEWS, url="https://news.example/a")
+    picked = fresh_videos([older, newest, stale, undated, spam, duplicate, article], cfg, BASE)
+    assert [item.url for item in picked] == [newest.url, older.url]

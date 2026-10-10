@@ -73,6 +73,23 @@
     path.style.setProperty("--len", Math.ceil(path.getTotalLength()));
   });
 
+  // ---------- Video channel filter ----------
+  // The bar ships hidden so the page stays complete without scripts.
+  document.querySelectorAll("[data-channel-filter]").forEach((bar) => {
+    const buttons = bar.querySelectorAll("button");
+    const cards = document.querySelectorAll(".video-card");
+    const days = document.querySelectorAll(".video-day");
+    bar.hidden = false;
+    bar.addEventListener("click", (event) => {
+      const chosen = event.target.closest("button");
+      if (!chosen) return;
+      const channel = chosen.dataset.channel;
+      buttons.forEach((btn) => btn.setAttribute("aria-pressed", String(btn === chosen)));
+      cards.forEach((card) => { card.hidden = Boolean(channel) && card.dataset.channel !== channel; });
+      days.forEach((day) => { day.hidden = !day.querySelector(".video-card:not([hidden])"); });
+    });
+  });
+
   // ---------- PDF export (browser print → Save as PDF) ----------
   const originalTitle = document.title;
   document.querySelectorAll(".print-source").forEach((el) => {

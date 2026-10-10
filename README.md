@@ -69,7 +69,7 @@ flowchart TD
 | `history.py` | سجل الدرجات لآخر 7 أيام وحساب الزخم وبيانات الخط |
 | `models.py` | النماذج `Story` و`Section` و`Issue` |
 | `issue.py` | ملء مواضع الصفحة، والترقيم، والتجميد عند منتصف الليل، وتحميل الأرشيف |
-| `render.py`, `feed.py` | توليد HTML (autoescape دائمًا) وRSS بكتابة ذرّية |
+| `render.py`, `feed.py` | توليد HTML (autoescape دائمًا) وRSS بكتابة ذرّية، ومنها تبويب «فيديو» (`videos.html`) لكل فيديوهات آخر 72 ساعة |
 | `pdf.py` | طباعة صفحات الأعداد المؤرشفة إلى PDF عبر Chrome بلا واجهة |
 
 ### الحالة الدائمة (`data/`)

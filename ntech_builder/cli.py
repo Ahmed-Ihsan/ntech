@@ -16,7 +16,7 @@ from trend_radar.translate import Translator
 
 from ntech_builder.collect import collect, load_offline
 from ntech_builder.config import ConfigError, load_config
-from ntech_builder.curate import curate, select
+from ntech_builder.curate import curate, fresh_videos, select
 from ntech_builder.history import History
 from ntech_builder.issue import (
     assemble,
@@ -138,7 +138,14 @@ def _build(args: argparse.Namespace) -> int:
         return 1
 
     freeze_if_needed(data_dir, today)
-    current = assemble(kept, history, issue_number(data_dir / "issues"), today, now)
+    current = assemble(
+        kept,
+        history,
+        issue_number(data_dir / "issues"),
+        today,
+        now,
+        videos=fresh_videos(items, cfg, now),
+    )
     archive = load_archive(data_dir / "issues")
 
     pdf_dir = data_dir / "pdfs"

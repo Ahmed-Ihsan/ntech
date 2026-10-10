@@ -13,8 +13,8 @@ from ntech_builder.curate import curate
 from ntech_builder.feed import build_feed
 from ntech_builder.history import History
 from ntech_builder.issue import assemble
-from ntech_builder.models import Issue, Story
-from ntech_builder.render import render_site
+from ntech_builder.models import Issue, Story, Video
+from ntech_builder.render import format_duration, format_views, render_site
 
 RIYADH = timezone(timedelta(hours=3))
 NOW = datetime(2026, 10, 9, 12, 0, tzinfo=RIYADH)
@@ -251,3 +251,50 @@ def test_archive_lists_issues_with_pdf(tmp_path, issue):
     issue_html = (out / "issues" / "2026-10-08" / "index.html").read_text(encoding="utf-8")
     assert 'href="ntech-2026-10-08.pdf" download' in issue_html
     assert 'href="../../static/styles.css"' in issue_html
+
+
+def make_video(video_id: str, title: str, published: datetime, views: int, duration=300) -> Video:
+    return Video(
+        url=f"https://www.youtube.com/watch?v={video_id}",
+        title=title,
+        channel="Fireship",
+        image=f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg",
+        published=published,
+        views=views,
+        duration=duration,
+    )
+
+
+def test_format_views_and_duration():
+    assert format_views(1_800_000) == "1.8 مليون مشاهدة"
+    assert format_views(2_000_000) == "2 مليون مشاهدة"
+    assert format_views(245_300) == "245 ألف مشاهدة"
+    assert format_views(830) == "830 مشاهدة"
+    assert format_views(0) == ""
+    assert format_duration(370) == "6:10"
+    assert format_duration(3725) == "1:02:05"
+    assert format_duration(None) == ""
+
+
+def test_videos_page_features_most_viewed_and_groups_by_day(tmp_path, issue):
+    issue.videos = [
+        make_video("today000001", "مقطع اليوم", NOW - timedelta(hours=2), 5_000),
+        make_video("yester00001", "<script>alert(1)</script>", NOW - timedelta(days=1), 40_000),
+        make_video("popular0001", "الأكثر مشاهدة", NOW - timedelta(days=2), 2_000_000),
+    ]
+    out = tmp_path / "site"
+    render_site(out, issue, [], Config(), {})
+    html = (out / "videos.html").read_text(encoding="utf-8")
+
+    stage, _, rest = html.partition('class="video-days"')
+    assert "الأكثر مشاهدة" in stage and "2 مليون مشاهدة" in stage
+    assert "الأكثر مشاهدة" not in rest
+    assert rest.index("اليوم") < rest.index("مقطع اليوم") < rest.index("أمس")
+    assert "<script>alert" not in html
+    assert '<span lang="en" dir="ltr">&lt;script&gt;' in html
+    assert 'href="videos.html"' in (out / "index.html").read_text(encoding="utf-8")
+
+
+def test_no_videos_no_page_and_no_link(site):
+    assert not (site / "videos.html").exists()
+    assert "videos.html" not in (site / "index.html").read_text(encoding="utf-8")
