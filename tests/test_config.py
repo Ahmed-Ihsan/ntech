@@ -133,6 +133,47 @@ def test_feed_bad_lang_names_key(tmp_path):
     assert "feeds[0].lang" in str(exc_info.value)
 
 
+def test_yaml_drops_low_signal_sources():
+    sources = load_config(REPO_ROOT / "ntech.yaml").sources
+    assert "medium" not in sources
+    assert "producthunt" not in sources
+
+
+def test_require_topic_defaults_off_and_yaml_covers_open_platforms():
+    assert Config().require_topic == []
+    required = load_config(REPO_ROOT / "ntech.yaml").require_topic
+    assert "rss" not in required
+    assert {"hackernews", "devto", "medium", "producthunt", "reddit"} <= set(required)
+
+
+def test_issue_caps_defaults_match_yaml():
+    cfg = load_config(REPO_ROOT / "ntech.yaml")
+    assert (cfg.max_stories, cfg.max_source_share, cfg.max_per_section) == (80, 0.25, 20)
+    default = Config()
+    assert (default.max_stories, default.max_source_share, default.max_per_section) == (
+        80,
+        0.25,
+        20,
+    )
+
+
+@pytest.mark.parametrize(
+    ("yaml_text", "key"),
+    [
+        ("issue:\n  max_stories: 0\n", "issue.max_stories"),
+        ("issue:\n  max_per_section: -1\n", "issue.max_per_section"),
+        ("issue:\n  max_source_share: 1.5\n", "issue.max_source_share"),
+        ("issue:\n  max_source_share: 0\n", "issue.max_source_share"),
+    ],
+)
+def test_invalid_issue_caps_name_key(tmp_path, yaml_text, key):
+    path = tmp_path / "config.yaml"
+    path.write_text(yaml_text, encoding="utf-8")
+    with pytest.raises(ConfigError) as exc_info:
+        load_config(path)
+    assert key in str(exc_info.value)
+
+
 def test_source_weights_default():
     cfg = load_config(REPO_ROOT / "ntech.yaml")
     assert cfg.source_weights == {"youtube": 0.7}

@@ -18,7 +18,7 @@ _TOKEN_RE = re.compile(r"[a-z0-9+#.-]+")
 _TAG_RE = re.compile(r"<[^>]+>")
 _OPEN_TAG_RE = re.compile(r"<[a-zA-Z/!][^>]*$")
 _IMG_RE = re.compile(r"""<img\b[^>]*?\bsrc\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
-_DROP_KEYS = ("bad_url", "blocked", "spam", "duplicate", "low_score", "too_old")
+_DROP_KEYS = ("bad_url", "blocked", "spam", "duplicate", "low_score", "too_old", "off_topic")
 
 
 def clean_summary(text: str, limit: int = 220) -> str:
@@ -190,11 +190,55 @@ def curate(
         if now - (seen or now) > max_age:
             drops["too_old"] += 1
             continue
-        item.extra["section"] = assign_section(item)
+        section = assign_section(item)
+        if section == "misc" and item.source.value in cfg.require_topic:
+            drops["off_topic"] += 1
+            continue
+        item.extra["section"] = section
         survivors.append(item)
 
     survivors.sort(key=lambda it: it.extra["editorial_score"], reverse=True)
     return survivors, drops
+
+
+def _cap_key(item: IntelItem) -> str:
+    # Curated feeds all arrive as the single "rss" source; each feed is its own
+    # outlet, so the share cap counts them separately.
+    if item.source is SourceType.RSS:
+        return f"rss:{item.extra.get('feed', '')}"
+    return item.source.value
+
+
+def select(items: list[IntelItem], cfg: Config) -> list[IntelItem]:
+    """Best-first pick within the issue size, per-source share and per-section caps."""
+    # Sources without an engagement signal score every item the same; ranking
+    # ties by position within the source takes each feed's first story before
+    # any feed's second, instead of letting whichever feed came first fill the issue.
+    position: dict[int, int] = {}
+    seen: dict[str, int] = {}
+    for item in items:
+        key = _cap_key(item)
+        position[id(item)] = seen.get(key, 0)
+        seen[key] = position[id(item)] + 1
+    ordered = sorted(items, key=lambda it: (-it.extra["editorial_score"], position[id(it)]))
+
+    per_source_limit = max(1, int(cfg.max_stories * cfg.max_source_share))
+    per_source: dict[str, int] = {}
+    per_section: dict[str, int] = {}
+    picked: list[IntelItem] = []
+    for item in ordered:
+        if len(picked) == cfg.max_stories:
+            break
+        source = _cap_key(item)
+        section = item.extra["section"]
+        if per_source.get(source, 0) >= per_source_limit:
+            continue
+        if per_section.get(section, 0) >= cfg.max_per_section:
+            continue
+        per_source[source] = per_source.get(source, 0) + 1
+        per_section[section] = per_section.get(section, 0) + 1
+        picked.append(item)
+    return picked
 
 
 def extract_image(item: IntelItem) -> str:

@@ -27,10 +27,8 @@ _DEFAULT_SOURCES = [
     "hackernews",
     "reddit",
     "arxiv",
-    "producthunt",
     "devto",
     "lobsters",
-    "medium",
     "youtube",
 ]
 
@@ -123,6 +121,10 @@ class Config:
     spam_patterns: list[str] = field(default_factory=lambda: list(_DEFAULT_SPAM_PATTERNS))
     github_repo_spam: list[str] = field(default_factory=lambda: list(_DEFAULT_GITHUB_REPO_SPAM))
     source_weights: dict[str, float] = field(default_factory=lambda: {"youtube": 0.7})
+    require_topic: list[str] = field(default_factory=list)
+    max_stories: int = 80
+    max_source_share: float = 0.25
+    max_per_section: int = 20
 
 
 def _string(section: dict, key: str, dotted: str, default: str) -> str:
@@ -186,6 +188,20 @@ def _number_map(
     return weights
 
 
+def _positive_integer(section: dict, key: str, dotted: str, default: int) -> int:
+    value = _integer(section, key, dotted, default)
+    if value < 1:
+        raise ConfigError(f"{dotted} must be at least 1")
+    return value
+
+
+def _share(section: dict, key: str, dotted: str, default: float) -> float:
+    value = _number(section, key, dotted, default)
+    if not 0 < value <= 1:
+        raise ConfigError(f"{dotted} must be greater than 0 and at most 1")
+    return value
+
+
 def _section(raw: dict, name: str) -> dict:
     value = raw.get(name)
     if value is None:
@@ -237,6 +253,7 @@ def load_config(path: Path) -> Config:
     filters = _section(raw, "filters")
     blocklist = _section(filters, "blocklist")
     ranking = _section(raw, "ranking")
+    issue = _section(raw, "issue")
 
     spam_patterns = _string_list(
         filters, "spam_patterns", "filters.spam_patterns", _DEFAULT_SPAM_PATTERNS
@@ -279,4 +296,8 @@ def load_config(path: Path) -> Config:
         source_weights=_number_map(
             ranking, "source_weights", "ranking.source_weights", {"youtube": 0.7}
         ),
+        require_topic=_string_list(filters, "require_topic", "filters.require_topic", []),
+        max_stories=_positive_integer(issue, "max_stories", "issue.max_stories", 80),
+        max_source_share=_share(issue, "max_source_share", "issue.max_source_share", 0.25),
+        max_per_section=_positive_integer(issue, "max_per_section", "issue.max_per_section", 20),
     )

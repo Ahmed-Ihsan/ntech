@@ -16,7 +16,7 @@ from trend_radar.translate import Translator
 
 from ntech_builder.collect import collect, load_offline
 from ntech_builder.config import ConfigError, load_config
-from ntech_builder.curate import curate
+from ntech_builder.curate import curate, select
 from ntech_builder.history import History
 from ntech_builder.issue import (
     assemble,
@@ -126,7 +126,9 @@ def _build(args: argparse.Namespace) -> int:
     for item in items:
         history.record(item.url, item.score, now)
 
-    kept, drops = curate(items, cfg, history, now)
+    curated, drops = curate(items, cfg, history, now)
+    kept = select(curated, cfg)
+    drops["over_cap"] = len(curated) - len(kept)
     if len(kept) < cfg.min_items:
         print(
             f"عدد العناصر بعد الفلترة ({len(kept)}) أقل من الحد الأدنى ({cfg.min_items})."

@@ -4,17 +4,17 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from conftest import make_item
-from trend_radar.models import SourceType
+from trend_radar.models import IntelItem, SourceType
 
 from ntech_builder.config import Config, load_config
-from ntech_builder.curate import assign_section, clean_summary, curate, is_arabic
+from ntech_builder.curate import assign_section, clean_summary, curate, is_arabic, select
 from ntech_builder.history import History
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RIYADH = timezone(timedelta(hours=3))
 BASE = datetime(2026, 10, 9, 12, 0, tzinfo=RIYADH)
 
-DROP_KEYS = {"bad_url", "blocked", "spam", "duplicate", "low_score", "too_old"}
+DROP_KEYS = {"bad_url", "blocked", "spam", "duplicate", "low_score", "too_old", "off_topic"}
 DEFAULT_CONFIG = REPO_ROOT / "ntech.yaml"
 
 
@@ -70,6 +70,7 @@ def test_spam_patterns_drop_matching_items():
 
 def test_narrowed_generic_patterns():
     cfg = load_config(DEFAULT_CONFIG)
+    cfg.require_topic = []
     items = [
         make_item(
             source=SourceType.HACKERNEWS,
@@ -99,6 +100,7 @@ def test_narrowed_generic_patterns():
 
 def test_commercial_names_only_apply_to_github_repos():
     cfg = load_config(DEFAULT_CONFIG)
+    cfg.require_topic = []
     items = [
         make_item(
             source=SourceType.HACKERNEWS,
@@ -226,6 +228,64 @@ def test_editorial_percentile_within_source():
     assert by_score[20].extra["editorial_score"] == 50.0
     assert by_score[30].extra["editorial_score"] == 100.0
     assert by_score[1000].extra["editorial_score"] == 70.0
+
+
+def test_off_topic_dropped_only_for_required_sources():
+    cfg = Config(min_score=0, require_topic=["hackernews"])
+    items = [
+        make_item(source=SourceType.HACKERNEWS, title="Thailand said hello"),
+        make_item(source=SourceType.HACKERNEWS, title="New LLM agent framework"),
+        make_item(source=SourceType.RSS, title="Museum reopens after renovation", extra={"feed": "Ars"}),
+        make_item(source=SourceType.RSS, title="خبر عربي", extra={"feed": "Arab", "lang": "ar"}),
+    ]
+    kept, drops = curate(items, cfg, History(), BASE)
+    assert drops["off_topic"] == 1
+    assert {item.url for item in kept} == {items[1].url, items[2].url, items[3].url}
+
+
+def _scored(source: SourceType, score: float, section: str = "ai", feed: str = "") -> IntelItem:
+    extra = {"editorial_score": score, "section": section}
+    if feed:
+        extra["feed"] = feed
+    return make_item(source=source, extra=extra)
+
+
+def test_select_caps_total_and_keeps_best_first():
+    items = [_scored(SourceType.HACKERNEWS, 100 - n, section=f"s{n}") for n in range(10)]
+    picked = select(items, Config(max_stories=4, max_source_share=1.0, max_per_section=20))
+    assert picked == items[:4]
+
+
+def test_select_caps_per_section():
+    items = [_scored(SourceType.HACKERNEWS, 90 - n, section="ai") for n in range(5)]
+    items.append(_scored(SourceType.HACKERNEWS, 10, section="web"))
+    picked = select(items, Config(max_stories=80, max_source_share=1.0, max_per_section=2))
+    assert picked == [items[0], items[1], items[5]]
+
+
+def test_select_caps_per_source_counting_each_feed_separately():
+    devto = [_scored(SourceType.DEVTO, 90 - n, section=f"d{n}") for n in range(5)]
+    ars = [_scored(SourceType.RSS, 80 - n, section=f"a{n}", feed="Ars") for n in range(5)]
+    krebs = [_scored(SourceType.RSS, 70 - n, section=f"k{n}", feed="Krebs") for n in range(5)]
+    cfg = Config(max_stories=10, max_source_share=0.2, max_per_section=20)
+    picked = select(devto + ars + krebs, cfg)
+    assert picked == devto[:2] + ars[:2] + krebs[:2]
+
+
+def test_select_rotates_feeds_on_equal_scores():
+    ars = [_scored(SourceType.RSS, 50, section=f"a{n}", feed="Ars") for n in range(3)]
+    krebs = [_scored(SourceType.RSS, 50, section=f"k{n}", feed="Krebs") for n in range(3)]
+    arab = [_scored(SourceType.RSS, 50, section=f"r{n}", feed="Arab") for n in range(3)]
+    cfg = Config(max_stories=3, max_source_share=1.0, max_per_section=20)
+    picked = select(ars + krebs + arab, cfg)
+    assert picked == [ars[0], krebs[0], arab[0]]
+
+
+def test_select_rotation_never_outranks_a_higher_score():
+    top = [_scored(SourceType.HACKERNEWS, 90 - n, section=f"h{n}") for n in range(3)]
+    feed = [_scored(SourceType.RSS, 50, section="x", feed="Ars")]
+    cfg = Config(max_stories=3, max_source_share=1.0, max_per_section=20)
+    assert select(feed + top, cfg) == top
 
 
 def test_drop_counter_has_all_keys():

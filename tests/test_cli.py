@@ -94,6 +94,36 @@ def test_bad_config_exit_2(tmp_path):
     assert code == 2
 
 
+def test_issue_size_capped_and_reported(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(cli, "make_pdf", _no_pdf)
+    config = tmp_path / "capped.yaml"
+    config.write_text(
+        "build:\n  min_items: 5\nissue:\n  max_stories: 10\n  max_per_section: 4\n",
+        encoding="utf-8",
+    )
+    data, out = tmp_path / "data", tmp_path / "site"
+
+    code = cli.main(["build", "--config", str(config), *_offline_args(data, out)[1:]])
+
+    assert code == 0
+    issue = Issue.from_dict(json.loads((data / "current.json").read_text(encoding="utf-8")))
+    assert sum(len(section.stories) for section in issue.sections) == 10
+    assert all(len(section.stories) <= 4 for section in issue.sections)
+    assert "over_cap: " in capsys.readouterr().out
+
+
+def test_min_items_counts_selected_stories(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "make_pdf", _no_pdf)
+    config = tmp_path / "tiny.yaml"
+    config.write_text("build:\n  min_items: 25\nissue:\n  max_stories: 10\n", encoding="utf-8")
+    data, out = tmp_path / "data", tmp_path / "site"
+
+    code = cli.main(["build", "--config", str(config), *_offline_args(data, out)[1:]])
+
+    assert code == 1
+    assert not (data / "current.json").exists()
+
+
 def test_midnight_freeze(tmp_path, monkeypatch):
     monkeypatch.setattr(cli, "make_pdf", _no_pdf)
     data, out = tmp_path / "data", tmp_path / "site"

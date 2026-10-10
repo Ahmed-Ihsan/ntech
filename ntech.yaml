@@ -3,7 +3,9 @@ site:
   base_url: ""
   timezone: Asia/Riyadh
 build:
-  sources: [github, hackernews, reddit, arxiv, producthunt, devto, lobsters, medium, youtube]
+  # medium and producthunt are left out: neither gives an engagement signal, so
+  # every post passed min_score and self-promotion and obscure launches filled the issue.
+  sources: [github, hackernews, reddit, arxiv, devto, lobsters, youtube]
   limit_per_source: 30
   limit_per_feed: 8
   min_items: 25
@@ -46,9 +48,16 @@ feeds:
   - name: البوابة العربية للأخبار التقنية
     url: https://aitnews.com/feed/
     lang: ar
+issue:
+  max_stories: 80
+  max_source_share: 0.25
+  max_per_section: 20
 filters:
   min_score: 20
   max_age_hours: 72
+  # Open platforms carry plenty of non-tech posts; from these sources an item
+  # must match a real section (not "misc") to be kept. Curated feeds are exempt.
+  require_topic: [github, hackernews, reddit, arxiv, producthunt, devto, lobsters, medium, youtube]
   spam_patterns:
     - '^(?=.*\bcrack(?:ed|s)?\b)(?=.*\b(?:download|free|full|version|keygen|patch|serial|license)\b)'
     - '\bkeygen\b'
