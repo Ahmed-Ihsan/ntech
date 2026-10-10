@@ -140,9 +140,11 @@ def test_midnight_freeze(tmp_path, monkeypatch):
 
 def test_pdfs_survive_rebuild(tmp_path, monkeypatch):
     produced = []
+    sources = []
 
     def recording_pdf(html_path: Path, pdf_path: Path) -> bool:
         produced.append(pdf_path)
+        sources.append(html_path)
         pdf_path.write_bytes(b"%PDF-fake")
         return True
 
@@ -161,6 +163,7 @@ def test_pdfs_survive_rebuild(tmp_path, monkeypatch):
 
     assert frozen_pdf.exists()
     assert produced == [stored_pdf]
+    assert sources[0].name == "print.html" and sources[0].exists()
     issue_page = (out / "issues" / "2026-10-09" / "index.html").read_text(encoding="utf-8")
     assert 'href="ntech-2026-10-09.pdf"' in issue_page
 

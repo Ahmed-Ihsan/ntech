@@ -102,9 +102,6 @@
     if (document.body.dataset.pdfName) document.title = document.body.dataset.pdfName;
   });
   window.addEventListener("afterprint", () => { document.title = originalTitle; });
-  document.querySelectorAll("[data-export-pdf]").forEach((btn) => {
-    btn.addEventListener("click", () => window.print());
-  });
 
   // ---------- Toast ----------
   let toastTimer;

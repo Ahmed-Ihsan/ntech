@@ -14,7 +14,13 @@ from ntech_builder.feed import build_feed
 from ntech_builder.history import History
 from ntech_builder.issue import assemble
 from ntech_builder.models import Issue, Story, Video
-from ntech_builder.render import format_duration, format_views, render_site
+from ntech_builder.render import (
+    format_duration,
+    format_views,
+    radar_plot,
+    render_site,
+    spark_points,
+)
 
 RIYADH = timezone(timedelta(hours=3))
 NOW = datetime(2026, 10, 9, 12, 0, tzinfo=RIYADH)
@@ -251,6 +257,60 @@ def test_archive_lists_issues_with_pdf(tmp_path, issue):
     issue_html = (out / "issues" / "2026-10-08" / "index.html").read_text(encoding="utf-8")
     assert 'href="ntech-2026-10-08.pdf" download' in issue_html
     assert 'href="../../static/styles.css"' in issue_html
+
+
+def test_print_edition_for_archived_issue(tmp_path, issue):
+    out = tmp_path / "site"
+    render_site(out, issue, [issue], Config(), {})
+    edition = (out / "issues" / issue.date.isoformat() / "print.html").read_text(encoding="utf-8")
+    assert 'href="../../static/edition.css"' in edition
+    assert (out / "static" / "edition.css").is_file()
+    assert f"العدد {issue.number}" in edition
+    assert 'class="cover"' in edition and 'class="back"' in edition
+    for section in issue.sections:
+        assert f'id="s-{section.slug}"' in edition
+    assert edition.count('class="blip"') == len(issue.radar)
+
+
+def test_download_button_opens_print_edition(tmp_path, issue):
+    archived = assemble([], History(), 7, date(2026, 10, 8), NOW)
+    out = tmp_path / "site"
+    render_site(out, issue, [archived], Config(), {})
+    assert (out / "print.html").is_file()
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert 'href="print.html#print"' in home
+    section = issue.sections[0].slug
+    section_html = (out / "sections" / f"{section}.html").read_text(encoding="utf-8")
+    assert 'href="../print.html#print"' in section_html
+    archived_html = (out / "issues" / "2026-10-08" / "index.html").read_text(encoding="utf-8")
+    assert 'href="print.html#print"' in archived_html
+    edition = (out / "print.html").read_text(encoding="utf-8")
+    assert 'href="static/edition.css"' in edition
+    assert f"العدد {issue.number}" in edition
+
+
+def test_radar_plot_reach_follows_score():
+    hot = synthetic_story("https://example.com/hot", "Hot", "ai")
+    hot.score = 100.0
+    cool = synthetic_story("https://example.com/cool", "Cool", "ai")
+    cool.score = 10.0
+    first, second = radar_plot([hot, cool])
+    assert [first["rank"], second["rank"]] == [1, 2]
+
+    def reach(point):
+        return (point["x"] ** 2 + (100 - point["y"]) ** 2) ** 0.5
+
+    assert reach(first) == pytest.approx(90, abs=0.1)
+    assert reach(second) < reach(first)
+    assert all(0 <= point["x"] <= 100 and 0 <= point["y"] <= 100 for point in (first, second))
+
+
+def test_spark_points_span_the_box():
+    assert spark_points([5]) == ""
+    points = [pair.split(",") for pair in spark_points([0, 10, 5], width=100, height=24).split()]
+    assert [float(x) for x, _y in points] == [0.0, 50.0, 100.0]
+    assert float(points[1][1]) == 1.0
+    assert float(points[0][1]) == 23.0
 
 
 def make_video(video_id: str, title: str, published: datetime, views: int, duration=300) -> Video:

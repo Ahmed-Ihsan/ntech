@@ -1,5 +1,6 @@
 """Render issues into the static site, written atomically."""
 
+import math
 import shutil
 from collections import Counter
 from datetime import date
@@ -11,7 +12,7 @@ from jinja2 import Environment, PackageLoader
 from ntech_builder.config import Config
 from ntech_builder.curate import is_arabic
 from ntech_builder.feed import build_feed
-from ntech_builder.models import SECTIONS, Issue, Video
+from ntech_builder.models import SECTIONS, Issue, Story, Video
 
 WEEKDAY_NAMES = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"]
 MONTH_NAMES = [
@@ -72,6 +73,62 @@ def arabic_count(n: int, one: str, two: str, few: str, many: str) -> str:
     return f"{n} {many}"
 
 
+def radar_plot(stories: list[Story]) -> list[dict]:
+    """Place radar stories on the cover's quarter-circle (0–100 box, origin bottom-left).
+
+    Distance from the origin grows with score so the hottest topic reaches the
+    outer arc; ranks fan out by angle so dots never sit on top of each other.
+    """
+    count = len(stories)
+    points = []
+    for index, story in enumerate(stories):
+        angle = math.radians(78 - (index * 66 / (count - 1) if count > 1 else 33))
+        reach = 28 + max(0.0, min(story.score, 100.0)) * 0.62
+        points.append(
+            {
+                "rank": index + 1,
+                "x": round(reach * math.cos(angle), 2),
+                "y": round(100 - reach * math.sin(angle), 2),
+            }
+        )
+    return points
+
+
+def spark_points(values: list[int], width: float = 100, height: float = 24) -> str:
+    """SVG polyline points for a sparkline, scaled to fill width × height."""
+    if len(values) < 2:
+        return ""
+    low, high = min(values), max(values)
+    span = (high - low) or 1
+    step = width / (len(values) - 1)
+    return " ".join(
+        f"{index * step:.1f},{height - (value - low) / span * (height - 2) - 1:.1f}"
+        for index, value in enumerate(values)
+    )
+
+
+def count_stories(n: int) -> str:
+    return arabic_count(n, "قصة", "قصتان", "قصص", "قصة")
+
+
+def edition_sources(issue: Issue) -> list[str]:
+    names = {story.source_name for section in issue.sections for story in section.stories}
+    return sorted(names, key=str.casefold)
+
+
+def _print_edition(issue: Issue) -> dict:
+    sources = edition_sources(issue)
+    total = sum(len(section.stories) for section in issue.sections)
+    sections = arabic_count(len(issue.sections), "قسم", "قسمين", "أقسام", "قسمًا")
+    origin = arabic_count(len(sources), "مصدر", "مصدرين", "مصادر", "مصدرًا")
+    return {
+        "radar_plot": radar_plot(issue.radar),
+        "sources": sources,
+        "story_count": total,
+        "edition_intro": f"{count_stories(total)} في {sections}، جمعناها من {origin}.",
+    }
+
+
 def _day_label(day: date, today: date) -> str:
     gap = (today - day).days
     if gap <= 0:
@@ -127,6 +184,8 @@ def _environment() -> Environment:
     env.filters["pct"] = format_pct
     env.filters["views"] = format_views
     env.filters["duration"] = format_duration
+    env.filters["spark_points"] = spark_points
+    env.filters["stories"] = count_stories
     # Title and summary are translated independently, so direction follows the
     # text itself, not the story-level translated flag (which gates lead choice).
     env.tests["arabic"] = is_arabic
@@ -134,12 +193,21 @@ def _environment() -> Environment:
     return env
 
 
-def _edition(cfg: Config, issue: Issue, root: str, active: str | None, pdf_href: str | None) -> dict:
+def _edition(
+    cfg: Config,
+    issue: Issue,
+    root: str,
+    active: str | None,
+    pdf_href: str | None,
+    edition_dir: str | None = None,
+) -> dict:
+    """edition_dir is where this issue's print.html lives, relative to the page."""
     return {
         "root": root,
         "active": active,
         "issue": issue,
         "pdf_href": pdf_href,
+        "edition_href": f"{root if edition_dir is None else edition_dir}print.html#print",
         "number": issue.number,
         "date_text": arabic_date(issue.date),
         "date_iso": issue.date.isoformat(),
@@ -177,7 +245,13 @@ def _render_into(tmp_dir: Path, current: Issue, archive: list[Issue], cfg: Confi
         page(
             f"issues/{archived.date.isoformat()}/index.html",
             "issue.html",
-            **_edition(cfg, archived, "../../", None, pdfs.get(archived.date)),
+            **_edition(cfg, archived, "../../", None, pdfs.get(archived.date), ""),
+        )
+        page(
+            f"issues/{archived.date.isoformat()}/print.html",
+            "edition.html",
+            **_print_edition(archived),
+            **_edition(cfg, archived, "../../", None, None),
         )
     if current.videos:
         page(
@@ -187,6 +261,7 @@ def _render_into(tmp_dir: Path, current: Issue, archive: list[Issue], cfg: Confi
             **_edition(cfg, current, "", "videos", None),
         )
     page("archive.html", "archive.html", **_edition(cfg, current, "", None, None))
+    page("print.html", "edition.html", **_print_edition(current), **_edition(cfg, current, "", None, None))
     (tmp_dir / "feed.xml").write_text(build_feed(current, cfg), encoding="utf-8")
     shutil.copytree(Path(__file__).parent / "static", tmp_dir / "static")
 

@@ -1,0 +1,219 @@
+{% from "partials/story_card.html" import ltr_text, mo_span %}
+{% macro meta(story) -%}
+<p class="ed-meta"><span>{{ story.source_name }}</span>{{ mo_span(story) }}</p>
+{%- endmacro %}
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>{{ cfg.title }} | العدد {{ number }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="{{ root }}static/edition.css">
+  <script>
+    // Opened from the site's download button: wait for fonts and images, then offer Save as PDF.
+    if (location.hash === "#print") {
+      addEventListener("load", () => document.fonts.ready.then(() => print()));
+    }
+  </script>
+  <style>
+    @page { @bottom-right { content: "{{ cfg.title }}  |  العدد {{ number }}  |  {{ date_text }}"; } }
+  </style>
+</head>
+<body>
+
+<section class="cover" aria-label="الغلاف">
+  <header class="cover-head">
+    <div class="cover-mast">
+      <p class="cover-name" lang="en" dir="ltr">{{ cfg.title }}</p>
+      <p class="cover-tag">مجلة التقنية العربية</p>
+    </div>
+    <div class="cover-issue">
+      <p class="cover-no"><span>العدد</span><b>{{ number }}</b></p>
+      <p><time datetime="{{ date_iso }}">{{ date_text }}</time></p>
+    </div>
+  </header>
+
+  {% if issue.lead %}
+  <div class="cover-lead">
+    <p class="cover-kicker">{{ section_names.get(issue.lead.section, issue.lead.section) }}</p>
+    <h1>{{ ltr_text(issue.lead.title) }}</h1>
+    {% if issue.lead.summary %}<p class="cover-deck">{{ ltr_text(issue.lead.summary) }}</p>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if issue.radar %}
+  <div class="cover-radar">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <g class="arcs">
+        {% for r in [30, 50, 70, 90] %}<path d="M0 {{ 100 - r }}A{{ r }} {{ r }} 0 0 1 {{ r }} 100"/>{% endfor %}
+      </g>
+      {% for point in radar_plot %}
+      <g class="blip">
+        <line x1="0" y1="100" x2="{{ point.x }}" y2="{{ point.y }}"/>
+        <circle cx="{{ point.x }}" cy="{{ point.y }}" r="4.4"/>
+        <text x="{{ point.x }}" y="{{ point.y }}">{{ point.rank }}</text>
+      </g>
+      {% endfor %}
+    </svg>
+    <div class="cover-lines">
+      <h2>رادار اليوم</h2>
+      <ol>
+        {% for story in issue.radar %}
+        <li><b>{{ loop.index }}</b><span>{{ ltr_text(story.title) }}</span></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+<section class="ed-contents" aria-labelledby="toc-h">
+  <h2 id="toc-h" class="ed-title">في هذا العدد</h2>
+  <p class="ed-intro">{{ edition_intro }}</p>
+  <ol class="toc">
+    {% for section in issue.sections %}
+    <li>
+      <span class="toc-name">{{ section.name }}</span>
+      <span class="toc-top">{{ ltr_text(section.stories[0].title) }}</span>
+      <span class="toc-count">{{ section.stories | length }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+
+  {% if issue.radar %}
+  <h2 class="ed-title">رادار اليوم</h2>
+  <p class="ed-intro">أكثر ما صعد اليوم في مجتمعات المطورين، مرتبًا حسب درجة الزخم من 100.</p>
+  <table class="ed-radar">
+    <tbody>
+      {% for story in issue.radar %}
+      <tr>
+        <td class="rank">{{ loop.index }}</td>
+        <td class="topic"><a href="{{ story.url }}">{{ ltr_text(story.title) }}</a><small>{{ story.source_name }}</small></td>
+        <td class="bar"><b>{{ story.score | round | int }}</b><span><i style="width:{{ story.score | round | int }}%"></i></span></td>
+        <td class="change">{{ mo_span(story) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</section>
+
+{% if issue.lead %}
+<article class="ed-lead">
+  <p class="ed-kicker">{{ section_names.get(issue.lead.section, issue.lead.section) }}</p>
+  <h1><a href="{{ issue.lead.url }}">{{ ltr_text(issue.lead.title) }}</a></h1>
+  {% if issue.lead.summary %}<p class="ed-standfirst">{{ ltr_text(issue.lead.summary) }}</p>{% endif %}
+  {% if issue.lead.image %}<figure class="ed-pic ed-pic-wide"><img src="{{ issue.lead.image }}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></figure>{% endif %}
+  <div class="ed-lead-foot">
+    {{ meta(issue.lead) }}
+    {% if issue.lead.spark | length >= 3 %}
+    <figure class="ed-spark">
+      <svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><polyline points="{{ issue.lead.spark | spark_points }}"/></svg>
+      <figcaption>تطور الاهتمام بالموضوع خلال آخر {{ (((issue.lead.spark | length) - 1) * 3) | round | int }} ساعة</figcaption>
+    </figure>
+    {% endif %}
+  </div>
+</article>
+{% endif %}
+
+{% if issue.seconds %}
+<section class="ed-block" aria-labelledby="sec-h">
+  <h2 id="sec-h" class="ed-tab">قصص بارزة</h2>
+  <div class="ed-trio">
+    {% for story in issue.seconds %}
+    <article class="ed-story">
+      {% if story.image %}<figure class="ed-pic"><img src="{{ story.image }}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></figure>{% endif %}
+      <p class="ed-section-name">{{ section_names.get(story.section, story.section) }}</p>
+      <h3><a href="{{ story.url }}">{{ ltr_text(story.title) }}</a></h3>
+      {% if story.summary %}<p>{{ ltr_text(story.summary) }}</p>{% endif %}
+      {{ meta(story) }}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if issue.feature %}
+<article class="ed-feature">
+  <p class="ed-kicker">ملف العدد</p>
+  <h2><a href="{{ issue.feature.url }}">{{ ltr_text(issue.feature.title) }}</a></h2>
+  {% if issue.feature.summary %}<p>{{ ltr_text(issue.feature.summary) }}</p>{% endif %}
+  {{ meta(issue.feature) }}
+</article>
+{% endif %}
+
+{% if issue.most_engaged or issue.dev_blogs %}
+<section class="ed-block ed-community" aria-label="من المجتمع">
+  {% if issue.most_engaged %}
+  <div>
+    <h2 class="ed-tab">الأكثر تفاعلاً</h2>
+    <ol class="ed-ranked">
+      {% for story in issue.most_engaged %}
+      <li><a href="{{ story.url }}">{{ ltr_text(story.title) }}</a><small>{{ story.source_name }}</small></li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+  {% if issue.dev_blogs %}
+  <div>
+    <h2 class="ed-tab">من مدونات المطورين</h2>
+    {% for story in issue.dev_blogs %}
+    <article class="ed-blog">
+      <p class="ed-section-name">{{ story.source_name }}</p>
+      <h3><a href="{{ story.url }}">{{ ltr_text(story.title) }}</a></h3>
+      {% if story.summary %}<p>{{ ltr_text(story.summary) }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+{% for section in issue.sections %}
+<section class="ed-section" aria-labelledby="s-{{ section.slug }}">
+  <header class="ed-section-head">
+    <h2 id="s-{{ section.slug }}">{{ section.name }}</h2>
+    <span>{{ section.stories | length | stories }}</span>
+  </header>
+  {% set top = section.stories[0] %}
+  <article class="ed-top{% if top.image %} has-pic{% endif %}">
+    {% if top.image %}<figure class="ed-pic"><img src="{{ top.image }}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></figure>{% endif %}
+    <div>
+      <h3><a href="{{ top.url }}">{{ ltr_text(top.title) }}</a></h3>
+      {% if top.summary %}<p>{{ ltr_text(top.summary) }}</p>{% endif %}
+      {{ meta(top) }}
+    </div>
+  </article>
+  {% if section.stories | length > 1 %}
+  <div class="ed-columns">
+    {% for story in section.stories[1:] %}
+    <article class="ed-brief">
+      <h3><a href="{{ story.url }}">{{ ltr_text(story.title) }}</a></h3>
+      {% if story.summary %}<p>{{ ltr_text(story.summary) }}</p>{% endif %}
+      {{ meta(story) }}
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endfor %}
+
+<section class="back" aria-label="عن المجلة">
+  <p class="back-name" lang="en" dir="ltr">{{ cfg.title }}</p>
+  <p class="back-about">مجلة مستقلة تتابع ما يصعد في عالم التقنية بالعربية، للمطورين ومن يصنعون القرار التقني.</p>
+  <dl class="back-facts">
+    <div><dt>العدد</dt><dd>{{ number }}</dd></div>
+    <div><dt>تاريخ الإصدار</dt><dd>{{ date_text }}</dd></div>
+    <div><dt>القصص</dt><dd>{{ story_count }}</dd></div>
+  </dl>
+  {% if sources %}
+  <p class="back-sources"><b>مصادر هذا العدد:</b> {% for name in sources %}<span>{{ name }}</span>{% if not loop.last %}، {% endif %}{% endfor %}</p>
+  {% endif %}
+  <p class="back-note">تُجمع البيانات من مصادر المطورين عبر Trend Radar، وتُرتَّب القصص حسب زخمها. كل عنوان في هذه النسخة رابط إلى مصدره.</p>
+  <p class="back-legal">© {{ year }} {{ cfg.title }}</p>
+</section>
+
+</body>
+</html>

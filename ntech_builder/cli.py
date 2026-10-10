@@ -161,7 +161,7 @@ def _build(args: argparse.Namespace) -> int:
         if stored.exists():
             continue
         issue_dir = out / "issues" / issue.date.isoformat()
-        if make_pdf(issue_dir / "index.html", stored):
+        if make_pdf(issue_dir / "print.html", stored):
             pdfs[issue.date] = stored.name
             produced = True
     if produced:
