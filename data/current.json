@@ -1,38 +1,41 @@
 {
  "number": 10,
  "date": "2026-10-18",
- "built_at": "2026-10-18T02:06:44.838034+00:00",
+ "built_at": "2026-10-18T07:32:48.076998+00:00",
  "breaking": {
-  "url": "https://www.youtube.com/watch?v=pGQWq_q1gnM",
-  "title": "أخذت IGBTs طاقة السيليكون إلى المستوى التالي",
+  "url": "https://www.youtube.com/watch?v=BwXremQ-i6I",
+  "title": "هندسة السياق لوكلاء الذكاء الاصطناعي: 4 أوضاع فشل يجب تجنبها",
   "summary": "",
   "source": "youtube",
-  "source_label": "Asianometry",
-  "image": "https://i.ytimg.com/vi/pGQWq_q1gnM/hqdefault.jpg",
-  "section": "web",
-  "score": 59.5,
-  "raw_score": 139000,
-  "first_seen": "2026-10-15T23:26:05.183036+00:00",
+  "source_label": "IBM Technology",
+  "image": "https://i.ytimg.com/vi/BwXremQ-i6I/hqdefault.jpg",
+  "section": "ai",
+  "score": 63.0,
+  "raw_score": 160000,
+  "first_seen": "2026-10-15T13:47:47.033344+00:00",
   "translated": true,
   "spark": [
-   1200,
-   13000,
-   50000,
-   75000,
-   87000,
-   99000,
-   105000,
-   117000,
-   126000,
-   132000,
-   134000,
-   136000,
-   139000
+   3400,
+   37000,
+   56000,
+   61000,
+   72000,
+   89000,
+   107000,
+   118000,
+   121000,
+   128000,
+   138000,
+   148000,
+   151000,
+   154000,
+   156000,
+   160000
   ],
-  "change_pct": 11483.3,
+  "change_pct": 4605.9,
   "trajectory": "viral",
   "confidence": 1.0,
-  "velocity": 899.9449301198637
+  "velocity": 736.0744315651758
  },
  "lead": {
   "url": "https://dev.to/xulingfeng/what-are-your-chances-of-surviving-resident-evil-based-on-your-tech-job-4b9o",
@@ -55,6 +58,7 @@
    93,
    95,
    95,
+   95,
    95
   ],
   "change_pct": 25.0,
@@ -64,28 +68,6 @@
  },
  "seconds": [
   {
-   "url": "https://twitter.com/opencode/status/2111516673953935833",
-   "title": "اختراق OpenCode: تسربت بيانات اعتماد المستخدم",
-   "summary": "",
-   "source": "hackernews",
-   "source_label": "",
-   "image": "",
-   "section": "security",
-   "score": 100.0,
-   "raw_score": 780,
-   "first_seen": "2026-10-17T19:50:30.780281+00:00",
-   "translated": true,
-   "spark": [
-    0,
-    0,
-    0
-   ],
-   "change_pct": null,
-   "trajectory": "dead",
-   "confidence": 0.375,
-   "velocity": 0.0
-  },
-  {
    "url": "https://alexwang.ai/posts/associative-memory/",
    "title": "كان بإمكانك اختراع محولات من الذاكرة",
    "summary": "",
@@ -94,7 +76,7 @@
    "image": "",
    "section": "ai",
    "score": 92.9,
-   "raw_score": 506,
+   "raw_score": 545,
    "first_seen": "2026-10-16T23:07:49.378697+00:00",
    "translated": true,
    "spark": [
@@ -105,12 +87,13 @@
     421,
     444,
     473,
-    506
+    506,
+    545
    ],
    "change_pct": null,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 9.8993942313185
+   "velocity": 7.176725707760465
   },
   {
    "url": "https://dev.to/devengers/dev-opportunity-radar-21-500k-y-combinator-funding-bolt-builders-week-and-ai-safety-research-12b8",
@@ -133,15 +116,82 @@
     72,
     72,
     73,
+    75,
     75
    ],
    "change_pct": 167.9,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 0.5999632867465757
+   "velocity": 0.0
+  },
+  {
+   "url": "https://dev.to/georgekobaidze/natural-languages-have-design-trade-offs-too-georgian-is-dynamically-typed-english-is-statically-emi",
+   "title": "اللغات الطبيعية لها مقايضات في التصميم أيضًا: اللغة الجورجية مطبوعة ديناميكيًا، واللغة الإنجليزية مطبوعة بشكل ثابت",
+   "summary": "جدول المحتويات كيف بدأ هذا الميزة رقم1: المقالات (أو عدم وجودها)...",
+   "source": "devto",
+   "source_label": "",
+   "image": "",
+   "section": "lang",
+   "score": 77.8,
+   "raw_score": 70,
+   "first_seen": "2026-10-16T13:38:01.640931+00:00",
+   "translated": true,
+   "spark": [
+    33,
+    40,
+    46,
+    50,
+    52,
+    53,
+    54,
+    60,
+    62,
+    62,
+    70
+   ],
+   "change_pct": 112.1,
+   "trajectory": "stable",
+   "confidence": 1.0,
+   "velocity": 1.4721488631303516
   }
  ],
  "latest": [
+  {
+   "url": "https://knowledge.edge-online.com/p/the-game-industry-is-broken-can-we-fix-it-tim-sweeney-edge-crash",
+   "title": "صناعة الألعاب معطلة – هل يمكننا إصلاحها ؟",
+   "summary": "Article URL: https://knowledge.edge-online.com/p/the-game-industry-is-broken-can-we-fix-it-tim-sweeney-edge-crash Comments URL:",
+   "source": "rss",
+   "source_label": "Hacker News Front Page",
+   "image": "",
+   "section": "misc",
+   "score": 50.0,
+   "raw_score": 0,
+   "first_seen": "2026-10-18T07:32:48.076998+00:00",
+   "translated": true,
+   "spark": [],
+   "change_pct": null,
+   "trajectory": "new",
+   "confidence": 0.0,
+   "velocity": 0.0
+  },
+  {
+   "url": "https://www.reddit.com/r/MachineLearning/comments/1x8uwbg/built_a_search_engine_for_debugging_which_is_not/",
+   "title": "صمم محرك بحث لتصحيح الأخطاء وهو ليس غلافًا [P]",
+   "summary": "TLDR: لقد أنشأت محرك بحث يقرأ تقرير الأخطاء (أو يتيح لك تحديده) ويشير إلى الملف الدقيق (93 ٪) والوظيفة الدقيقة (79.4 ٪) التي تحتاج إلى إصلاحها. مرحبًا جميعًا، لقد صنعت مؤخرًا",
+   "source": "reddit",
+   "source_label": "",
+   "image": "",
+   "section": "careers",
+   "score": 50.0,
+   "raw_score": 0,
+   "first_seen": "2026-10-18T07:32:48.076998+00:00",
+   "translated": true,
+   "spark": [],
+   "change_pct": null,
+   "trajectory": "new",
+   "confidence": 0.0,
+   "velocity": 0.0
+  },
   {
    "url": "https://www.reddit.com/r/MachineLearning/comments/1x8oksb/what_is_wrong_with_ai_writing_iclr_edition_d/",
    "title": "ما العيب في الكتابة باستخدام الذكاء الاصطناعي - طبعة ICLR [D]",
@@ -161,28 +211,6 @@
    "velocity": 0.0
   },
   {
-   "url": "https://twitter.com/opencode/status/2111516673953935833",
-   "title": "اختراق OpenCode: تسربت بيانات اعتماد المستخدم",
-   "summary": "",
-   "source": "hackernews",
-   "source_label": "",
-   "image": "",
-   "section": "security",
-   "score": 100.0,
-   "raw_score": 780,
-   "first_seen": "2026-10-17T19:50:30.780281+00:00",
-   "translated": true,
-   "spark": [
-    0,
-    0,
-    0
-   ],
-   "change_pct": null,
-   "trajectory": "dead",
-   "confidence": 0.375,
-   "velocity": 0.0
-  },
-  {
    "url": "https://github.com/antirez/c64-hw-simulator",
    "title": "جهاز محاكاة جهاز Commodore 64: قم بكسر الرقائق والدبابيس، وشاهد النتائج",
    "summary": "",
@@ -190,50 +218,29 @@
    "source_label": "",
    "image": "",
    "section": "hardware",
-   "score": 57.1,
-   "raw_score": 145,
+   "score": 60.7,
+   "raw_score": 179,
    "first_seen": "2026-10-17T19:50:30.780281+00:00",
    "translated": true,
    "spark": [
     64,
     116,
-    145
+    145,
+    179
    ],
-   "change_pct": 126.6,
+   "change_pct": 179.7,
    "trajectory": "stable",
-   "confidence": 0.375,
-   "velocity": 8.699467657825348
+   "confidence": 0.5,
+   "velocity": 6.256632668303995
   },
   {
-   "url": "https://www.derekwessman.com/blog-1/natural",
-   "title": "لقد أصبحت مواطنًا يابانيًا",
-   "summary": "Article URL: https://www.derekwessman.com/blog-1/natural Comments URL: https://news.ycombinator.com/item?id=50133150 Points: 149 # Comments: 72",
-   "source": "rss",
-   "source_label": "Hacker News Front Page",
-   "image": "",
-   "section": "misc",
-   "score": 50.0,
-   "raw_score": 0,
-   "first_seen": "2026-10-17T19:50:30.780281+00:00",
-   "translated": true,
-   "spark": [
-    16,
-    0,
-    0
-   ],
-   "change_pct": -100.0,
-   "trajectory": "dead",
-   "confidence": 0.375,
-   "velocity": 0.0
-  },
-  {
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1013195/ai-agents-blocked-web",
-   "title": "مواقع الويب تغلق أبوابها أمام عملاء الذكاء الاصطناعي",
+   "url": "https://www.theverge.com/podcast/1012416/spacex-starlink-elon-musk-cell-carrier-wireless-mobile-att-verizon-t-mobile",
+   "title": "مقامرة SpaceX الطموحة والمكلفة لتحل محل AT&T وT-Mobile وVerizon",
    "summary": "",
    "source": "rss",
    "source_label": "The Verge",
-   "image": "",
-   "section": "ai",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/DCD_SpaceX_Telecom.jpg?quality=90&strip=all&crop=0,0,100,100",
+   "section": "misc",
    "score": 50.0,
    "raw_score": 0,
    "first_seen": "2026-10-17T17:37:50.732381+00:00",
@@ -242,11 +249,12 @@
     0,
     0,
     0,
+    0,
     0
    ],
    "change_pct": null,
    "trajectory": "dead",
-   "confidence": 0.5,
+   "confidence": 0.625,
    "velocity": 0.0
   }
  ],
@@ -260,7 +268,7 @@
    "image": "https://i.ytimg.com/vi/pGQWq_q1gnM/hqdefault.jpg",
    "section": "web",
    "score": 59.5,
-   "raw_score": 139000,
+   "raw_score": 143000,
    "first_seen": "2026-10-15T23:26:05.183036+00:00",
    "translated": true,
    "spark": [
@@ -276,12 +284,13 @@
     132000,
     134000,
     136000,
-    139000
+    139000,
+    143000
    ],
-   "change_pct": 11483.3,
-   "trajectory": "viral",
+   "change_pct": 11816.7,
+   "trajectory": "rising",
    "confidence": 1.0,
-   "velocity": 899.9449301198637
+   "velocity": 736.0744315651758
   },
   {
    "url": "https://www.youtube.com/watch?v=gmc8vc7It8c",
@@ -292,7 +301,7 @@
    "image": "https://i.ytimg.com/vi/gmc8vc7It8c/hqdefault.jpg",
    "section": "mobile",
    "score": 66.5,
-   "raw_score": 247000,
+   "raw_score": 251000,
    "first_seen": "2026-10-15T18:46:27.379021+00:00",
    "translated": true,
    "spark": [
@@ -309,12 +318,13 @@
     234000,
     238000,
     243000,
-    247000
+    247000,
+    251000
    ],
-   "change_pct": 5924.4,
+   "change_pct": 6022.0,
    "trajectory": "rising",
    "confidence": 1.0,
-   "velocity": 1199.9265734931516
+   "velocity": 736.0744315651758
   },
   {
    "url": "https://www.youtube.com/watch?v=BwXremQ-i6I",
@@ -325,7 +335,7 @@
    "image": "https://i.ytimg.com/vi/BwXremQ-i6I/hqdefault.jpg",
    "section": "ai",
    "score": 63.0,
-   "raw_score": 156000,
+   "raw_score": 160000,
    "first_seen": "2026-10-15T13:47:47.033344+00:00",
    "translated": true,
    "spark": [
@@ -343,12 +353,13 @@
     148000,
     151000,
     154000,
-    156000
+    156000,
+    160000
    ],
-   "change_pct": 4488.2,
-   "trajectory": "rising",
+   "change_pct": 4605.9,
+   "trajectory": "viral",
    "confidence": 1.0,
-   "velocity": 599.9632867465758
+   "velocity": 736.0744315651758
   },
   {
    "url": "https://www.youtube.com/watch?v=KGcuuhqmPhI",
@@ -359,7 +370,7 @@
    "image": "https://i.ytimg.com/vi/KGcuuhqmPhI/hqdefault.jpg",
    "section": "ai",
    "score": 56.0,
-   "raw_score": 127000,
+   "raw_score": 132000,
    "first_seen": "2026-10-16T18:31:35.651660+00:00",
    "translated": true,
    "spark": [
@@ -371,40 +382,40 @@
     112000,
     118000,
     123000,
-    127000
+    127000,
+    132000
    ],
-   "change_pct": 1884.4,
+   "change_pct": 1962.5,
    "trajectory": "rising",
    "confidence": 1.0,
-   "velocity": 1199.9265734931516
+   "velocity": 920.0930394564698
   },
   {
-   "url": "https://maevyn.codes/decoherence",
-   "title": "فخ فك الترابط: عندما يغرق الذكاء الاصطناعي الإشارة في بحر لا نهاية له من الضوضاء",
+   "url": "https://go.dev/blog/interactive-refactoring",
+   "title": "إعادة البناء التفاعلي في gopls",
    "summary": "",
    "source": "lobsters",
    "source_label": "",
    "image": "",
-   "section": "ai",
-   "score": 78.3,
-   "raw_score": 45,
-   "first_seen": "2026-10-16T18:31:35.651660+00:00",
+   "section": "lang",
+   "score": 56.5,
+   "raw_score": 25,
+   "first_seen": "2026-10-17T02:07:13.391433+00:00",
    "translated": true,
    "spark": [
-    4,
-    13,
-    16,
-    24,
-    31,
-    38,
-    44,
-    45,
-    45
+    2,
+    5,
+    12,
+    20,
+    22,
+    22,
+    22,
+    25
    ],
-   "change_pct": 1025.0,
+   "change_pct": 1150.0,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 0.0
+   "velocity": 0.5520558236738818
   }
  ],
  "feature": {
@@ -415,8 +426,8 @@
   "source_label": "",
   "image": "https://opengraph.githubassets.com/1/MadsLorentzen/ai-job-search",
   "section": "careers",
-  "score": 66.7,
-  "raw_score": 50498,
+  "score": 61.1,
+  "raw_score": 50992,
   "first_seen": "2026-10-16T13:38:01.640931+00:00",
   "translated": false,
   "spark": [
@@ -429,12 +440,13 @@
    49834,
    50041,
    50278,
-   50498
+   50498,
+   50992
   ],
-  "change_pct": 5.5,
+  "change_pct": 6.5,
   "trajectory": "rising",
   "confidence": 1.0,
-  "velocity": 65.99596154212334
+  "velocity": 90.90519229829921
  },
  "most_engaged": [
   {
@@ -460,6 +472,7 @@
     87,
     88,
     88,
+    88,
     88
    ],
    "change_pct": 528.6,
@@ -476,7 +489,7 @@
    "image": "",
    "section": "ai",
    "score": 78.3,
-   "raw_score": 45,
+   "raw_score": 48,
    "first_seen": "2026-10-16T18:31:35.651660+00:00",
    "translated": true,
    "spark": [
@@ -488,13 +501,99 @@
     38,
     44,
     45,
-    45
+    45,
+    48
    ],
-   "change_pct": 1025.0,
+   "change_pct": 1100.0,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 0.0
+   "velocity": 0.5520558236738818
   },
+  {
+   "url": "https://www.youtube.com/watch?v=5zIOfBLQ3U4",
+   "title": "الحصول على إلغاء",
+   "summary": "",
+   "source": "lobsters",
+   "source_label": "",
+   "image": "",
+   "section": "lang",
+   "score": 73.9,
+   "raw_score": 39,
+   "first_seen": "2026-10-16T23:07:49.378697+00:00",
+   "translated": true,
+   "spark": [
+    11,
+    16,
+    18,
+    26,
+    38,
+    38,
+    38,
+    38,
+    39
+   ],
+   "change_pct": 254.5,
+   "trajectory": "stable",
+   "confidence": 1.0,
+   "velocity": 0.18401860789129396
+  },
+  {
+   "url": "https://llmspeed.dev/",
+   "title": "اعرض HN: Llmspeed – اشعر بمدى سرعة تشغيل LLM المحلي قبل شراء الأجهزة",
+   "summary": "",
+   "source": "hackernews",
+   "source_label": "",
+   "image": "",
+   "section": "ai",
+   "score": 71.4,
+   "raw_score": 280,
+   "first_seen": "2026-10-17T07:18:39.152916+00:00",
+   "translated": true,
+   "spark": [
+    0,
+    0,
+    201,
+    214,
+    231,
+    254,
+    280
+   ],
+   "change_pct": null,
+   "trajectory": "stable",
+   "confidence": 0.875,
+   "velocity": 4.784483805173643
+  },
+  {
+   "url": "https://calif.io/research/big-fish",
+   "title": "سمكة كبيرة: استغلال خطأ النواة البالغ من العمر 37 عامًا في OpenBSD",
+   "summary": "",
+   "source": "lobsters",
+   "source_label": "",
+   "image": "",
+   "section": "security",
+   "score": 69.6,
+   "raw_score": 36,
+   "first_seen": "2026-10-16T18:31:35.651660+00:00",
+   "translated": true,
+   "spark": [
+    117,
+    154,
+    166,
+    183,
+    33,
+    35,
+    35,
+    35,
+    35,
+    36
+   ],
+   "change_pct": -69.2,
+   "trajectory": "stable",
+   "confidence": 1.0,
+   "velocity": 0.18401860789129396
+  }
+ ],
+ "dev_blogs": [
   {
    "url": "https://dev.to/nyaomaru/how-do-you-validate-unknown-in-typescript-without-a-schema-library-1a11",
    "title": "كيف يمكنك التحقق من صحة \"غير معروف\" في TypeScript بدون مكتبة المخططات؟ 🛡️",
@@ -503,7 +602,7 @@
    "source_label": "",
    "image": "",
    "section": "web",
-   "score": 77.8,
+   "score": 66.7,
    "raw_score": 66,
    "first_seen": "2026-10-15T07:50:26.605056+00:00",
    "translated": true,
@@ -523,120 +622,10 @@
     66,
     66,
     66,
+    66,
     66
    ],
    "change_pct": 37.5,
-   "trajectory": "stable",
-   "confidence": 1.0,
-   "velocity": 0.0
-  },
-  {
-   "url": "https://llmspeed.dev/",
-   "title": "اعرض HN: Llmspeed – اشعر بمدى سرعة تشغيل LLM المحلي قبل شراء الأجهزة",
-   "summary": "",
-   "source": "hackernews",
-   "source_label": "",
-   "image": "",
-   "section": "ai",
-   "score": 75.0,
-   "raw_score": 254,
-   "first_seen": "2026-10-17T07:18:39.152916+00:00",
-   "translated": true,
-   "spark": [
-    0,
-    0,
-    201,
-    214,
-    231,
-    254
-   ],
-   "change_pct": null,
-   "trajectory": "stable",
-   "confidence": 0.75,
-   "velocity": 6.899577797585621
-  },
-  {
-   "url": "https://www.youtube.com/watch?v=5zIOfBLQ3U4",
-   "title": "الحصول على إلغاء",
-   "summary": "",
-   "source": "lobsters",
-   "source_label": "",
-   "image": "",
-   "section": "lang",
-   "score": 73.9,
-   "raw_score": 38,
-   "first_seen": "2026-10-16T23:07:49.378697+00:00",
-   "translated": true,
-   "spark": [
-    11,
-    16,
-    18,
-    26,
-    38,
-    38,
-    38,
-    38
-   ],
-   "change_pct": 245.5,
-   "trajectory": "stable",
-   "confidence": 1.0,
-   "velocity": 0.0
-  }
- ],
- "dev_blogs": [
-  {
-   "url": "https://calif.io/research/big-fish",
-   "title": "سمكة كبيرة: استغلال خطأ النواة البالغ من العمر 37 عامًا في OpenBSD",
-   "summary": "",
-   "source": "lobsters",
-   "source_label": "",
-   "image": "",
-   "section": "security",
-   "score": 69.6,
-   "raw_score": 35,
-   "first_seen": "2026-10-16T18:31:35.651660+00:00",
-   "translated": true,
-   "spark": [
-    117,
-    154,
-    166,
-    183,
-    33,
-    35,
-    35,
-    35,
-    35
-   ],
-   "change_pct": -70.1,
-   "trajectory": "stable",
-   "confidence": 1.0,
-   "velocity": 0.0
-  },
-  {
-   "url": "https://dev.to/georgekobaidze/natural-languages-have-design-trade-offs-too-georgian-is-dynamically-typed-english-is-statically-emi",
-   "title": "اللغات الطبيعية لها مقايضات في التصميم أيضًا: اللغة الجورجية مطبوعة ديناميكيًا، واللغة الإنجليزية مطبوعة بشكل ثابت",
-   "summary": "جدول المحتويات كيف بدأ هذا الميزة رقم1: المقالات (أو عدم وجودها)...",
-   "source": "devto",
-   "source_label": "",
-   "image": "",
-   "section": "lang",
-   "score": 66.7,
-   "raw_score": 62,
-   "first_seen": "2026-10-16T13:38:01.640931+00:00",
-   "translated": true,
-   "spark": [
-    33,
-    40,
-    46,
-    50,
-    52,
-    53,
-    54,
-    60,
-    62,
-    62
-   ],
-   "change_pct": 87.9,
    "trajectory": "stable",
    "confidence": 1.0,
    "velocity": 0.0
@@ -650,7 +639,7 @@
    "image": "",
    "section": "web",
    "score": 65.2,
-   "raw_score": 33,
+   "raw_score": 34,
    "first_seen": "2026-10-16T23:07:49.378697+00:00",
    "translated": true,
    "spark": [
@@ -661,12 +650,13 @@
     31,
     32,
     33,
-    33
+    33,
+    34
    ],
-   "change_pct": 175.0,
+   "change_pct": 183.3,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 0.0
+   "velocity": 0.18401860789129396
   },
   {
    "url": "https://blogs.gnome.org/adrianvovk/2026/10/16/gnome-os-preview/",
@@ -677,7 +667,7 @@
    "image": "",
    "section": "devops",
    "score": 60.9,
-   "raw_score": 26,
+   "raw_score": 28,
    "first_seen": "2026-10-16T23:07:49.378697+00:00",
    "translated": true,
    "spark": [
@@ -688,12 +678,40 @@
     25,
     26,
     26,
-    26
+    26,
+    28
    ],
-   "change_pct": 160.0,
+   "change_pct": 180.0,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 0.0
+   "velocity": 0.3680372157825879
+  },
+  {
+   "url": "https://go.dev/blog/interactive-refactoring",
+   "title": "إعادة البناء التفاعلي في gopls",
+   "summary": "",
+   "source": "lobsters",
+   "source_label": "",
+   "image": "",
+   "section": "lang",
+   "score": 56.5,
+   "raw_score": 25,
+   "first_seen": "2026-10-17T02:07:13.391433+00:00",
+   "translated": true,
+   "spark": [
+    2,
+    5,
+    12,
+    20,
+    22,
+    22,
+    22,
+    25
+   ],
+   "change_pct": 1150.0,
+   "trajectory": "stable",
+   "confidence": 1.0,
+   "velocity": 0.5520558236738818
   }
  ],
  "sections": [
@@ -710,7 +728,7 @@
      "image": "",
      "section": "ai",
      "score": 92.9,
-     "raw_score": 506,
+     "raw_score": 545,
      "first_seen": "2026-10-16T23:07:49.378697+00:00",
      "translated": true,
      "spark": [
@@ -721,12 +739,13 @@
       421,
       444,
       473,
-      506
+      506,
+      545
      ],
      "change_pct": null,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 9.8993942313185
+     "velocity": 7.176725707760465
     },
     {
      "url": "https://lore.kernel.org/lkml/CAHk-=whTs09_ozN+e09GU68N1wPP56MUzDjrg9rnKxQUa0A_4Q@mail.gmail.com/",
@@ -751,6 +770,7 @@
       87,
       88,
       88,
+      88,
       88
      ],
      "change_pct": 528.6,
@@ -767,7 +787,7 @@
      "image": "",
      "section": "ai",
      "score": 78.3,
-     "raw_score": 45,
+     "raw_score": 48,
      "first_seen": "2026-10-16T18:31:35.651660+00:00",
      "translated": true,
      "spark": [
@@ -779,12 +799,13 @@
       38,
       44,
       45,
-      45
+      45,
+      48
      ],
-     "change_pct": 1025.0,
+     "change_pct": 1100.0,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 0.0
+     "velocity": 0.5520558236738818
     },
     {
      "url": "https://llmspeed.dev/",
@@ -794,8 +815,8 @@
      "source_label": "",
      "image": "",
      "section": "ai",
-     "score": 75.0,
-     "raw_score": 254,
+     "score": 71.4,
+     "raw_score": 280,
      "first_seen": "2026-10-17T07:18:39.152916+00:00",
      "translated": true,
      "spark": [
@@ -804,186 +825,13 @@
       201,
       214,
       231,
-      254
+      254,
+      280
      ],
      "change_pct": null,
      "trajectory": "stable",
-     "confidence": 0.75,
-     "velocity": 6.899577797585621
-    },
-    {
-     "url": "https://github.com/anthropics/claude-plugins-official",
-     "title": "anthropics/claude-plugins-official",
-     "summary": "الدليل الرسمي المُدار بواسطة الإنسان لمكونات Claude Code الإضافية عالية الجودة.",
-     "source": "github",
-     "source_label": "",
-     "image": "https://opengraph.githubassets.com/1/anthropics/claude-plugins-official",
-     "section": "ai",
-     "score": 66.7,
-     "raw_score": 41814,
-     "first_seen": "2026-10-15T13:47:47.033344+00:00",
-     "translated": false,
-     "spark": [
-      38435,
-      38793,
-      39028,
-      39182,
-      39518,
-      39924,
-      40242,
-      40485,
-      40640,
-      40896,
-      41161,
-      41438,
-      41547,
-      41670,
-      41814
-     ],
-     "change_pct": 8.8,
-     "trajectory": "rising",
-     "confidence": 1.0,
-     "velocity": 43.19735664575346
-    },
-    {
-     "url": "https://github.com/affaan-m/ECC",
-     "title": "affaan-m/ECC",
-     "summary": "نظام تحسين أداء وكيل تسخير. المهارات والغرائز والذاكرة والأمن والتطوير البحثي الأول لـ Claude Code وCodex وOpencode وCursor وما بعده.",
-     "source": "github",
-     "source_label": "",
-     "image": "https://opengraph.githubassets.com/1/affaan-m/ECC",
-     "section": "ai",
-     "score": 66.7,
-     "raw_score": 282549,
-     "first_seen": "2026-10-15T13:47:47.033344+00:00",
-     "translated": false,
-     "spark": [
-      279947,
-      280156,
-      280330,
-      280455,
-      280676,
-      280965,
-      281230,
-      281450,
-      281562,
-      281732,
-      281956,
-      282184,
-      282301,
-      282436,
-      282549
-     ],
-     "change_pct": 0.9,
-     "trajectory": "rising",
-     "confidence": 1.0,
-     "velocity": 33.89792570118153
-    },
-    {
-     "url": "https://github.com/stablyai/orca",
-     "title": "stablyai/orca",
-     "summary": "Orca هو المكان المناسب للعمل مع أسطول من الوكلاء (مثل Grok Bot وClaude Code). قم بتشغيل أي وكيل ترميز من خلال اشتراكك الخاص. متاح على سطح المكتب والجوال ووقت التشغيل عن بعد.",
-     "source": "github",
-     "source_label": "",
-     "image": "https://opengraph.githubassets.com/1/stablyai/orca",
-     "section": "ai",
-     "score": 66.7,
-     "raw_score": 95470,
-     "first_seen": "2026-10-17T12:34:47.041167+00:00",
-     "translated": false,
-     "spark": [
-      94854,
-      95131,
-      95224,
-      95341,
-      95470
-     ],
-     "change_pct": 0.6,
-     "trajectory": "rising",
-     "confidence": 0.625,
-     "velocity": 38.69763199515414
-    },
-    {
-     "url": "https://github.com/anthropics/claude-code",
-     "title": "anthropics/claude-code",
-     "summary": "Claude Code هي أداة تشفير فعالة موجودة في جهازك الطرفي، وتفهم قاعدة التعليمات البرمجية الخاصة بك، وتساعدك على البرمجة بشكل أسرع من خلال تنفيذ المهام الروتينية، وشرح التعليمات البرمجية المعقدة، والتعامل مع سير عمل git -…",
-     "source": "github",
-     "source_label": "",
-     "image": "https://opengraph.githubassets.com/1/anthropics/claude-code",
-     "section": "ai",
-     "score": 66.7,
-     "raw_score": 151788,
-     "first_seen": "2026-10-17T12:34:47.041167+00:00",
-     "translated": false,
-     "spark": [
-      151369,
-      151527,
-      151595,
-      151680,
-      151788
-     ],
-     "change_pct": 0.3,
-     "trajectory": "rising",
-     "confidence": 0.625,
-     "velocity": 32.39801748431509
-    },
-    {
-     "url": "https://github.com/anomalyco/opencode",
-     "title": "anomalyco/opencode",
-     "summary": "عامل الترميز مفتوح المصدر.",
-     "source": "github",
-     "source_label": "",
-     "image": "https://opengraph.githubassets.com/1/anomalyco/opencode",
-     "section": "ai",
-     "score": 66.7,
-     "raw_score": 215409,
-     "first_seen": "2026-10-17T12:34:47.041167+00:00",
-     "translated": false,
-     "spark": [
-      214608,
-      214899,
-      215039,
-      215216,
-      215409
-     ],
-     "change_pct": 0.4,
-     "trajectory": "rising",
-     "confidence": 0.625,
-     "velocity": 57.89645717104456
-    },
-    {
-     "url": "https://github.com/ruvnet/ruflo",
-     "title": "ruvnet/ruflo",
-     "summary": "🌊حزام الوكيل الأصلي. انشر مجموعات ذكية متعددة اللاعبين، وقم بتنسيق سير العمل المستقل، وقم ببناء أنظمة الذكاء الاصطناعي للمحادثة. تتميز بالذاكرة التكيفية، وذكاء التعلم الذاتي، والاتحاد، وتكامل Vector RAG، وClaude Code /…",
-     "source": "github",
-     "source_label": "",
-     "image": "https://opengraph.githubassets.com/1/ruvnet/ruflo",
-     "section": "ai",
-     "score": 66.7,
-     "raw_score": 76099,
-     "first_seen": "2026-10-15T13:47:47.033344+00:00",
-     "translated": false,
-     "spark": [
-      74833,
-      74966,
-      75096,
-      75161,
-      75307,
-      75446,
-      75530,
-      75605,
-      75656,
-      75737,
-      75825,
-      75928,
-      75966,
-      76027,
-      76099
-     ],
-     "change_pct": 1.7,
-     "trajectory": "rising",
-     "confidence": 1.0,
-     "velocity": 21.59867832287673
+     "confidence": 0.875,
+     "velocity": 4.784483805173643
     },
     {
      "url": "https://www.youtube.com/watch?v=BwXremQ-i6I",
@@ -994,7 +842,7 @@
      "image": "https://i.ytimg.com/vi/BwXremQ-i6I/hqdefault.jpg",
      "section": "ai",
      "score": 63.0,
-     "raw_score": 156000,
+     "raw_score": 160000,
      "first_seen": "2026-10-15T13:47:47.033344+00:00",
      "translated": true,
      "spark": [
@@ -1012,12 +860,216 @@
       148000,
       151000,
       154000,
-      156000
+      156000,
+      160000
      ],
-     "change_pct": 4488.2,
+     "change_pct": 4605.9,
+     "trajectory": "viral",
+     "confidence": 1.0,
+     "velocity": 736.0744315651758
+    },
+    {
+     "url": "https://github.com/anthropics/claude-plugins-official",
+     "title": "anthropics/claude-plugins-official",
+     "summary": "الدليل الرسمي المُدار بواسطة الإنسان لمكونات Claude Code الإضافية عالية الجودة.",
+     "source": "github",
+     "source_label": "",
+     "image": "https://opengraph.githubassets.com/1/anthropics/claude-plugins-official",
+     "section": "ai",
+     "score": 61.1,
+     "raw_score": 42073,
+     "first_seen": "2026-10-15T13:47:47.033344+00:00",
+     "translated": false,
+     "spark": [
+      38435,
+      38793,
+      39028,
+      39182,
+      39518,
+      39924,
+      40242,
+      40485,
+      40640,
+      40896,
+      41161,
+      41438,
+      41547,
+      41670,
+      41814,
+      42073
+     ],
+     "change_pct": 9.5,
      "trajectory": "rising",
      "confidence": 1.0,
-     "velocity": 599.9632867465758
+     "velocity": 47.660819443845135
+    },
+    {
+     "url": "https://github.com/affaan-m/ECC",
+     "title": "affaan-m/ECC",
+     "summary": "نظام تحسين أداء وكيل تسخير. المهارات والغرائز والذاكرة والأمن والتطوير البحثي الأول لـ Claude Code وCodex وOpencode وCursor وما بعده.",
+     "source": "github",
+     "source_label": "",
+     "image": "https://opengraph.githubassets.com/1/affaan-m/ECC",
+     "section": "ai",
+     "score": 61.1,
+     "raw_score": 282762,
+     "first_seen": "2026-10-15T13:47:47.033344+00:00",
+     "translated": false,
+     "spark": [
+      279947,
+      280156,
+      280330,
+      280455,
+      280676,
+      280965,
+      281230,
+      281450,
+      281562,
+      281732,
+      281956,
+      282184,
+      282301,
+      282436,
+      282549,
+      282762
+     ],
+     "change_pct": 1.0,
+     "trajectory": "rising",
+     "confidence": 1.0,
+     "velocity": 39.19596348084561
+    },
+    {
+     "url": "https://github.com/akitaonrails/ai-memory",
+     "title": "akitaonrails/ai-memory",
+     "summary": "حل للذاكرة طويلة المدى لمؤشرات سطر الأوامر لترميز الوكيل ولتسهيل التسليم بين بائعي الوكيل المختلفين",
+     "source": "github",
+     "source_label": "",
+     "image": "https://opengraph.githubassets.com/1/akitaonrails/ai-memory",
+     "section": "ai",
+     "score": 61.1,
+     "raw_score": 10087,
+     "first_seen": "2026-10-17T12:34:47.041167+00:00",
+     "translated": false,
+     "spark": [
+      9685,
+      9886,
+      9942,
+      10087
+     ],
+     "change_pct": 4.2,
+     "trajectory": "rising",
+     "confidence": 0.5,
+     "velocity": 26.682698144237623
+    },
+    {
+     "url": "https://github.com/stablyai/orca",
+     "title": "stablyai/orca",
+     "summary": "Orca هو المكان المناسب للعمل مع أسطول من الوكلاء (مثل Grok Bot وClaude Code). قم بتشغيل أي وكيل ترميز من خلال اشتراكك الخاص. متاح على سطح المكتب والجوال ووقت التشغيل عن بعد.",
+     "source": "github",
+     "source_label": "",
+     "image": "https://opengraph.githubassets.com/1/stablyai/orca",
+     "section": "ai",
+     "score": 61.1,
+     "raw_score": 95736,
+     "first_seen": "2026-10-17T12:34:47.041167+00:00",
+     "translated": false,
+     "spark": [
+      94854,
+      95131,
+      95224,
+      95341,
+      95470,
+      95736
+     ],
+     "change_pct": 0.9,
+     "trajectory": "rising",
+     "confidence": 0.75,
+     "velocity": 48.948949699084196
+    },
+    {
+     "url": "https://github.com/anthropics/claude-code",
+     "title": "anthropics/claude-code",
+     "summary": "Claude Code هي أداة تشفير فعالة موجودة في جهازك الطرفي، وتفهم قاعدة التعليمات البرمجية الخاصة بك، وتساعدك على البرمجة بشكل أسرع من خلال تنفيذ المهام الروتينية، وشرح التعليمات البرمجية المعقدة، والتعامل مع سير عمل git -…",
+     "source": "github",
+     "source_label": "",
+     "image": "https://opengraph.githubassets.com/1/anthropics/claude-code",
+     "section": "ai",
+     "score": 61.1,
+     "raw_score": 152133,
+     "first_seen": "2026-10-17T12:34:47.041167+00:00",
+     "translated": false,
+     "spark": [
+      151369,
+      151527,
+      151595,
+      151680,
+      151788,
+      152133
+     ],
+     "change_pct": 0.5,
+     "trajectory": "rising",
+     "confidence": 0.75,
+     "velocity": 63.486419722496414
+    },
+    {
+     "url": "https://github.com/anomalyco/opencode",
+     "title": "anomalyco/opencode",
+     "summary": "عامل الترميز مفتوح المصدر.",
+     "source": "github",
+     "source_label": "",
+     "image": "https://opengraph.githubassets.com/1/anomalyco/opencode",
+     "section": "ai",
+     "score": 61.1,
+     "raw_score": 215716,
+     "first_seen": "2026-10-17T12:34:47.041167+00:00",
+     "translated": false,
+     "spark": [
+      214608,
+      214899,
+      215039,
+      215216,
+      215409,
+      215716
+     ],
+     "change_pct": 0.5,
+     "trajectory": "rising",
+     "confidence": 0.75,
+     "velocity": 56.49371262262725
+    },
+    {
+     "url": "https://github.com/ruvnet/ruflo",
+     "title": "ruvnet/ruflo",
+     "summary": "🌊حزام الوكيل الأصلي. انشر مجموعات ذكية متعددة اللاعبين، وقم بتنسيق سير العمل المستقل، وقم ببناء أنظمة الذكاء الاصطناعي للمحادثة. تتميز بالذاكرة التكيفية، وذكاء التعلم الذاتي، والاتحاد، وتكامل Vector RAG، وClaude Code /…",
+     "source": "github",
+     "source_label": "",
+     "image": "https://opengraph.githubassets.com/1/ruvnet/ruflo",
+     "section": "ai",
+     "score": 61.1,
+     "raw_score": 76205,
+     "first_seen": "2026-10-15T13:47:47.033344+00:00",
+     "translated": false,
+     "spark": [
+      74833,
+      74966,
+      75096,
+      75161,
+      75307,
+      75446,
+      75530,
+      75605,
+      75656,
+      75737,
+      75825,
+      75928,
+      75966,
+      76027,
+      76099,
+      76205
+     ],
+     "change_pct": 1.8,
+     "trajectory": "rising",
+     "confidence": 1.0,
+     "velocity": 19.505972436477162
     },
     {
      "url": "https://www.youtube.com/watch?v=KGcuuhqmPhI",
@@ -1028,7 +1080,7 @@
      "image": "https://i.ytimg.com/vi/KGcuuhqmPhI/hqdefault.jpg",
      "section": "ai",
      "score": 56.0,
-     "raw_score": 127000,
+     "raw_score": 132000,
      "first_seen": "2026-10-16T18:31:35.651660+00:00",
      "translated": true,
      "spark": [
@@ -1040,12 +1092,13 @@
       112000,
       118000,
       123000,
-      127000
+      127000,
+      132000
      ],
-     "change_pct": 1884.4,
+     "change_pct": 1962.5,
      "trajectory": "rising",
      "confidence": 1.0,
-     "velocity": 1199.9265734931516
+     "velocity": 920.0930394564698
     },
     {
      "url": "https://dev.to/gramli/i-vibe-coded-my-way-out-of-angular-upgrades-4fkh",
@@ -1056,7 +1109,7 @@
      "image": "",
      "section": "ai",
      "score": 55.6,
-     "raw_score": 59,
+     "raw_score": 60,
      "first_seen": "2026-10-15T13:47:47.033344+00:00",
      "translated": true,
      "spark": [
@@ -1074,12 +1127,13 @@
       58,
       58,
       58,
-      59
+      59,
+      60
      ],
-     "change_pct": 96.7,
+     "change_pct": 100.0,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 0.29998164337328787
+     "velocity": 0.18401860789129396
     },
     {
      "url": "https://arxiv.org/abs/2610.22367v1",
@@ -1094,6 +1148,7 @@
      "first_seen": "2026-10-16T07:40:20.990585+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -1129,6 +1184,36 @@
      "velocity": 0.0
     },
     {
+     "url": "https://www.infoq.com/news/2026/10/grafana-slo-ai-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+     "title": "تطبق جرافانا SLOs وميزانيات الأخطاء على سلوك وكيل الذكاء الاصطناعي",
+     "summary": "تقترح شركة Grafana Labs نهجًا هندسيًا مألوفًا للموثوقية لإحدى المشكلات الأقل شيوعًا في البرامج الحديثة: كيفية قياس ما إذا كان وكيل الذكاء الاصطناعي موجودًا بالفعل أم لا",
+     "source": "rss",
+     "source_label": "InfoQ",
+     "image": "https://res.infoq.com/news/2026/10/grafana-slo-ai-agent/en/headerimage/generatedHeaderImage-1791475262295.jpg",
+     "section": "ai",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-16T13:38:01.640931+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
      "url": "https://blog.cloudflare.com/cloudflare-openai-discovery-agentic-web/",
      "title": "Cloudflare وOpenAI: جعل اكتشاف الذكاء الاصطناعي أفضل للجميع",
      "summary": "كيف تعمل Cloudflare وOpenAI معًا لمساعدة الذكاء الاصطناعي في العثور على محتوى مفيد، ومواكبة التغييرات، وتقديم عدد أقل من الطلبات المهدرة - مما يجعل التجربة أفضل للمستخدمين وأصحاب مواقع الويب على حد سواء.",
@@ -1141,6 +1226,7 @@
      "first_seen": "2026-10-15T13:47:47.033344+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -1186,34 +1272,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
      "confidence": 1.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.theverge.com/ai-artificial-intelligence/1013195/ai-agents-blocked-web",
-     "title": "مواقع الويب تغلق أبوابها أمام عملاء الذكاء الاصطناعي",
-     "summary": "",
-     "source": "rss",
-     "source_label": "The Verge",
-     "image": "",
-     "section": "ai",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-17T17:37:50.732381+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 0.5,
      "velocity": 0.0
     },
     {
@@ -1235,33 +1299,6 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 1.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://arstechnica.com/tech-policy/2026/10/meta-may-use-sweeping-new-commercial-tos-to-avoid-millions-in-ai-licensing-fees/",
-     "title": "قد تستخدم Meta شروط الخدمة التجارية الجديدة الشاملة لتجنب الملايين من رسوم ترخيص الذكاء الاصطناعي",
-     "summary": "قامت Meta \"بتبسيط\" شروط الخدمة التجارية الخاصة بها. يحذر الخبراء القانونيون من أن ذلك يمثل استيلاءً على قوة الذكاء الاصطناعي.",
-     "source": "rss",
-     "source_label": "Ars Technica",
-     "image": "",
-     "section": "ai",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-16T18:31:35.651660+00:00",
-     "translated": true,
-     "spark": [
       0,
       0,
       0,
@@ -1310,6 +1347,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -1330,6 +1368,7 @@
      "first_seen": "2026-10-15T13:47:47.033344+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -1376,6 +1415,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -1405,6 +1445,36 @@
       0,
       0,
       0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://aitnews.com/2026/10/16/%d9%88%d9%8a%d9%86%d8%af%d9%88%d8%b2-11-%d8%a3%d8%b3%d8%b1%d8%b9-%d9%85%d8%a7%d9%8a%d9%83%d8%b1%d9%88%d8%b3%d9%88%d9%81%d8%aa-%d8%aa%d8%ad%d8%b3%d9%91%d9%86-%d8%a3%d8%af%d8%a7%d8%a1-%d9%86%d8%b8/",
+     "title": "ويندوز 11 أسرع.. مايكروسوفت تحسّن أداء نظام تشغيلها في الأجهزة المتواضعة",
+     "summary": "",
+     "source": "rss",
+     "source_label": "البوابة العربية للأخبار التقنية",
+     "image": "https://aitnews.com/wp-content/uploads/2026/10/Windows11-performance-1130x720.jpg",
+     "section": "arabic",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-16T18:31:35.651660+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0
      ],
      "change_pct": null,
@@ -1419,28 +1489,6 @@
    "name": "الأمن الرقمي",
    "stories": [
     {
-     "url": "https://twitter.com/opencode/status/2111516673953935833",
-     "title": "اختراق OpenCode: تسربت بيانات اعتماد المستخدم",
-     "summary": "",
-     "source": "hackernews",
-     "source_label": "",
-     "image": "",
-     "section": "security",
-     "score": 100.0,
-     "raw_score": 780,
-     "first_seen": "2026-10-17T19:50:30.780281+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 0.375,
-     "velocity": 0.0
-    },
-    {
      "url": "https://calif.io/research/big-fish",
      "title": "سمكة كبيرة: استغلال خطأ النواة البالغ من العمر 37 عامًا في OpenBSD",
      "summary": "",
@@ -1449,7 +1497,7 @@
      "image": "",
      "section": "security",
      "score": 69.6,
-     "raw_score": 35,
+     "raw_score": 36,
      "first_seen": "2026-10-16T18:31:35.651660+00:00",
      "translated": true,
      "spark": [
@@ -1461,12 +1509,13 @@
       35,
       35,
       35,
-      35
+      35,
+      36
      ],
-     "change_pct": -70.1,
+     "change_pct": -69.2,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 0.0
+     "velocity": 0.18401860789129396
     },
     {
      "url": "https://thehackernews.com/2026/10/china-linked-hackers-exploited.html",
@@ -1481,6 +1530,7 @@
      "first_seen": "2026-10-16T07:40:20.990585+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -1520,6 +1570,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -1540,6 +1591,7 @@
      "first_seen": "2026-10-16T13:38:01.640931+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -1577,33 +1629,6 @@
       0,
       0,
       0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 1.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://thehackernews.com/2026/10/attackers-tampered-with-aomei.html",
-     "title": "عبث المهاجمون بخوادم التحديث الخاصة بـ AOMEI Backupper لمدة دقائق لتوفير باب خلفي",
-     "summary": "قام المهاجمون بشكل متكرر بتغيير الملفات التي يجلبها AOMEI Backupper من خوادم التحديث الخاصة بالمورد، في نوافذ تتراوح مدتها من خمس إلى عشر دقائق في المرة الواحدة بين مايو ويوليو 2026، بحيث يتم تنزيل أي نسخة من برنامج…",
-     "source": "rss",
-     "source_label": "The Hacker News",
-     "image": "",
-     "section": "security",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-16T18:31:35.651660+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       0,
       0
      ],
@@ -1633,6 +1658,36 @@
       0,
       0,
       0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://thehackernews.com/2026/10/attackers-tampered-with-aomei.html",
+     "title": "عبث المهاجمون بخوادم التحديث الخاصة بـ AOMEI Backupper لمدة دقائق لتوفير باب خلفي",
+     "summary": "قام المهاجمون بشكل متكرر بتغيير الملفات التي يجلبها AOMEI Backupper من خوادم التحديث الخاصة بالمورد، في نوافذ تتراوح مدتها من خمس إلى عشر دقائق في المرة الواحدة بين مايو ويوليو 2026، بحيث يتم تنزيل أي نسخة من برنامج…",
+     "source": "rss",
+     "source_label": "The Hacker News",
+     "image": "",
+     "section": "security",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-16T18:31:35.651660+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0
      ],
      "change_pct": null,
@@ -1654,7 +1709,7 @@
      "source_label": "",
      "image": "",
      "section": "web",
-     "score": 77.8,
+     "score": 66.7,
      "raw_score": 66,
      "first_seen": "2026-10-15T07:50:26.605056+00:00",
      "translated": true,
@@ -1674,6 +1729,7 @@
       66,
       66,
       66,
+      66,
       66
      ],
      "change_pct": 37.5,
@@ -1690,7 +1746,7 @@
      "image": "",
      "section": "web",
      "score": 65.2,
-     "raw_score": 33,
+     "raw_score": 34,
      "first_seen": "2026-10-16T23:07:49.378697+00:00",
      "translated": true,
      "spark": [
@@ -1701,12 +1757,13 @@
       31,
       32,
       33,
-      33
+      33,
+      34
      ],
-     "change_pct": 175.0,
+     "change_pct": 183.3,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 0.0
+     "velocity": 0.18401860789129396
     },
     {
      "url": "https://www.youtube.com/watch?v=pGQWq_q1gnM",
@@ -1717,7 +1774,7 @@
      "image": "https://i.ytimg.com/vi/pGQWq_q1gnM/hqdefault.jpg",
      "section": "web",
      "score": 59.5,
-     "raw_score": 139000,
+     "raw_score": 143000,
      "first_seen": "2026-10-15T23:26:05.183036+00:00",
      "translated": true,
      "spark": [
@@ -1733,12 +1790,13 @@
       132000,
       134000,
       136000,
-      139000
+      139000,
+      143000
      ],
-     "change_pct": 11483.3,
-     "trajectory": "viral",
+     "change_pct": 11816.7,
+     "trajectory": "rising",
      "confidence": 1.0,
-     "velocity": 899.9449301198637
+     "velocity": 736.0744315651758
     },
     {
      "url": "https://blog.cloudflare.com/programmable-gateway-dlp/",
@@ -1753,6 +1811,7 @@
      "first_seen": "2026-10-15T18:46:27.379021+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -1788,7 +1847,7 @@
      "image": "https://i.ytimg.com/vi/gmc8vc7It8c/hqdefault.jpg",
      "section": "mobile",
      "score": 66.5,
-     "raw_score": 247000,
+     "raw_score": 251000,
      "first_seen": "2026-10-15T18:46:27.379021+00:00",
      "translated": true,
      "spark": [
@@ -1805,12 +1864,13 @@
       234000,
       238000,
       243000,
-      247000
+      247000,
+      251000
      ],
-     "change_pct": 5924.4,
+     "change_pct": 6022.0,
      "trajectory": "rising",
      "confidence": 1.0,
-     "velocity": 1199.9265734931516
+     "velocity": 736.0744315651758
     },
     {
      "url": "https://www.androidauthority.com/razer-kraken-v4-x-deal-3724679/",
@@ -1825,6 +1885,7 @@
      "first_seen": "2026-10-16T23:07:49.378697+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -1858,11 +1919,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.875,
+     "confidence": 1.0,
      "velocity": 0.0
     },
     {
@@ -1878,6 +1940,7 @@
      "first_seen": "2026-10-15T18:46:27.379021+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -1915,11 +1978,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.625,
+     "confidence": 0.75,
      "velocity": 0.0
     },
     {
@@ -1939,11 +2003,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.625,
+     "confidence": 0.75,
      "velocity": 0.0
     },
     {
@@ -1962,11 +2027,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.5,
+     "confidence": 0.625,
      "velocity": 0.0
     },
     {
@@ -1985,11 +2051,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.5,
+     "confidence": 0.625,
      "velocity": 0.0
     },
     {
@@ -2009,11 +2076,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.625,
+     "confidence": 0.75,
      "velocity": 0.0
     },
     {
@@ -2032,11 +2100,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.5,
+     "confidence": 0.625,
      "velocity": 0.0
     }
    ]
@@ -2053,48 +2122,20 @@
      "source_label": "",
      "image": "",
      "section": "hardware",
-     "score": 57.1,
-     "raw_score": 145,
+     "score": 60.7,
+     "raw_score": 179,
      "first_seen": "2026-10-17T19:50:30.780281+00:00",
      "translated": true,
      "spark": [
       64,
       116,
-      145
+      145,
+      179
      ],
-     "change_pct": 126.6,
+     "change_pct": 179.7,
      "trajectory": "stable",
-     "confidence": 0.375,
-     "velocity": 8.699467657825348
-    },
-    {
-     "url": "https://www.infoq.com/minibooks/evolutionary-architecture/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-     "title": "كتاب مصغر: العمارة التطورية في الممارسة",
-     "summary": "اكتشف كيفية الحفاظ على قابلية تطوير البرامج مع تغير الأنظمة والتكنولوجيا والفرق. تستكشف هذه الطبعة وظائف اللياقة البدنية للانجراف الدلالي، ومعالجة الفهم البشري باعتباره جوهرًا د",
-     "source": "rss",
-     "source_label": "InfoQ",
-     "image": "https://res.infoq.com/minibooks/evolutionary-architecture/en/smallimage/thumb-1791282847807.jpg",
-     "section": "hardware",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-16T13:38:01.640931+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 1.0,
-     "velocity": 0.0
+     "confidence": 0.5,
+     "velocity": 6.256632668303995
     },
     {
      "url": "https://9to5mac.com/2026/10/17/apple-weekend-deals-homeview-new-apple-tv-airpods/",
@@ -2113,11 +2154,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.625,
+     "confidence": 0.75,
      "velocity": 0.0
     },
     {
@@ -2133,6 +2175,7 @@
      "first_seen": "2026-10-16T18:31:35.651660+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -2163,7 +2206,7 @@
      "image": "",
      "section": "devops",
      "score": 60.9,
-     "raw_score": 26,
+     "raw_score": 28,
      "first_seen": "2026-10-16T23:07:49.378697+00:00",
      "translated": true,
      "spark": [
@@ -2174,12 +2217,13 @@
       25,
       26,
       26,
-      26
+      26,
+      28
      ],
-     "change_pct": 160.0,
+     "change_pct": 180.0,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 0.0
+     "velocity": 0.3680372157825879
     }
    ]
   },
@@ -2209,6 +2253,39 @@
       0,
       0,
       0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://huggingface.co/blog/nvidia/scaling-indic-pretraining",
+     "title": "توسيع نطاق التدريب المسبق للمؤشر: 2.8 تريليون رمز وخط أنابيب مفتوح لتوليد البيانات",
+     "summary": "",
+     "source": "rss",
+     "source_label": "Hugging Face Blog",
+     "image": "",
+     "section": "data",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-16T02:14:05.583527+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0
      ],
      "change_pct": null,
@@ -2223,33 +2300,6 @@
    "name": "لغات البرمجة",
    "stories": [
     {
-     "url": "https://www.youtube.com/watch?v=5zIOfBLQ3U4",
-     "title": "الحصول على إلغاء",
-     "summary": "",
-     "source": "lobsters",
-     "source_label": "",
-     "image": "",
-     "section": "lang",
-     "score": 73.9,
-     "raw_score": 38,
-     "first_seen": "2026-10-16T23:07:49.378697+00:00",
-     "translated": true,
-     "spark": [
-      11,
-      16,
-      18,
-      26,
-      38,
-      38,
-      38,
-      38
-     ],
-     "change_pct": 245.5,
-     "trajectory": "stable",
-     "confidence": 1.0,
-     "velocity": 0.0
-    },
-    {
      "url": "https://dev.to/georgekobaidze/natural-languages-have-design-trade-offs-too-georgian-is-dynamically-typed-english-is-statically-emi",
      "title": "اللغات الطبيعية لها مقايضات في التصميم أيضًا: اللغة الجورجية مطبوعة ديناميكيًا، واللغة الإنجليزية مطبوعة بشكل ثابت",
      "summary": "جدول المحتويات كيف بدأ هذا الميزة رقم1: المقالات (أو عدم وجودها)...",
@@ -2257,8 +2307,8 @@
      "source_label": "",
      "image": "",
      "section": "lang",
-     "score": 66.7,
-     "raw_score": 62,
+     "score": 77.8,
+     "raw_score": 70,
      "first_seen": "2026-10-16T13:38:01.640931+00:00",
      "translated": true,
      "spark": [
@@ -2271,12 +2321,41 @@
       54,
       60,
       62,
-      62
+      62,
+      70
      ],
-     "change_pct": 87.9,
+     "change_pct": 112.1,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 0.0
+     "velocity": 1.4721488631303516
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=5zIOfBLQ3U4",
+     "title": "الحصول على إلغاء",
+     "summary": "",
+     "source": "lobsters",
+     "source_label": "",
+     "image": "",
+     "section": "lang",
+     "score": 73.9,
+     "raw_score": 39,
+     "first_seen": "2026-10-16T23:07:49.378697+00:00",
+     "translated": true,
+     "spark": [
+      11,
+      16,
+      18,
+      26,
+      38,
+      38,
+      38,
+      38,
+      39
+     ],
+     "change_pct": 254.5,
+     "trajectory": "stable",
+     "confidence": 1.0,
+     "velocity": 0.18401860789129396
     },
     {
      "url": "https://go.dev/blog/interactive-refactoring",
@@ -2287,7 +2366,7 @@
      "image": "",
      "section": "lang",
      "score": 56.5,
-     "raw_score": 22,
+     "raw_score": 25,
      "first_seen": "2026-10-17T02:07:13.391433+00:00",
      "translated": true,
      "spark": [
@@ -2297,12 +2376,13 @@
       20,
       22,
       22,
-      22
+      22,
+      25
      ],
-     "change_pct": 1000.0,
+     "change_pct": 1150.0,
      "trajectory": "stable",
-     "confidence": 0.875,
-     "velocity": 0.0
+     "confidence": 1.0,
+     "velocity": 0.5520558236738818
     },
     {
      "url": "https://www.lf-lang.org/",
@@ -2313,7 +2393,7 @@
      "image": "",
      "section": "lang",
      "score": 52.2,
-     "raw_score": 18,
+     "raw_score": 20,
      "first_seen": "2026-10-17T07:18:39.152916+00:00",
      "translated": true,
      "spark": [
@@ -2322,36 +2402,13 @@
       119,
       18,
       18,
-      18
+      18,
+      20
      ],
-     "change_pct": 125.0,
+     "change_pct": 150.0,
      "trajectory": "stable",
-     "confidence": 0.75,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.reddit.com/r/MachineLearning/comments/1x86e17/go_to_neurips_just_for_a_workshop_d/",
-     "title": "انتقل إلى neurIPS فقط لورشة عمل. [D]",
-     "summary": "مرحباً، لقد أنهيت للتو درجة الماجستير وحصلت على قبول ورشة عمل neurIPS. لسوء الحظ، لا يرغب المختبر الذي قمت بذلك معه في تمويل التسجيل ولا الرحلات الجوية والإقامة. أنا أفكر في",
-     "source": "reddit",
-     "source_label": "",
-     "image": "",
-     "section": "lang",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-17T12:34:47.041167+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 0.625,
-     "velocity": 0.0
+     "confidence": 0.875,
+     "velocity": 0.3680372157825879
     },
     {
      "url": "https://www.theverge.com/tech/1013409/meta-removes-language-that-may-have-allowed-it-to-scrape-news-sites",
@@ -2369,11 +2426,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.5,
+     "confidence": 0.625,
      "velocity": 0.0
     }
    ]
@@ -2403,12 +2461,13 @@
       72,
       72,
       73,
+      75,
       75
      ],
      "change_pct": 167.9,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 0.5999632867465757
+     "velocity": 0.0
     }
    ]
   },
@@ -2437,6 +2496,7 @@
       93,
       95,
       95,
+      95,
       95
      ],
      "change_pct": 25.0,
@@ -2452,8 +2512,8 @@
      "source_label": "",
      "image": "https://opengraph.githubassets.com/1/MadsLorentzen/ai-job-search",
      "section": "careers",
-     "score": 66.7,
-     "raw_score": 50498,
+     "score": 61.1,
+     "raw_score": 50992,
      "first_seen": "2026-10-16T13:38:01.640931+00:00",
      "translated": false,
      "spark": [
@@ -2466,12 +2526,31 @@
       49834,
       50041,
       50278,
-      50498
+      50498,
+      50992
      ],
-     "change_pct": 5.5,
+     "change_pct": 6.5,
      "trajectory": "rising",
      "confidence": 1.0,
-     "velocity": 65.99596154212334
+     "velocity": 90.90519229829921
+    },
+    {
+     "url": "https://www.reddit.com/r/MachineLearning/comments/1x8uwbg/built_a_search_engine_for_debugging_which_is_not/",
+     "title": "صمم محرك بحث لتصحيح الأخطاء وهو ليس غلافًا [P]",
+     "summary": "TLDR: لقد أنشأت محرك بحث يقرأ تقرير الأخطاء (أو يتيح لك تحديده) ويشير إلى الملف الدقيق (93 ٪) والوظيفة الدقيقة (79.4 ٪) التي تحتاج إلى إصلاحها. مرحبًا جميعًا، لقد صنعت مؤخرًا",
+     "source": "reddit",
+     "source_label": "",
+     "image": "",
+     "section": "careers",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-18T07:32:48.076998+00:00",
+     "translated": true,
+     "spark": [],
+     "change_pct": null,
+     "trajectory": "new",
+     "confidence": 0.0,
+     "velocity": 0.0
     }
    ]
   },
@@ -2479,6 +2558,37 @@
    "slug": "misc",
    "name": "منوعات تقنية",
    "stories": [
+    {
+     "url": "https://www.bleepingcomputer.com/news/security/bae-systems-cyberattack-disrupts-us-federal-court-operations/",
+     "title": "الهجوم الإلكتروني لشركة بي أيه إي سيستمز يعطل عمليات المحاكم الفيدرالية الأمريكية",
+     "summary": "يقول المكتب الإداري للمحاكم الأمريكية إن هجومًا إلكترونيًا على المقاول الحكومي بي أيه إي سيستمز قد أزال نظام الإشعارات الذي تستخدمه محاكم الإفلاس الفيدرالية. [...]",
+     "source": "rss",
+     "source_label": "BleepingComputer",
+     "image": "",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-16T07:40:20.990585+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
+     "velocity": 0.0
+    },
     {
      "url": "https://github.blog/engineering/platform-security/staying-evergreen-how-we-automated-secure-access-and-repo-hygiene-in-a-shared-org/",
      "title": "البقاء دائم الخضرة: كيف قمنا بأتمتة الوصول الآمن ونظافة الريبو في مؤسسة مشتركة",
@@ -2504,6 +2614,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -2512,55 +2623,21 @@
      "velocity": 0.0
     },
     {
-     "url": "https://www.derekwessman.com/blog-1/natural",
-     "title": "لقد أصبحت مواطنًا يابانيًا",
-     "summary": "Article URL: https://www.derekwessman.com/blog-1/natural Comments URL: https://news.ycombinator.com/item?id=50133150 Points: 149 # Comments: 72",
+     "url": "https://knowledge.edge-online.com/p/the-game-industry-is-broken-can-we-fix-it-tim-sweeney-edge-crash",
+     "title": "صناعة الألعاب معطلة – هل يمكننا إصلاحها ؟",
+     "summary": "Article URL: https://knowledge.edge-online.com/p/the-game-industry-is-broken-can-we-fix-it-tim-sweeney-edge-crash Comments URL:",
      "source": "rss",
      "source_label": "Hacker News Front Page",
      "image": "",
      "section": "misc",
      "score": 50.0,
      "raw_score": 0,
-     "first_seen": "2026-10-17T19:50:30.780281+00:00",
+     "first_seen": "2026-10-18T07:32:48.076998+00:00",
      "translated": true,
-     "spark": [
-      16,
-      0,
-      0
-     ],
-     "change_pct": -100.0,
-     "trajectory": "dead",
-     "confidence": 0.375,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.bleepingcomputer.com/news/security/bae-systems-cyberattack-disrupts-us-federal-court-operations/",
-     "title": "الهجوم الإلكتروني لشركة بي أيه إي سيستمز يعطل عمليات المحاكم الفيدرالية الأمريكية",
-     "summary": "يقول المكتب الإداري للمحاكم الأمريكية إن هجومًا إلكترونيًا على المقاول الحكومي بي أيه إي سيستمز قد أزال نظام الإشعارات الذي تستخدمه محاكم الإفلاس الفيدرالية. [...]",
-     "source": "rss",
-     "source_label": "BleepingComputer",
-     "image": "",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-16T07:40:20.990585+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
+     "spark": [],
      "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 1.0,
+     "trajectory": "new",
+     "confidence": 0.0,
      "velocity": 0.0
     },
     {
@@ -2584,55 +2661,6 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 1.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.theverge.com/podcast/1012416/spacex-starlink-elon-musk-cell-carrier-wireless-mobile-att-verizon-t-mobile",
-     "title": "مقامرة SpaceX الطموحة والمكلفة لتحل محل AT&T وT-Mobile وVerizon",
-     "summary": "",
-     "source": "rss",
-     "source_label": "The Verge",
-     "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/DCD_SpaceX_Telecom.jpg?quality=90&strip=all&crop=0,0,100,100",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-17T17:37:50.732381+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 0.5,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://arstechnica.com/health/2026/10/rfk-jr-proposes-fda-look-the-other-way-on-unproven-peptides-report-says/",
-     "title": "يقول التقرير إن آر إف كيه جونيور يقترح أن تنظر إدارة الغذاء والدواء الأمريكية في الاتجاه الآخر بشأن الببتيدات غير المثبتة",
-     "summary": "وقال علماء إدارة الغذاء والدواء الأمريكية إن أياً من الأدوية الشائعة لم يثبت أنها آمنة أو فعالة.",
-     "source": "rss",
-     "source_label": "Ars Technica",
-     "image": "",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-16T23:07:49.378697+00:00",
-     "translated": true,
-     "spark": [
       0,
       0,
       0,
@@ -2674,6 +2702,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -2694,6 +2723,88 @@
      "first_seen": "2026-10-16T23:07:49.378697+00:00",
      "translated": true,
      "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://arstechnica.com/health/2026/10/rfk-jr-proposes-fda-look-the-other-way-on-unproven-peptides-report-says/",
+     "title": "يقول التقرير إن آر إف كيه جونيور يقترح أن تنظر إدارة الغذاء والدواء الأمريكية في الاتجاه الآخر بشأن الببتيدات غير المثبتة",
+     "summary": "وقال علماء إدارة الغذاء والدواء الأمريكية إن أياً من الأدوية الشائعة لم يثبت أنها آمنة أو فعالة.",
+     "source": "rss",
+     "source_label": "Ars Technica",
+     "image": "",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-16T23:07:49.378697+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www.theverge.com/podcast/1012416/spacex-starlink-elon-musk-cell-carrier-wireless-mobile-att-verizon-t-mobile",
+     "title": "مقامرة SpaceX الطموحة والمكلفة لتحل محل AT&T وT-Mobile وVerizon",
+     "summary": "",
+     "source": "rss",
+     "source_label": "The Verge",
+     "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/DCD_SpaceX_Telecom.jpg?quality=90&strip=all&crop=0,0,100,100",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-17T17:37:50.732381+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 0.625,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www.infoq.com/news/2026/10/uber-automated-dependency/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+     "title": "تقوم Uber بأتمتة تحليل التبعية عبر شبكة الخدمة الخاصة بها",
+     "summary": "طوّرت شركة Uber نظامًا آليًا لتحليل التبعية يستخدم برمجيات RPC الوسيطة ومقاييس الإنتاج لربط حالات فشل المتصل والمصب. فئة النهج",
+     "source": "rss",
+     "source_label": "InfoQ",
+     "image": "https://res.infoq.com/news/2026/10/uber-automated-dependency/en/headerimage/generatedHeaderImage-1791060253143.jpg",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-16T18:31:35.651660+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
       0,
       0,
       0,
@@ -2724,61 +2835,12 @@
       0,
       0,
       0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 0.5,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.theverge.com/entertainment/1013381/jad-abumrad-radiolab-dolly-parton-fela-kuti-podcast-interview",
-     "title": "جاد أبو مراد يحب سكين الفراشة والوسادة النابضة الجيدة",
-     "summary": "",
-     "source": "rss",
-     "source_label": "The Verge",
-     "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/Jad-WideEyedPortrait-14-Full.jpg?quality=90&strip=all&crop=0,0,100,100",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-17T17:37:50.732381+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
       0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.5,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://arstechnica.com/gadgets/2026/10/ray-ban-meta-smart-glasses-found-recording-audio-without-wearers-consent/",
-     "title": "حشرة تحول واحدة من أكبر المخاوف بشأن نظارات Ray-Ban Meta الذكية إلى واقع",
-     "summary": "تم إصلاح الخلل، ولكن لا تزال هناك مخاوف تتعلق بالخصوصية.",
-     "source": "rss",
-     "source_label": "Ars Technica",
-     "image": "",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-16T23:07:49.378697+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 1.0,
+     "confidence": 0.625,
      "velocity": 0.0
     },
     {
@@ -2794,6 +2856,7 @@
      "first_seen": "2026-10-16T13:38:01.640931+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -2828,24 +2891,25 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.75,
+     "confidence": 0.875,
      "velocity": 0.0
     },
     {
-     "url": "https://www.infoq.com/news/2026/10/uber-automated-dependency/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-     "title": "تقوم Uber بأتمتة تحليل التبعية عبر شبكة الخدمة الخاصة بها",
-     "summary": "طوّرت شركة Uber نظامًا آليًا لتحليل التبعية يستخدم برمجيات RPC الوسيطة ومقاييس الإنتاج لربط حالات فشل المتصل والمصب. فئة النهج",
+     "url": "https://arstechnica.com/gadgets/2026/10/ray-ban-meta-smart-glasses-found-recording-audio-without-wearers-consent/",
+     "title": "حشرة تحول واحدة من أكبر المخاوف بشأن نظارات Ray-Ban Meta الذكية إلى واقع",
+     "summary": "تم إصلاح الخلل، ولكن لا تزال هناك مخاوف تتعلق بالخصوصية.",
      "source": "rss",
-     "source_label": "InfoQ",
-     "image": "https://res.infoq.com/news/2026/10/uber-automated-dependency/en/headerimage/generatedHeaderImage-1791060253143.jpg",
+     "source_label": "Ars Technica",
+     "image": "",
      "section": "misc",
      "score": 50.0,
      "raw_score": 0,
-     "first_seen": "2026-10-16T18:31:35.651660+00:00",
+     "first_seen": "2026-10-16T23:07:49.378697+00:00",
      "translated": true,
      "spark": [
       0,
@@ -2861,6 +2925,30 @@
      "change_pct": null,
      "trajectory": "dead",
      "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www.theverge.com/entertainment/1013381/jad-abumrad-radiolab-dolly-parton-fela-kuti-podcast-interview",
+     "title": "جاد أبو مراد يحب سكين الفراشة والوسادة النابضة الجيدة",
+     "summary": "",
+     "source": "rss",
+     "source_label": "The Verge",
+     "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/Jad-WideEyedPortrait-14-Full.jpg?quality=90&strip=all&crop=0,0,100,100",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-17T17:37:50.732381+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 0.625,
      "velocity": 0.0
     },
     {
@@ -2879,55 +2967,6 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 1.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.theverge.com/gadgets/1013105/pikmin-4-nintendo-switch-deal-sale",
-     "title": "يتوفر خصم 20 دولارًا على Pikmin 4 قبل تحديث Nintendo Switch 2 بقيمة 10 دولارات",
-     "summary": "",
-     "source": "rss",
-     "source_label": "The Verge",
-     "image": "",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-17T17:37:50.732381+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 0.5,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://arstechnica.com/gaming/2026/10/us-rep-proposes-bill-to-give-video-game-buyers-ownership-not-a-license/",
-     "title": "يقترح النائب الأمريكي مشروع قانون لمنح مشتري ألعاب الفيديو \"ملكية\" وليس \"ترخيصًا\"",
-     "summary": "ولا تزال هناك عقبات كبيرة أمامنا، سواء التقنية أو التشريعية.",
-     "source": "rss",
-     "source_label": "Ars Technica",
-     "image": "",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-16T23:07:49.378697+00:00",
-     "translated": true,
-     "spark": [
       0,
       0,
       0,
@@ -2964,11 +3003,64 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
      "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://arstechnica.com/gaming/2026/10/us-rep-proposes-bill-to-give-video-game-buyers-ownership-not-a-license/",
+     "title": "يقترح النائب الأمريكي مشروع قانون لمنح مشتري ألعاب الفيديو \"ملكية\" وليس \"ترخيصًا\"",
+     "summary": "ولا تزال هناك عقبات كبيرة أمامنا، سواء التقنية أو التشريعية.",
+     "source": "rss",
+     "source_label": "Ars Technica",
+     "image": "",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-16T23:07:49.378697+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www.theverge.com/gadgets/1013105/pikmin-4-nintendo-switch-deal-sale",
+     "title": "يتوفر خصم 20 دولارًا على Pikmin 4 قبل تحديث Nintendo Switch 2 بقيمة 10 دولارات",
+     "summary": "",
+     "source": "rss",
+     "source_label": "The Verge",
+     "image": "",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-17T17:37:50.732381+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 0.625,
      "velocity": 0.0
     },
     {
@@ -2984,6 +3076,7 @@
      "first_seen": "2026-10-16T13:38:01.640931+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -3010,17 +3103,8 @@
    "channel": "CNET",
    "image": "https://i.ytimg.com/vi/OHHRMDdmHBw/hqdefault.jpg",
    "published": "2026-10-17T00:00:00+00:00",
-   "views": 119000,
+   "views": 124000,
    "duration": 498
-  },
-  {
-   "url": "https://www.youtube.com/watch?v=TWHXrLzUKJc",
-   "title": "تيسلا فلاينج رودستر تكشف: كل ما حدث في 10 دقائق",
-   "channel": "CNET",
-   "image": "https://i.ytimg.com/vi/TWHXrLzUKJc/hqdefault.jpg",
-   "published": "2026-10-17T00:00:00+00:00",
-   "views": 7800000,
-   "duration": 615
   },
   {
    "url": "https://www.youtube.com/watch?v=cuOImCYp-4k",
@@ -3037,7 +3121,7 @@
    "channel": "Engadget",
    "image": "https://i.ytimg.com/vi/HmIrkre4PQI/hqdefault.jpg",
    "published": "2026-10-17T00:00:00+00:00",
-   "views": 7900,
+   "views": 8200,
    "duration": 151
   },
   {
@@ -3055,7 +3139,7 @@
    "channel": "TechCrunch",
    "image": "https://i.ytimg.com/vi/AVgojpml4hM/hqdefault.jpg",
    "published": "2026-10-17T00:00:00+00:00",
-   "views": 1900,
+   "views": 3300,
    "duration": 2033
   },
   {
@@ -3064,7 +3148,7 @@
    "channel": "TechCrunch",
    "image": "https://i.ytimg.com/vi/1hq-xE-oSqo/hqdefault.jpg",
    "published": "2026-10-17T00:00:00+00:00",
-   "views": 1000,
+   "views": 1100,
    "duration": 2095
   },
   {
@@ -3073,7 +3157,7 @@
    "channel": "TechCrunch",
    "image": "https://i.ytimg.com/vi/-UoyoRbwZb0/hqdefault.jpg",
    "published": "2026-10-17T00:00:00+00:00",
-   "views": 3100,
+   "views": 3300,
    "duration": 1863
   },
   {
@@ -3082,7 +3166,7 @@
    "channel": "TechCrunch",
    "image": "https://i.ytimg.com/vi/QQCqeACUZgk/hqdefault.jpg",
    "published": "2026-10-17T00:00:00+00:00",
-   "views": 1300,
+   "views": 1400,
    "duration": 2407
   },
   {
@@ -3091,7 +3175,7 @@
    "channel": "TechCrunch",
    "image": "https://i.ytimg.com/vi/q4EpMGYsE1U/hqdefault.jpg",
    "published": "2026-10-17T00:00:00+00:00",
-   "views": 788,
+   "views": 839,
    "duration": 2203
   },
   {
@@ -3100,7 +3184,7 @@
    "channel": "TechCrunch",
    "image": "https://i.ytimg.com/vi/qlOxtXNJ4hU/hqdefault.jpg",
    "published": "2026-10-17T00:00:00+00:00",
-   "views": 670,
+   "views": 693,
    "duration": 2437
   },
   {
@@ -3109,7 +3193,7 @@
    "channel": "TechCrunch",
    "image": "https://i.ytimg.com/vi/D8ETl2Rr3-k/hqdefault.jpg",
    "published": "2026-10-17T00:00:00+00:00",
-   "views": 595,
+   "views": 645,
    "duration": 1741
   },
   {
@@ -3118,7 +3202,7 @@
    "channel": "TechCrunch",
    "image": "https://i.ytimg.com/vi/BzZtbLGGwUs/hqdefault.jpg",
    "published": "2026-10-17T00:00:00+00:00",
-   "views": 633,
+   "views": 782,
    "duration": 2486
   },
   {
@@ -3127,16 +3211,16 @@
    "channel": "TechCrunch",
    "image": "https://i.ytimg.com/vi/x70b2lMDewI/hqdefault.jpg",
    "published": "2026-10-17T00:00:00+00:00",
-   "views": 580,
+   "views": 600,
    "duration": 2520
   },
   {
    "url": "https://www.youtube.com/watch?v=Aa2ISNCIIaY",
-   "title": "لا يستطيع Pixel 11 Pro Fold مواكبة ذلك",
+   "title": "أعتقد أنني انتهيت من استخدام أجهزة Google القابلة للطي..",
    "channel": "Android Authority",
    "image": "https://i.ytimg.com/vi/Aa2ISNCIIaY/hqdefault.jpg",
    "published": "2026-10-17T00:00:00+00:00",
-   "views": 37000,
+   "views": 38000,
    "duration": 561
   },
   {
@@ -3145,7 +3229,7 @@
    "channel": "Matt Wolfe",
    "image": "https://i.ytimg.com/vi/KGcuuhqmPhI/hqdefault.jpg",
    "published": "2026-10-17T00:00:00+00:00",
-   "views": 127000,
+   "views": 132000,
    "duration": 1868
   },
   {
@@ -3156,6 +3240,15 @@
    "published": "2026-10-17T00:00:00+00:00",
    "views": 15000,
    "duration": 1924
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=TWHXrLzUKJc",
+   "title": "تيسلا فلاينج رودستر تكشف: كل ما حدث في 10 دقائق",
+   "channel": "CNET",
+   "image": "https://i.ytimg.com/vi/TWHXrLzUKJc/hqdefault.jpg",
+   "published": "2026-10-16T00:00:00+00:00",
+   "views": 8100000,
+   "duration": 615
   },
   {
    "url": "https://www.youtube.com/watch?v=jjFQiwnkPls",
@@ -3172,7 +3265,7 @@
    "channel": "MacRumors",
    "image": "https://i.ytimg.com/vi/gmc8vc7It8c/hqdefault.jpg",
    "published": "2026-10-16T00:00:00+00:00",
-   "views": 247000,
+   "views": 251000,
    "duration": 493
   },
   {
@@ -3181,7 +3274,7 @@
    "channel": "IBM Technology",
    "image": "https://i.ytimg.com/vi/BwXremQ-i6I/hqdefault.jpg",
    "published": "2026-10-16T00:00:00+00:00",
-   "views": 156000,
+   "views": 160000,
    "duration": 621
   },
   {
@@ -3190,7 +3283,7 @@
    "channel": "Asianometry",
    "image": "https://i.ytimg.com/vi/pGQWq_q1gnM/hqdefault.jpg",
    "published": "2026-10-16T00:00:00+00:00",
-   "views": 139000,
+   "views": 143000,
    "duration": 1383
   },
   {
@@ -3199,7 +3292,7 @@
    "channel": "ColdFusion",
    "image": "https://i.ytimg.com/vi/P8CVqDKeOKk/hqdefault.jpg",
    "published": "2026-10-16T00:00:00+00:00",
-   "views": 901000,
+   "views": 923000,
    "duration": 1068
   }
  ]
