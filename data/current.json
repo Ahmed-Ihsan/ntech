@@ -1,42 +1,58 @@
 {
  "number": 18,
  "date": "2026-10-26",
- "built_at": "2026-10-26T02:17:50.294180+00:00",
- "breaking": null,
+ "built_at": "2026-10-26T08:16:29.481047+00:00",
+ "breaking": {
+  "url": "https://www.youtube.com/watch?v=TVRCcMlvR10",
+  "title": "أخبار الذكاء الاصطناعي: 24 شيئًا تحتاج إلى معرفته هذا الأسبوع",
+  "summary": "",
+  "source": "youtube",
+  "source_label": "Matt Wolfe",
+  "image": "https://i.ytimg.com/vi/TVRCcMlvR10/hqdefault.jpg",
+  "section": "ai",
+  "score": 70.0,
+  "raw_score": 128000,
+  "first_seen": "2026-10-23T18:47:56.648749+00:00",
+  "translated": true,
+  "spark": [
+   3200,
+   30000,
+   45000,
+   64000,
+   78000,
+   89000,
+   93000,
+   97000,
+   101000,
+   106000,
+   111000,
+   116000,
+   119000,
+   122000,
+   124000,
+   128000
+  ],
+  "change_pct": 3900.0,
+  "trajectory": "viral",
+  "confidence": 1.0,
+  "velocity": 669.1702660049212
+ },
  "lead": {
-  "url": "https://dev.to/nathan_tarbert/your-team-has-answered-this-before-im-building-a-tool-that-remembers-5604",
-  "title": "إنشاء أداة دعم مفتوحة المصدر تحول مستنداتك إلى معرفة قابلة لإعادة الاستخدام",
-  "summary": "أقضي جزءًا كبيرًا من يومي في العمل مع مجتمع CopilotKit، والإجابة على الأسئلة في...",
+  "url": "https://dev.to/maame-codes/i-fixed-the-bug-then-my-pipeline-refused-to-run-4c7i",
+  "title": "لقد أصلحت الخلل. ثم رفض خط الأنابيب الخاص بي العمل.",
+  "summary": "كل مهندس يعرف هذا الشعور. لقد أصلحت أخيرًا الخلل الذي كان يعوق تذكرتك، ثم دفعت...",
   "source": "devto",
   "source_label": "",
   "image": "",
-  "section": "ai",
+  "section": "devops",
   "score": 100.0,
-  "raw_score": 150,
-  "first_seen": "2026-10-23T08:04:46.811378+00:00",
+  "raw_score": 106,
+  "first_seen": "2026-10-26T08:16:29.481047+00:00",
   "translated": true,
-  "spark": [
-   145,
-   146,
-   150,
-   150,
-   150,
-   150,
-   150,
-   150,
-   150,
-   150,
-   150,
-   150,
-   150,
-   150,
-   150,
-   150,
-   150
-  ],
-  "change_pct": 3.4,
-  "trajectory": "stable",
-  "confidence": 1.0,
+  "spark": [],
+  "change_pct": null,
+  "trajectory": "new",
+  "confidence": 0.0,
   "velocity": 0.0
  },
  "seconds": [
@@ -49,7 +65,7 @@
    "image": "",
    "section": "security",
    "score": 100.0,
-   "raw_score": 115,
+   "raw_score": 117,
    "first_seen": "2026-10-24T12:59:49.626320+00:00",
    "translated": true,
    "spark": [
@@ -63,36 +79,37 @@
     111,
     113,
     114,
-    115
+    115,
+    117
    ],
-   "change_pct": 173.8,
+   "change_pct": 178.6,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 0.2973779639969272
+   "velocity": 0.3345851330024606
   },
   {
-   "url": "https://twitter.com/log4j/status/2113014142600953868?s=46",
-   "title": "غلاف الجذر على تلفزيون سامسونج",
+   "url": "https://lynchlab.net/llm-skin-cancer",
+   "title": "تتفوق شبكة CNN البالغة من العمر 10 سنوات على LLMs الحدودية في تشخيص سرطان الجلد",
    "summary": "",
    "source": "hackernews",
    "source_label": "",
    "image": "",
-   "section": "mobile",
-   "score": 100.0,
-   "raw_score": 775,
-   "first_seen": "2026-10-24T17:43:03.861517+00:00",
+   "section": "ai",
+   "score": 96.6,
+   "raw_score": 535,
+   "first_seen": "2026-10-25T17:58:39.229185+00:00",
    "translated": true,
    "spark": [
-    433,
-    604,
-    674,
-    736,
-    775
+    0,
+    255,
+    354,
+    446,
+    535
    ],
-   "change_pct": 79.0,
+   "change_pct": null,
    "trajectory": "rising",
    "confidence": 0.625,
-   "velocity": 11.59774059588016
+   "velocity": 14.889038418609498
   },
   {
    "url": "https://slurpburgers.com/slurpbuilds/the-slurptop/",
@@ -103,33 +120,88 @@
    "image": "",
    "section": "hardware",
    "score": 95.8,
-   "raw_score": 88,
+   "raw_score": 103,
    "first_seen": "2026-10-25T17:58:39.229185+00:00",
    "translated": true,
    "spark": [
     47,
     66,
     76,
-    88
+    88,
+    103
    ],
-   "change_pct": 87.2,
+   "change_pct": 119.1,
    "trajectory": "stable",
-   "confidence": 0.5,
-   "velocity": 3.568535567963126
+   "confidence": 0.625,
+   "velocity": 2.509388497518455
   }
  ],
  "latest": [
   {
-   "url": "https://arxiv.org/abs/2610.32629v1",
-   "title": "التعرف على مشاعر الغناء القابل للتفسير باستخدام ميزات التقنية الصوتية والصوتية",
-   "summary": "Singing emotion recognition relies predominantly on deep learning models that achieve strong performance but offer limited insight into the vocal characteristics driving emotion, of- ten overlooking the singing voice as…",
+   "url": "https://dev.to/maame-codes/i-fixed-the-bug-then-my-pipeline-refused-to-run-4c7i",
+   "title": "لقد أصلحت الخلل. ثم رفض خط الأنابيب الخاص بي العمل.",
+   "summary": "كل مهندس يعرف هذا الشعور. لقد أصلحت أخيرًا الخلل الذي كان يعوق تذكرتك، ثم دفعت...",
+   "source": "devto",
+   "source_label": "",
+   "image": "",
+   "section": "devops",
+   "score": 100.0,
+   "raw_score": 106,
+   "first_seen": "2026-10-26T08:16:29.481047+00:00",
+   "translated": true,
+   "spark": [],
+   "change_pct": null,
+   "trajectory": "new",
+   "confidence": 0.0,
+   "velocity": 0.0
+  },
+  {
+   "url": "https://www.theregister.com/systems/2026/10/22/ibm-ceo-says-open-weight-models-are-now-irresistibly-good-and-cheap-on-prem/5304640",
+   "title": "يقول الرئيس التنفيذي لشركة IBM إن نماذج الوزن المفتوح أصبحت الآن جيدة ورخيصة الثمن",
+   "summary": "",
+   "source": "hackernews",
+   "source_label": "",
+   "image": "",
+   "section": "ai",
+   "score": 77.6,
+   "raw_score": 207,
+   "first_seen": "2026-10-26T08:16:29.481047+00:00",
+   "translated": true,
+   "spark": [],
+   "change_pct": null,
+   "trajectory": "new",
+   "confidence": 0.0,
+   "velocity": 0.0
+  },
+  {
+   "url": "https://github.com/notaroomba/keybytes",
+   "title": "إظهار HN: لوحة مفاتيح معيارية حقًا",
+   "summary": "",
+   "source": "hackernews",
+   "source_label": "",
+   "image": "",
+   "section": "hardware",
+   "score": 55.2,
+   "raw_score": 126,
+   "first_seen": "2026-10-26T08:16:29.481047+00:00",
+   "translated": true,
+   "spark": [],
+   "change_pct": null,
+   "trajectory": "new",
+   "confidence": 0.0,
+   "velocity": 0.0
+  },
+  {
+   "url": "https://arxiv.org/abs/2610.32978v1",
+   "title": "SceneBloom: إنشاء بيئة داخلية فعالة بتخطيطات واقعية ومتنوعة للتعلم المجسد",
+   "summary": "يتطلب تدريب العناصر المتجسدة القابلة للتعميم بيئات داخلية واقعية ومتنوعة وجاهزة للمحاكاة. تدعم الأساليب الموجهة باللغة التخطيط الدلالي والتفكير على مستوى الكائن، لكن التأريض المكاني الدقيق يظل صعبًا. تقدم النماذج…",
    "source": "arxiv",
    "source_label": "",
    "image": "",
    "section": "ai",
    "score": 50.0,
    "raw_score": 0,
-   "first_seen": "2026-10-26T02:17:50.294180+00:00",
+   "first_seen": "2026-10-26T08:16:29.481047+00:00",
    "translated": true,
    "spark": [],
    "change_pct": null,
@@ -138,70 +210,16 @@
    "velocity": 0.0
   },
   {
-   "url": "https://www.reuters.com/live/brazil-election-live-lula-bolsonaro-face-off-presidential-runoff-2026-10-25/",
-   "title": "لولا يفوز بالانتخابات بعد فرز الأصوات النهائية",
-   "summary": "Article URL: https://www.reuters.com/live/brazil-election-live-lula-bolsonaro-face-off-presidential-runoff-2026-10-25/ Comments URL:",
-   "source": "rss",
-   "source_label": "Hacker News Front Page",
-   "image": "",
-   "section": "misc",
-   "score": 50.0,
-   "raw_score": 0,
-   "first_seen": "2026-10-26T02:17:50.294180+00:00",
-   "translated": true,
-   "spark": [],
-   "change_pct": null,
-   "trajectory": "new",
-   "confidence": 0.0,
-   "velocity": 0.0
-  },
-  {
-   "url": "https://arxiv.org/abs/2610.32627v1",
-   "title": "LGMT: أداة لاختبار موثوقية الاستدلال المنطقي لـ LLMs",
-   "summary": "Large Language Models (LLMs) increasingly serve as reasoning components in modern software systems, yet a model that answers a logical query correctly can contradict itself when the same problem is restated in an…",
+   "url": "https://arxiv.org/abs/2610.32971v1",
+   "title": "RobustRLlib: مكتبة موحدة ومعيار لخوارزميات التعلم المعزز القوية",
+   "summary": "يعد التعلم المعزز القوي (RL) أمرًا بالغ الأهمية للنشر الموثوق في العالم الحقيقي، حيث قد تفشل السياسات في ظل التحولات والاضطرابات المتنوعة. توفر خوارزميات RL القوية الحالية مجموعة غنية من الآليات والمبادئ، إلا أن هناك…",
    "source": "arxiv",
    "source_label": "",
    "image": "",
    "section": "ai",
    "score": 50.0,
    "raw_score": 0,
-   "first_seen": "2026-10-26T02:17:50.294180+00:00",
-   "translated": true,
-   "spark": [],
-   "change_pct": null,
-   "trajectory": "new",
-   "confidence": 0.0,
-   "velocity": 0.0
-  },
-  {
-   "url": "https://minimaxir.com/2026/10/cheap-llms/",
-   "title": "خفضت OpenAI وAnthropic أسعار ماجستير إدارة الأعمال بنسبة تصل إلى 80% في غضون بضعة أشهر. لماذا؟",
-   "summary": "",
-   "source": "hackernews",
-   "source_label": "",
-   "image": "",
-   "section": "ai",
-   "score": 79.3,
-   "raw_score": 159,
-   "first_seen": "2026-10-25T22:56:04.487981+00:00",
-   "translated": true,
-   "spark": [],
-   "change_pct": null,
-   "trajectory": "new",
-   "confidence": 0.0,
-   "velocity": 0.0
-  },
-  {
-   "url": "https://www.disneyanimation.com/process/",
-   "title": "ما الذي يدخل في صناعة فيلم الرسوم المتحركة؟",
-   "summary": "",
-   "source": "hackernews",
-   "source_label": "",
-   "image": "",
-   "section": "lang",
-   "score": 65.5,
-   "raw_score": 96,
-   "first_seen": "2026-10-25T22:56:04.487981+00:00",
+   "first_seen": "2026-10-26T08:16:29.481047+00:00",
    "translated": true,
    "spark": [],
    "change_pct": null,
@@ -213,14 +231,14 @@
  "radar": [
   {
    "url": "https://www.youtube.com/watch?v=TVRCcMlvR10",
-   "title": "أخبار الذكاء الاصطناعي: وكلاء الذكاء الاصطناعي يخترقون كل شيء",
+   "title": "أخبار الذكاء الاصطناعي: 24 شيئًا تحتاج إلى معرفته هذا الأسبوع",
    "summary": "",
    "source": "youtube",
    "source_label": "Matt Wolfe",
    "image": "https://i.ytimg.com/vi/TVRCcMlvR10/hqdefault.jpg",
    "section": "ai",
-   "score": 66.5,
-   "raw_score": 124000,
+   "score": 70.0,
+   "raw_score": 128000,
    "first_seen": "2026-10-23T18:47:56.648749+00:00",
    "translated": true,
    "spark": [
@@ -238,25 +256,26 @@
     116000,
     119000,
     122000,
-    124000
+    124000,
+    128000
    ],
-   "change_pct": 3775.0,
-   "trajectory": "rising",
+   "change_pct": 3900.0,
+   "trajectory": "viral",
    "confidence": 1.0,
-   "velocity": 594.7559279938544
+   "velocity": 669.1702660049212
   },
   {
    "url": "https://www.youtube.com/watch?v=7xpgdj7Rbjk",
-   "title": "دعم قلم آيفون الثنائي من آبل - هل هو جيد ؟",
+   "title": "Apple Pencil على iPhone Duo: هل هو مفيد ؟",
    "summary": "",
    "source": "youtube",
    "source_label": "MacRumors",
    "image": "https://i.ytimg.com/vi/7xpgdj7Rbjk/hqdefault.jpg",
    "section": "mobile",
    "score": 56.0,
-   "raw_score": 83000,
+   "raw_score": 85000,
    "first_seen": "2026-10-23T18:47:56.648749+00:00",
-   "translated": true,
+   "translated": false,
    "spark": [
     2600,
     31000,
@@ -272,12 +291,13 @@
     78000,
     79000,
     82000,
-    83000
+    83000,
+    85000
    ],
-   "change_pct": 3092.3,
+   "change_pct": 3169.2,
    "trajectory": "rising",
    "confidence": 1.0,
-   "velocity": 297.3779639969272
+   "velocity": 334.5851330024606
   },
   {
    "url": "https://www.linkedin.com/posts/robertseacord_balloting-has-completed-for-c26-unfortunately-activity-7519795140887035918-5PWL",
@@ -287,7 +307,7 @@
    "source_label": "",
    "image": "",
    "section": "lang",
-   "score": 77.1,
+   "score": 75.0,
    "raw_score": 51,
    "first_seen": "2026-10-24T19:58:16.310047+00:00",
    "translated": true,
@@ -300,12 +320,13 @@
     45,
     47,
     48,
+    51,
     51
    ],
    "change_pct": 1600.0,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 0.8921338919907815
+   "velocity": 0.0
   },
   {
    "url": "https://www.youtube.com/watch?v=47PI0Eu2dzA",
@@ -315,8 +336,8 @@
    "source_label": "CNET",
    "image": "https://i.ytimg.com/vi/47PI0Eu2dzA/hqdefault.jpg",
    "section": "web",
-   "score": 66.5,
-   "raw_score": 125000,
+   "score": 63.0,
+   "raw_score": 126000,
    "first_seen": "2026-10-23T13:56:20.458164+00:00",
    "translated": true,
    "spark": [
@@ -335,12 +356,13 @@
     122000,
     123000,
     124000,
-    125000
+    125000,
+    126000
    ],
-   "change_pct": 1036.4,
+   "change_pct": 1045.5,
    "trajectory": "rising",
    "confidence": 1.0,
-   "velocity": 297.3779639969272
+   "velocity": 167.2925665012303
   },
   {
    "url": "https://captnemo.in/blog/2026/10/23/emsign-revoked-gov-in/",
@@ -350,8 +372,8 @@
    "source_label": "",
    "image": "",
    "section": "security",
-   "score": 87.5,
-   "raw_score": 70,
+   "score": 91.7,
+   "raw_score": 73,
    "first_seen": "2026-10-24T07:44:25.175585+00:00",
    "translated": true,
    "spark": [
@@ -366,12 +388,13 @@
     68,
     69,
     70,
-    70
+    70,
+    73
    ],
-   "change_pct": 677.8,
+   "change_pct": 711.1,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 0.0
+   "velocity": 0.501877699503691
   }
  ],
  "feature": {
@@ -383,7 +406,7 @@
   "image": "https://opengraph.githubassets.com/1/coollabsio/coolify",
   "section": "devops",
   "score": 68.8,
-  "raw_score": 64461,
+  "raw_score": 64732,
   "first_seen": "2026-10-25T13:27:11.934922+00:00",
   "translated": false,
   "spark": [
@@ -391,37 +414,15 @@
    64094,
    64202,
    64317,
-   64461
+   64461,
+   64732
   ],
-  "change_pct": 0.9,
+  "change_pct": 1.3,
   "trajectory": "rising",
-  "confidence": 0.625,
-  "velocity": 42.82242681555751
+  "confidence": 0.75,
+  "velocity": 45.33628552183342
  },
  "most_engaged": [
-  {
-   "url": "https://lynchlab.net/llm-skin-cancer",
-   "title": "تتفوق شبكة CNN البالغة من العمر 10 سنوات على LLMs الحدودية في تشخيص سرطان الجلد",
-   "summary": "",
-   "source": "hackernews",
-   "source_label": "",
-   "image": "",
-   "section": "ai",
-   "score": 93.1,
-   "raw_score": 446,
-   "first_seen": "2026-10-25T17:58:39.229185+00:00",
-   "translated": true,
-   "spark": [
-    0,
-    255,
-    354,
-    446
-   ],
-   "change_pct": null,
-   "trajectory": "rising",
-   "confidence": 0.5,
-   "velocity": 27.3587726877173
-  },
   {
    "url": "https://dev.to/devengers/dev-opportunity-radar-22-50k-basis-fellowship-perplexity-ai-research-fellowship-and-fc-4806",
    "title": "رادار فرص التطوير #22: أساس بقيمة 50 ألف $، وزمالة أبحاث Perplexity AI، وهاكاثون برشلونة للتحليلات",
@@ -430,7 +431,7 @@
    "source_label": "",
    "image": "",
    "section": "ai",
-   "score": 91.7,
+   "score": 92.3,
    "raw_score": 84,
    "first_seen": "2026-10-23T23:40:11.696957+00:00",
    "translated": true,
@@ -448,45 +449,13 @@
     83,
     83,
     84,
+    84,
     84
    ],
    "change_pct": 115.4,
    "trajectory": "stable",
    "confidence": 1.0,
    "velocity": 0.0
-  },
-  {
-   "url": "https://blog.habets.se/2026/10/Attention-people-who-think-UB-is-fine.html",
-   "title": "انتبه إلى الأشخاص الذين يعتقدون أن UB على ما يرام",
-   "summary": "",
-   "source": "lobsters",
-   "source_label": "",
-   "image": "",
-   "section": "lang",
-   "score": 91.7,
-   "raw_score": 77,
-   "first_seen": "2026-10-23T23:40:11.696957+00:00",
-   "translated": true,
-   "spark": [
-    11,
-    16,
-    33,
-    48,
-    63,
-    65,
-    66,
-    67,
-    71,
-    74,
-    75,
-    76,
-    76,
-    77
-   ],
-   "change_pct": 600.0,
-   "trajectory": "stable",
-   "confidence": 1.0,
-   "velocity": 0.2973779639969272
   },
   {
    "url": "https://captnemo.in/blog/2026/10/23/emsign-revoked-gov-in/",
@@ -496,8 +465,8 @@
    "source_label": "",
    "image": "",
    "section": "security",
-   "score": 87.5,
-   "raw_score": 70,
+   "score": 91.7,
+   "raw_score": 73,
    "first_seen": "2026-10-24T07:44:25.175585+00:00",
    "translated": true,
    "spark": [
@@ -512,12 +481,59 @@
     68,
     69,
     70,
-    70
+    70,
+    73
    ],
-   "change_pct": 677.8,
+   "change_pct": 711.1,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 0.0
+   "velocity": 0.501877699503691
+  },
+  {
+   "url": "https://yossarian.net/til/post/posix-wordexp-3-is-dangerous/",
+   "title": "POSIX wordexp(3) خطير",
+   "summary": "",
+   "source": "lobsters",
+   "source_label": "",
+   "image": "",
+   "section": "security",
+   "score": 87.5,
+   "raw_score": 63,
+   "first_seen": "2026-10-25T17:58:39.229185+00:00",
+   "translated": false,
+   "spark": [
+    22,
+    32,
+    43,
+    49,
+    63
+   ],
+   "change_pct": 186.4,
+   "trajectory": "stable",
+   "confidence": 0.625,
+   "velocity": 2.3420959310172247
+  },
+  {
+   "url": "https://minimaxir.com/2026/10/cheap-llms/",
+   "title": "خفضت OpenAI وAnthropic أسعار ماجستير إدارة الأعمال بنسبة تصل إلى 80% في غضون بضعة أشهر. لماذا؟",
+   "summary": "",
+   "source": "hackernews",
+   "source_label": "",
+   "image": "",
+   "section": "ai",
+   "score": 86.2,
+   "raw_score": 283,
+   "first_seen": "2026-10-25T22:56:04.487981+00:00",
+   "translated": true,
+   "spark": [
+    36,
+    0,
+    283
+   ],
+   "change_pct": 686.1,
+   "trajectory": "rising",
+   "confidence": 0.375,
+   "velocity": 47.34379631984818
   },
   {
    "url": "https://dev.to/dj29/im-not-on-the-dev-team-i-still-debugged-their-missing-badges-from-public-code-and-my-first-test-18oo",
@@ -527,8 +543,8 @@
    "source_label": "",
    "image": "",
    "section": "data",
-   "score": 83.3,
-   "raw_score": 44,
+   "score": 84.6,
+   "raw_score": 47,
    "first_seen": "2026-10-24T19:58:16.310047+00:00",
    "translated": true,
    "spark": [
@@ -540,12 +556,13 @@
     42,
     43,
     43,
-    44
+    44,
+    47
    ],
-   "change_pct": 158.8,
+   "change_pct": 176.5,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 0.2973779639969272
+   "velocity": 0.501877699503691
   }
  ],
  "dev_blogs": [
@@ -557,7 +574,7 @@
    "source_label": "",
    "image": "",
    "section": "lang",
-   "score": 83.3,
+   "score": 79.2,
    "raw_score": 54,
    "first_seen": "2026-10-24T02:30:31.010599+00:00",
    "translated": true,
@@ -574,40 +591,13 @@
     47,
     49,
     52,
+    54,
     54
    ],
    "change_pct": 92.9,
    "trajectory": "stable",
    "confidence": 1.0,
-   "velocity": 0.5947559279938543
-  },
-  {
-   "url": "https://www.linkedin.com/posts/robertseacord_balloting-has-completed-for-c26-unfortunately-activity-7519795140887035918-5PWL",
-   "title": "اكتمل الاقتراع لـ C++26. لسوء الحظ تم رفضه",
-   "summary": "tl;dr: يبدو أن الهيئات الوطنية قد رفضت الإصدار C++ 26 (لم يسبق له مثيل)",
-   "source": "lobsters",
-   "source_label": "",
-   "image": "",
-   "section": "lang",
-   "score": 77.1,
-   "raw_score": 51,
-   "first_seen": "2026-10-24T19:58:16.310047+00:00",
-   "translated": true,
-   "spark": [
-    3,
-    14,
-    23,
-    34,
-    42,
-    45,
-    47,
-    48,
-    51
-   ],
-   "change_pct": 1600.0,
-   "trajectory": "stable",
-   "confidence": 1.0,
-   "velocity": 0.8921338919907815
+   "velocity": 0.0
   },
   {
    "url": "https://dev.to/dj29/buried-reads-1-five-good-posts-that-deserve-more-attention-40ib",
@@ -617,7 +607,7 @@
    "source_label": "",
    "image": "",
    "section": "careers",
-   "score": 75.0,
+   "score": 76.9,
    "raw_score": 42,
    "first_seen": "2026-10-23T13:56:20.458164+00:00",
    "translated": true,
@@ -637,6 +627,7 @@
     42,
     42,
     42,
+    42,
     42
    ],
    "change_pct": 20.0,
@@ -645,27 +636,57 @@
    "velocity": 0.0
   },
   {
-   "url": "https://yossarian.net/til/post/posix-wordexp-3-is-dangerous/",
-   "title": "POSIX wordexp(3) خطير",
+   "url": "https://www.linkedin.com/posts/robertseacord_balloting-has-completed-for-c26-unfortunately-activity-7519795140887035918-5PWL",
+   "title": "اكتمل الاقتراع لـ C++26. لسوء الحظ تم رفضه",
+   "summary": "tl;dr: يبدو أن الهيئات الوطنية قد رفضت الإصدار C++ 26 (لم يسبق له مثيل)",
+   "source": "lobsters",
+   "source_label": "",
+   "image": "",
+   "section": "lang",
+   "score": 75.0,
+   "raw_score": 51,
+   "first_seen": "2026-10-24T19:58:16.310047+00:00",
+   "translated": true,
+   "spark": [
+    3,
+    14,
+    23,
+    34,
+    42,
+    45,
+    47,
+    48,
+    51,
+    51
+   ],
+   "change_pct": 1600.0,
+   "trajectory": "stable",
+   "confidence": 1.0,
+   "velocity": 0.0
+  },
+  {
+   "url": "https://ziglang.org/devlog/2026/#2026-10-24",
+   "title": "أسبقية الطلب الجزئي",
    "summary": "",
    "source": "lobsters",
    "source_label": "",
    "image": "",
-   "section": "security",
+   "section": "lang",
    "score": 70.8,
-   "raw_score": 49,
+   "raw_score": 45,
    "first_seen": "2026-10-25T17:58:39.229185+00:00",
-   "translated": false,
+   "translated": true,
    "spark": [
-    22,
-    32,
-    43,
-    49
+    6,
+    18,
+    27,
+    34,
+    45
    ],
-   "change_pct": 122.7,
+   "change_pct": 650.0,
    "trajectory": "stable",
-   "confidence": 0.5,
-   "velocity": 1.784267783981563
+   "confidence": 0.625,
+   "velocity": 1.8402182315135336
   }
  ],
  "sections": [
@@ -674,42 +695,6 @@
    "name": "الذكاء الاصطناعي",
    "stories": [
     {
-     "url": "https://dev.to/nathan_tarbert/your-team-has-answered-this-before-im-building-a-tool-that-remembers-5604",
-     "title": "إنشاء أداة دعم مفتوحة المصدر تحول مستنداتك إلى معرفة قابلة لإعادة الاستخدام",
-     "summary": "أقضي جزءًا كبيرًا من يومي في العمل مع مجتمع CopilotKit، والإجابة على الأسئلة في...",
-     "source": "devto",
-     "source_label": "",
-     "image": "",
-     "section": "ai",
-     "score": 100.0,
-     "raw_score": 150,
-     "first_seen": "2026-10-23T08:04:46.811378+00:00",
-     "translated": true,
-     "spark": [
-      145,
-      146,
-      150,
-      150,
-      150,
-      150,
-      150,
-      150,
-      150,
-      150,
-      150,
-      150,
-      150,
-      150,
-      150,
-      150,
-      150
-     ],
-     "change_pct": 3.4,
-     "trajectory": "stable",
-     "confidence": 1.0,
-     "velocity": 0.0
-    },
-    {
      "url": "https://lynchlab.net/llm-skin-cancer",
      "title": "تتفوق شبكة CNN البالغة من العمر 10 سنوات على LLMs الحدودية في تشخيص سرطان الجلد",
      "summary": "",
@@ -717,20 +702,21 @@
      "source_label": "",
      "image": "",
      "section": "ai",
-     "score": 93.1,
-     "raw_score": 446,
+     "score": 96.6,
+     "raw_score": 535,
      "first_seen": "2026-10-25T17:58:39.229185+00:00",
      "translated": true,
      "spark": [
       0,
       255,
       354,
-      446
+      446,
+      535
      ],
      "change_pct": null,
      "trajectory": "rising",
-     "confidence": 0.5,
-     "velocity": 27.3587726877173
+     "confidence": 0.625,
+     "velocity": 14.889038418609498
     },
     {
      "url": "https://dev.to/devengers/dev-opportunity-radar-22-50k-basis-fellowship-perplexity-ai-research-fellowship-and-fc-4806",
@@ -740,7 +726,7 @@
      "source_label": "",
      "image": "",
      "section": "ai",
-     "score": 91.7,
+     "score": 92.3,
      "raw_score": 84,
      "first_seen": "2026-10-23T23:40:11.696957+00:00",
      "translated": true,
@@ -758,6 +744,7 @@
       83,
       83,
       84,
+      84,
       84
      ],
      "change_pct": 115.4,
@@ -773,9 +760,31 @@
      "source_label": "",
      "image": "",
      "section": "ai",
-     "score": 79.3,
-     "raw_score": 159,
+     "score": 86.2,
+     "raw_score": 283,
      "first_seen": "2026-10-25T22:56:04.487981+00:00",
+     "translated": true,
+     "spark": [
+      36,
+      0,
+      283
+     ],
+     "change_pct": 686.1,
+     "trajectory": "rising",
+     "confidence": 0.375,
+     "velocity": 47.34379631984818
+    },
+    {
+     "url": "https://www.theregister.com/systems/2026/10/22/ibm-ceo-says-open-weight-models-are-now-irresistibly-good-and-cheap-on-prem/5304640",
+     "title": "يقول الرئيس التنفيذي لشركة IBM إن نماذج الوزن المفتوح أصبحت الآن جيدة ورخيصة الثمن",
+     "summary": "",
+     "source": "hackernews",
+     "source_label": "",
+     "image": "",
+     "section": "ai",
+     "score": 77.6,
+     "raw_score": 207,
+     "first_seen": "2026-10-26T08:16:29.481047+00:00",
      "translated": true,
      "spark": [],
      "change_pct": null,
@@ -784,123 +793,15 @@
      "velocity": 0.0
     },
     {
-     "url": "https://github.com/Nutlope/hallmark",
-     "title": "Nutlope/hallmark",
-     "summary": "مهارة تصميم مضادة للانزلاق لـ Claude Code و Cursor و Codex.",
-     "source": "github",
-     "source_label": "",
-     "image": "https://opengraph.githubassets.com/1/Nutlope/hallmark",
-     "section": "ai",
-     "score": 68.8,
-     "raw_score": 33967,
-     "first_seen": "2026-10-24T12:59:49.626320+00:00",
-     "translated": false,
-     "spark": [
-      31546,
-      31829,
-      31957,
-      32069,
-      32214,
-      32553,
-      32966,
-      33353,
-      33506,
-      33647,
-      33967
-     ],
-     "change_pct": 7.7,
-     "trajectory": "rising",
-     "confidence": 1.0,
-     "velocity": 95.1609484790167
-    },
-    {
-     "url": "https://github.com/pbakaus/impeccable",
-     "title": "pbakaus/impeccable",
-     "summary": "لغة التصميم التي تجعل تسخير الذكاء الاصطناعي الخاص بك أفضل في التصميم.",
-     "source": "github",
-     "source_label": "",
-     "image": "https://opengraph.githubassets.com/1/pbakaus/impeccable",
-     "section": "ai",
-     "score": 68.8,
-     "raw_score": 87801,
-     "first_seen": "2026-10-24T12:59:49.626320+00:00",
-     "translated": false,
-     "spark": [
-      85894,
-      86138,
-      86242,
-      86343,
-      86468,
-      86699,
-      87079,
-      87394,
-      87512,
-      87614,
-      87801
-     ],
-     "change_pct": 2.2,
-     "trajectory": "rising",
-     "confidence": 1.0,
-     "velocity": 55.60967926742538
-    },
-    {
-     "url": "https://github.com/TauricResearch/TradingAgents",
-     "title": "TauricResearch/TradingAgents",
-     "summary": "TradingAgents: إطار التداول المالي متعدد الوكلاء LLM",
-     "source": "github",
-     "source_label": "",
-     "image": "https://opengraph.githubassets.com/1/TauricResearch/TradingAgents",
-     "section": "ai",
-     "score": 68.8,
-     "raw_score": 114698,
-     "first_seen": "2026-10-25T13:27:11.934922+00:00",
-     "translated": false,
-     "spark": [
-      113990,
-      114286,
-      114405,
-      114538,
-      114698
-     ],
-     "change_pct": 0.6,
-     "trajectory": "rising",
-     "confidence": 0.625,
-     "velocity": 47.58047423950835
-    },
-    {
-     "url": "https://github.com/AgriciDaniel/claude-seo",
-     "title": "AgriciDaniel/claude-seo",
-     "summary": "مهارة SEO العالمية لكلود كود. 26 مهارة فرعية + 19 وكيلًا فرعيًا يغطي تحسين محركات البحث الفنية وE-E-A-T والمخطط وGEO/AEO واستعداد الوكيل (Lighthouse Agentic Browsing وWebMCP وllms.txt) والروابط الخلفية وتحسين محركات…",
-     "source": "github",
-     "source_label": "",
-     "image": "https://opengraph.githubassets.com/1/AgriciDaniel/claude-seo",
-     "section": "ai",
-     "score": 68.8,
-     "raw_score": 20977,
-     "first_seen": "2026-10-25T13:27:11.934922+00:00",
-     "translated": false,
-     "spark": [
-      20283,
-      20532,
-      20669,
-      20788,
-      20977
-     ],
-     "change_pct": 3.4,
-     "trajectory": "rising",
-     "confidence": 0.625,
-     "velocity": 56.20443519541924
-    },
-    {
      "url": "https://www.youtube.com/watch?v=TVRCcMlvR10",
-     "title": "أخبار الذكاء الاصطناعي: وكلاء الذكاء الاصطناعي يخترقون كل شيء",
+     "title": "أخبار الذكاء الاصطناعي: 24 شيئًا تحتاج إلى معرفته هذا الأسبوع",
      "summary": "",
      "source": "youtube",
      "source_label": "Matt Wolfe",
      "image": "https://i.ytimg.com/vi/TVRCcMlvR10/hqdefault.jpg",
      "section": "ai",
-     "score": 66.5,
-     "raw_score": 124000,
+     "score": 70.0,
+     "raw_score": 128000,
      "first_seen": "2026-10-23T18:47:56.648749+00:00",
      "translated": true,
      "spark": [
@@ -918,24 +819,137 @@
       116000,
       119000,
       122000,
-      124000
+      124000,
+      128000
      ],
-     "change_pct": 3775.0,
-     "trajectory": "rising",
+     "change_pct": 3900.0,
+     "trajectory": "viral",
      "confidence": 1.0,
-     "velocity": 594.7559279938544
+     "velocity": 669.1702660049212
     },
     {
-     "url": "https://arxiv.org/abs/2610.32629v1",
-     "title": "التعرف على مشاعر الغناء القابل للتفسير باستخدام ميزات التقنية الصوتية والصوتية",
-     "summary": "Singing emotion recognition relies predominantly on deep learning models that achieve strong performance but offer limited insight into the vocal characteristics driving emotion, of- ten overlooking the singing voice as…",
+     "url": "https://github.com/Nutlope/hallmark",
+     "title": "Nutlope/hallmark",
+     "summary": "مهارة تصميم مضادة للانزلاق لـ Claude Code و Cursor و Codex.",
+     "source": "github",
+     "source_label": "",
+     "image": "https://opengraph.githubassets.com/1/Nutlope/hallmark",
+     "section": "ai",
+     "score": 68.8,
+     "raw_score": 34651,
+     "first_seen": "2026-10-24T12:59:49.626320+00:00",
+     "translated": false,
+     "spark": [
+      31546,
+      31829,
+      31957,
+      32069,
+      32214,
+      32553,
+      32966,
+      33353,
+      33506,
+      33647,
+      33967,
+      34651
+     ],
+     "change_pct": 9.8,
+     "trajectory": "rising",
+     "confidence": 1.0,
+     "velocity": 114.42811548684153
+    },
+    {
+     "url": "https://github.com/pbakaus/impeccable",
+     "title": "pbakaus/impeccable",
+     "summary": "لغة التصميم التي تجعل تسخير الذكاء الاصطناعي الخاص بك أفضل في التصميم.",
+     "source": "github",
+     "source_label": "",
+     "image": "https://opengraph.githubassets.com/1/pbakaus/impeccable",
+     "section": "ai",
+     "score": 68.8,
+     "raw_score": 88198,
+     "first_seen": "2026-10-24T12:59:49.626320+00:00",
+     "translated": false,
+     "spark": [
+      85894,
+      86138,
+      86242,
+      86343,
+      86468,
+      86699,
+      87079,
+      87394,
+      87512,
+      87614,
+      87801,
+      88198
+     ],
+     "change_pct": 2.7,
+     "trajectory": "rising",
+     "confidence": 1.0,
+     "velocity": 66.41514890098844
+    },
+    {
+     "url": "https://github.com/TauricResearch/TradingAgents",
+     "title": "TauricResearch/TradingAgents",
+     "summary": "TradingAgents: إطار التداول المالي متعدد الوكلاء LLM",
+     "source": "github",
+     "source_label": "",
+     "image": "https://opengraph.githubassets.com/1/TauricResearch/TradingAgents",
+     "section": "ai",
+     "score": 68.8,
+     "raw_score": 115046,
+     "first_seen": "2026-10-25T13:27:11.934922+00:00",
+     "translated": false,
+     "spark": [
+      113990,
+      114286,
+      114405,
+      114538,
+      114698,
+      115046
+     ],
+     "change_pct": 0.9,
+     "trajectory": "rising",
+     "confidence": 0.75,
+     "velocity": 58.21781314242815
+    },
+    {
+     "url": "https://github.com/AgriciDaniel/claude-seo",
+     "title": "AgriciDaniel/claude-seo",
+     "summary": "مهارة SEO العالمية لكلود كود. 26 مهارة فرعية + 19 وكيلًا فرعيًا يغطي تحسين محركات البحث الفنية وE-E-A-T والمخطط وGEO/AEO واستعداد الوكيل (Lighthouse Agentic Browsing وWebMCP وllms.txt) والروابط الخلفية وتحسين محركات…",
+     "source": "github",
+     "source_label": "",
+     "image": "https://opengraph.githubassets.com/1/AgriciDaniel/claude-seo",
+     "section": "ai",
+     "score": 68.8,
+     "raw_score": 21442,
+     "first_seen": "2026-10-25T13:27:11.934922+00:00",
+     "translated": false,
+     "spark": [
+      20283,
+      20532,
+      20669,
+      20788,
+      20977,
+      21442
+     ],
+     "change_pct": 5.7,
+     "trajectory": "rising",
+     "confidence": 0.75,
+     "velocity": 77.7910434230721
+    },
+    {
+     "url": "https://arxiv.org/abs/2610.32978v1",
+     "title": "SceneBloom: إنشاء بيئة داخلية فعالة بتخطيطات واقعية ومتنوعة للتعلم المجسد",
+     "summary": "يتطلب تدريب العناصر المتجسدة القابلة للتعميم بيئات داخلية واقعية ومتنوعة وجاهزة للمحاكاة. تدعم الأساليب الموجهة باللغة التخطيط الدلالي والتفكير على مستوى الكائن، لكن التأريض المكاني الدقيق يظل صعبًا. تقدم النماذج…",
      "source": "arxiv",
      "source_label": "",
      "image": "",
      "section": "ai",
      "score": 50.0,
      "raw_score": 0,
-     "first_seen": "2026-10-26T02:17:50.294180+00:00",
+     "first_seen": "2026-10-26T08:16:29.481047+00:00",
      "translated": true,
      "spark": [],
      "change_pct": null,
@@ -961,30 +975,27 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.75,
+     "confidence": 0.875,
      "velocity": 0.0
     },
     {
-     "url": "https://openai.com/index/openai-nask-ai-safety-security-partnership",
-     "title": "OpenAI وNASK البولندية شريكان لتعزيز سلامة وأمن الذكاء الاصطناعي",
-     "summary": "تتعاون شركة OpenAI وNASK البولندية في مجال سلامة الذكاء الاصطناعي وأمنه والبحث الفني لتعزيز الضمانات ودعم النظام البيئي الرقمي الأكثر مرونة.",
+     "url": "https://openai.com/index/securing-our-frontier-model-training-environment",
+     "title": "تأمين بيئتنا التدريبية لنموذج الحدود",
+     "summary": "تشرح OpenAI كيف عززنا الاحتواء للتدريب والتقييم لنموذج الحدود، بما في ذلك البيئات غير المتصلة بالإنترنت والفرق الحمراء عالية الحوسبة.",
      "source": "rss",
      "source_label": "OpenAI Blog",
      "image": "",
      "section": "ai",
      "score": 50.0,
      "raw_score": 0,
-     "first_seen": "2026-10-23T08:04:46.811378+00:00",
+     "first_seen": "2026-10-24T07:44:25.175585+00:00",
      "translated": true,
      "spark": [
-      0,
-      0,
-      0,
-      0,
       0,
       0,
       0,
@@ -1031,6 +1042,35 @@
       0,
       0,
       0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://techcrunch.com/2026/10/24/will-ai-expose-the-rickety-infrastructure-of-the-internet/",
+     "title": "هل سيكشف الذكاء الاصطناعي البنية التحتية المتهالكة للإنترنت ؟",
+     "summary": "في اللحظة التي تدرك فيها أن الإنترنت \"مرتبط بالصمغ والأحلام\".",
+     "source": "rss",
+     "source_label": "TechCrunch",
+     "image": "",
+     "section": "ai",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-24T22:47:21.550333+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0
      ],
      "change_pct": null,
@@ -1051,6 +1091,7 @@
      "first_seen": "2026-10-23T13:56:20.458164+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -1090,51 +1131,25 @@
       0,
       0,
       0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 0.625,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://techcrunch.com/2026/10/24/will-ai-expose-the-rickety-infrastructure-of-the-internet/",
-     "title": "هل سيكشف الذكاء الاصطناعي البنية التحتية المتهالكة للإنترنت ؟",
-     "summary": "في اللحظة التي تدرك فيها أن الإنترنت \"مرتبط بالصمغ والأحلام\".",
-     "source": "rss",
-     "source_label": "TechCrunch",
-     "image": "",
-     "section": "ai",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-24T22:47:21.550333+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 1.0,
+     "confidence": 0.75,
      "velocity": 0.0
     },
     {
-     "url": "https://arxiv.org/abs/2610.32627v1",
-     "title": "LGMT: أداة لاختبار موثوقية الاستدلال المنطقي لـ LLMs",
-     "summary": "Large Language Models (LLMs) increasingly serve as reasoning components in modern software systems, yet a model that answers a logical query correctly can contradict itself when the same problem is restated in an…",
+     "url": "https://arxiv.org/abs/2610.32971v1",
+     "title": "RobustRLlib: مكتبة موحدة ومعيار لخوارزميات التعلم المعزز القوية",
+     "summary": "يعد التعلم المعزز القوي (RL) أمرًا بالغ الأهمية للنشر الموثوق في العالم الحقيقي، حيث قد تفشل السياسات في ظل التحولات والاضطرابات المتنوعة. توفر خوارزميات RL القوية الحالية مجموعة غنية من الآليات والمبادئ، إلا أن هناك…",
      "source": "arxiv",
      "source_label": "",
      "image": "",
      "section": "ai",
      "score": 50.0,
      "raw_score": 0,
-     "first_seen": "2026-10-26T02:17:50.294180+00:00",
+     "first_seen": "2026-10-26T08:16:29.481047+00:00",
      "translated": true,
      "spark": [],
      "change_pct": null,
@@ -1157,24 +1172,25 @@
      "spark": [
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.375,
+     "confidence": 0.5,
      "velocity": 0.0
     },
     {
-     "url": "https://openai.com/index/securing-our-frontier-model-training-environment",
-     "title": "تأمين بيئتنا التدريبية لنموذج الحدود",
-     "summary": "تشرح OpenAI كيف عززنا الاحتواء للتدريب والتقييم لنموذج الحدود، بما في ذلك البيئات غير المتصلة بالإنترنت والفرق الحمراء عالية الحوسبة.",
+     "url": "https://www.infoq.com/news/2026/10/data-agent-kit-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+     "title": "تصل مجموعة أدوات وكيل البيانات من Google إلى GA، وتقسيم حواجز الوكيل بين المهارات و IAM",
+     "summary": "لقد أتاحت Google Data Agent Kit بشكل عام، وهي عبارة عن مجموعة مجانية من أدوات MCP و37 مهارة مفتوحة المصدر تربط وكلاء الترميز بأكثر من خمسة عشر خدمة من خدمات Google Data Cloud. نوعان من السفن الدرابزين معها، والعلاقات…",
      "source": "rss",
-     "source_label": "OpenAI Blog",
-     "image": "",
+     "source_label": "InfoQ",
+     "image": "https://www.infoq.com/styles/static/images/logo/logo_bigger.jpg",
      "section": "ai",
      "score": 50.0,
      "raw_score": 0,
-     "first_seen": "2026-10-24T07:44:25.175585+00:00",
+     "first_seen": "2026-10-24T12:59:49.626320+00:00",
      "translated": true,
      "spark": [
       0,
@@ -1196,21 +1212,18 @@
      "velocity": 0.0
     },
     {
-     "url": "https://huggingface.co/blog/allenai/litpivot",
-     "title": "LitPivot: تطوير الأفكار البحثية من خلال السياق الديناميكي داخل المشهد الأدبي",
-     "summary": "",
+     "url": "https://thehackernews.com/2026/10/google-says-gmail-and-photos-data.html",
+     "title": "تقول Google إن بيانات Gmail والصور المشتركة مع بحث الذكاء الاصطناعي يمكن استخدامها للإعلانات المستهدفة",
+     "summary": "Google has updated its privacy policy to spell out that using personalized artificial intelligence (AI) features in Search or Gemini could allow the company to serve targeted ads to users based on their activity on…",
      "source": "rss",
-     "source_label": "Hugging Face Blog",
+     "source_label": "The Hacker News",
      "image": "",
      "section": "ai",
      "score": 50.0,
      "raw_score": 0,
-     "first_seen": "2026-10-23T18:47:56.648749+00:00",
+     "first_seen": "2026-10-24T12:59:49.626320+00:00",
      "translated": true,
      "spark": [
-      0,
-      0,
-      0,
       0,
       0,
       0,
@@ -1236,42 +1249,6 @@
    "name": "أخبار تقنية عربية",
    "stories": [
     {
-     "url": "https://aitnews.com/2026/10/23/%d8%a8%d8%af%d9%82%d8%a9-%d8%aa%d8%aa%d8%ac%d8%a7%d9%88%d8%b2-80-%d9%85%d8%a7%d9%8a%d9%83%d8%b1%d9%88%d8%b3%d9%88%d9%81%d8%aa-%d8%aa%d8%b7%d9%88%d8%b1-%d8%b0%d9%83%d8%a7%d8%a1%d9%8b-%d8%a7%d8%b5/",
-     "title": "بدقة تتجاوز 80%.. مايكروسوفت تطور ذكاءً اصطناعيًا يتفوق على الأطباء في تشخيص الحالات المعقدة",
-     "summary": "",
-     "source": "rss",
-     "source_label": "البوابة العربية للأخبار التقنية",
-     "image": "https://aitnews.com/wp-content/uploads/2026/10/Microsoft-AI-Medicine-1130x720.jpg",
-     "section": "arabic",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-23T08:04:46.811378+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 1.0,
-     "velocity": 0.0
-    },
-    {
      "url": "https://aitnews.com/2026/10/23/%d9%88%d8%af%d8%a7%d8%b9%d9%8b%d8%a7-arc-%d9%85%d8%aa%d8%b5%d9%81%d8%ad-%d9%88%d9%8a%d8%a8-%d8%b4%d9%87%d9%8a%d8%b1-%d9%8a%d8%aa%d9%88%d9%82%d9%81-%d9%86%d9%87%d8%a7%d8%a6%d9%8a%d9%8b%d8%a7-%d9%81/",
      "title": "وداعًا Arc.. متصفح ويب شهير يتوقف نهائيًا في ديسمبر المقبل",
      "summary": "",
@@ -1284,6 +1261,7 @@
      "first_seen": "2026-10-23T23:40:11.696957+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -1330,6 +1308,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -1352,7 +1331,7 @@
      "image": "",
      "section": "security",
      "score": 100.0,
-     "raw_score": 115,
+     "raw_score": 117,
      "first_seen": "2026-10-24T12:59:49.626320+00:00",
      "translated": true,
      "spark": [
@@ -1366,12 +1345,13 @@
       111,
       113,
       114,
-      115
+      115,
+      117
      ],
-     "change_pct": 173.8,
+     "change_pct": 178.6,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 0.2973779639969272
+     "velocity": 0.3345851330024606
     },
     {
      "url": "https://captnemo.in/blog/2026/10/23/emsign-revoked-gov-in/",
@@ -1381,8 +1361,8 @@
      "source_label": "",
      "image": "",
      "section": "security",
-     "score": 87.5,
-     "raw_score": 70,
+     "score": 91.7,
+     "raw_score": 73,
      "first_seen": "2026-10-24T07:44:25.175585+00:00",
      "translated": true,
      "spark": [
@@ -1397,12 +1377,13 @@
       68,
       69,
       70,
-      70
+      70,
+      73
      ],
-     "change_pct": 677.8,
+     "change_pct": 711.1,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 0.0
+     "velocity": 0.501877699503691
     },
     {
      "url": "https://yossarian.net/til/post/posix-wordexp-3-is-dangerous/",
@@ -1412,51 +1393,21 @@
      "source_label": "",
      "image": "",
      "section": "security",
-     "score": 70.8,
-     "raw_score": 49,
+     "score": 87.5,
+     "raw_score": 63,
      "first_seen": "2026-10-25T17:58:39.229185+00:00",
      "translated": false,
      "spark": [
       22,
       32,
       43,
-      49
+      49,
+      63
      ],
-     "change_pct": 122.7,
+     "change_pct": 186.4,
      "trajectory": "stable",
-     "confidence": 0.5,
-     "velocity": 1.784267783981563
-    },
-    {
-     "url": "https://thehackernews.com/2026/10/cisa-flags-two-actively-exploited.html",
-     "title": "أعلام CISA اثنين من العيوب الحرجة المستغلة بنشاط في Collabora Online و Arista VeloCloud",
-     "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added two vulnerabilities impacting Collabora Online Built-in CODE Server and Arista VeloCloud Orchestrator (VCO) to its Known Exploited…",
-     "source": "rss",
-     "source_label": "The Hacker News",
-     "image": "",
-     "section": "security",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-24T07:44:25.175585+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 1.0,
-     "velocity": 0.0
+     "confidence": 0.625,
+     "velocity": 2.3420959310172247
     },
     {
      "url": "https://thehackernews.com/2026/10/researchers-push-over-2-million-updates.html",
@@ -1471,6 +1422,7 @@
      "first_seen": "2026-10-24T12:59:49.626320+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -1501,6 +1453,7 @@
      "first_seen": "2026-10-23T18:47:56.648749+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -1549,11 +1502,38 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
      "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www.infoq.com/news/2026/10/pingcap-cloud-data-breach/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+     "title": "خرق PingCAP يكشف سجلات العملاء ورمز المصدر",
+     "summary": "أكدت PingCAP مؤخرًا الوصول غير المصرح به إلى أنظمتها الداخلية وسرقة كود المصدر والبيانات المتعلقة بالعملاء. المهاجم، مجموعة الابتزاز السيبراني Fulcrum",
+     "source": "rss",
+     "source_label": "InfoQ",
+     "image": "https://res.infoq.com/news/2026/10/pingcap-cloud-data-breach/en/headerimage/generatedHeaderImage-1792787545089.jpg",
+     "section": "security",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-25T07:55:22.364770+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 0.875,
      "velocity": 0.0
     },
     {
@@ -1583,36 +1563,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
      "confidence": 1.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.infoq.com/news/2026/10/pingcap-cloud-data-breach/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-     "title": "خرق PingCAP يكشف سجلات العملاء ورمز المصدر",
-     "summary": "أكدت PingCAP مؤخرًا الوصول غير المصرح به إلى أنظمتها الداخلية وسرقة كود المصدر والبيانات المتعلقة بالعملاء. المهاجم، مجموعة الابتزاز السيبراني Fulcrum",
-     "source": "rss",
-     "source_label": "InfoQ",
-     "image": "https://res.infoq.com/news/2026/10/pingcap-cloud-data-breach/en/headerimage/generatedHeaderImage-1792787545089.jpg",
-     "section": "security",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-25T07:55:22.364770+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 0.75,
      "velocity": 0.0
     },
     {
@@ -1628,6 +1584,7 @@
      "first_seen": "2026-10-23T23:40:11.696957+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -1674,6 +1631,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -1682,24 +1640,18 @@
      "velocity": 0.0
     },
     {
-     "url": "https://www.bleepingcomputer.com/news/security/blackx-uefi-bootkit-exploits-baton-drop-flaw-to-bypass-secure-boot/",
-     "title": "مجموعة تمهيد BlackX UEFI تستغل عيب إسقاط باتون لتجاوز التمهيد الآمن",
-     "summary": "استغلت مجموعة تمهيد UEFI جديدة تسمى BlackX، تم نشرها في حملة تجسس في أوائل عام 2026، ثغرة Baton Drop القديمة لتجاوز Secure Boot وتحميل برنامج تشغيل ضار مصمم للتداخل مع الحلول الأمنية من Kaspersky وAvast. [...]",
+     "url": "https://thehackernews.com/2026/10/unpatched-tailscale-ssh-flaws-could-let.html",
+     "title": "يمكن أن تسمح عيوب Tailscale SSH غير المصححة للجهاز المخترق بالوصول إلى الجذر على خوادم أخرى",
+     "summary": "A single hacked device on a Tailscale network can be used to gain root access to other servers it can reach, according to a security researcher who published the findings this week. The attack requires two things:…",
      "source": "rss",
-     "source_label": "BleepingComputer",
+     "source_label": "The Hacker News",
      "image": "",
      "section": "security",
      "score": 50.0,
      "raw_score": 0,
-     "first_seen": "2026-10-24T17:43:03.861517+00:00",
+     "first_seen": "2026-10-25T20:25:16.980979+00:00",
      "translated": true,
      "spark": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       0,
       0,
       0,
@@ -1707,7 +1659,7 @@
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 1.0,
+     "confidence": 0.5,
      "velocity": 0.0
     }
    ]
@@ -1724,8 +1676,8 @@
      "source_label": "CNET",
      "image": "https://i.ytimg.com/vi/47PI0Eu2dzA/hqdefault.jpg",
      "section": "web",
-     "score": 66.5,
-     "raw_score": 125000,
+     "score": 63.0,
+     "raw_score": 126000,
      "first_seen": "2026-10-23T13:56:20.458164+00:00",
      "translated": true,
      "spark": [
@@ -1744,17 +1696,18 @@
       122000,
       123000,
       124000,
-      125000
+      125000,
+      126000
      ],
-     "change_pct": 1036.4,
+     "change_pct": 1045.5,
      "trajectory": "rising",
      "confidence": 1.0,
-     "velocity": 297.3779639969272
+     "velocity": 167.2925665012303
     },
     {
      "url": "https://thehackernews.com/2026/10/brotli-decoder-flaw-behind-nodejs-rce.html",
      "title": "يؤثر Brotli Decoder Flaw Behind Node.js RCE أيضًا على BUN و Python والبرامج الأخرى المستخدمة على نطاق واسع",
-     "summary": "A memory-corruption flaw in Google's Brotli decoder sits in many programs that unpack Brotli-compressed data, among them Bun, the Python Brotli and brotlicffi packages, and Envoy proxies set up to decompress Brotli.…",
+     "summary": "A memory-corruption flaw in Google's Brotli decoder sits in many programs that unpack Brotli-compressed data, among them Bun, Microsoft's .NET, the Python Brotli and brotlicffi packages, and Envoy proxies set up to…",
      "source": "rss",
      "source_label": "The Hacker News",
      "image": "",
@@ -1764,6 +1717,7 @@
      "first_seen": "2026-10-24T12:59:49.626320+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -1788,41 +1742,17 @@
    "name": "تطبيقات الجوال",
    "stories": [
     {
-     "url": "https://twitter.com/log4j/status/2113014142600953868?s=46",
-     "title": "غلاف الجذر على تلفزيون سامسونج",
-     "summary": "",
-     "source": "hackernews",
-     "source_label": "",
-     "image": "",
-     "section": "mobile",
-     "score": 100.0,
-     "raw_score": 775,
-     "first_seen": "2026-10-24T17:43:03.861517+00:00",
-     "translated": true,
-     "spark": [
-      433,
-      604,
-      674,
-      736,
-      775
-     ],
-     "change_pct": 79.0,
-     "trajectory": "rising",
-     "confidence": 0.625,
-     "velocity": 11.59774059588016
-    },
-    {
      "url": "https://www.youtube.com/watch?v=7xpgdj7Rbjk",
-     "title": "دعم قلم آيفون الثنائي من آبل - هل هو جيد ؟",
+     "title": "Apple Pencil على iPhone Duo: هل هو مفيد ؟",
      "summary": "",
      "source": "youtube",
      "source_label": "MacRumors",
      "image": "https://i.ytimg.com/vi/7xpgdj7Rbjk/hqdefault.jpg",
      "section": "mobile",
      "score": 56.0,
-     "raw_score": 83000,
+     "raw_score": 85000,
      "first_seen": "2026-10-23T18:47:56.648749+00:00",
-     "translated": true,
+     "translated": false,
      "spark": [
       2600,
       31000,
@@ -1838,12 +1768,38 @@
       78000,
       79000,
       82000,
-      83000
+      83000,
+      85000
      ],
-     "change_pct": 3092.3,
+     "change_pct": 3169.2,
      "trajectory": "rising",
      "confidence": 1.0,
-     "velocity": 297.3779639969272
+     "velocity": 334.5851330024606
+    },
+    {
+     "url": "https://www.androidauthority.com/tech-products-that-improved-my-life-3721701/",
+     "title": "المنتجات التقنية السبعة التي حسنت حياتي حقًا",
+     "summary": "من سماعات الرأس Sony الخاصة بي إلى Synology NAS، هذه هي المنتجات التقنية السبعة التي حسنت حياتي اليومية بشكل حقيقي.",
+     "source": "rss",
+     "source_label": "Android Authority",
+     "image": "",
+     "section": "mobile",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-25T13:27:11.934922+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 0.75,
+     "velocity": 0.0
     },
     {
      "url": "https://9to5mac.com/2026/10/24/indie-app-spotlight-flipcorder-lets-you-shoot-retro-footage-on-your-iphone-duo/",
@@ -1866,6 +1822,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -1874,9 +1831,9 @@
      "velocity": 0.0
     },
     {
-     "url": "https://www.androidauthority.com/one-ui-9-ai-vs-google-software-3725715/",
-     "title": "كان من الممكن أن تلحق واجهة One UI 9 بشركة Google، لكن سامسونج لا تزال تفتقد شيئًا واحدًا",
-     "summary": "تحتاج شركة Samsung إلى بذل المزيد من الجهد لجعل نقطة بيع One UI أكثر قوة.",
+     "url": "https://www.androidauthority.com/google-fitbit-edge-vs-fitbit-air-3727053/",
+     "title": "Fitbit Edge وFitbit Air: ما هي الميزات الصحية التي تحصل عليها بالفعل؟",
+     "summary": "كل هذه الحافة، ولكن الهواء يفوز؟",
      "source": "rss",
      "source_label": "Android Authority",
      "image": "",
@@ -1890,17 +1847,18 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.625,
+     "confidence": 0.75,
      "velocity": 0.0
     },
     {
-     "url": "https://www.androidauthority.com/google-tv-streamer-worth-it-3723333/",
-     "title": "يبلغ عمر Google TV Streamer الآن عامين: هل لا يزال يستحق الحصول عليه؟",
-     "summary": "لقد استغرق صندوق البث من Google عامين لإثبات حالته، ولكن هل لا يزال أفضل مشغل Android TV؟",
+     "url": "https://www.androidauthority.com/fitbit-edge-alternatives-3725640/",
+     "title": "5 أجهزة قابلة للارتداء يجب عليك شراؤها بدلاً من Fitbit Edge",
+     "summary": "تبدو The Edge رائعة، لكنها لا تخلو من المنافسة.",
      "source": "rss",
      "source_label": "Android Authority",
      "image": "",
@@ -1914,35 +1872,12 @@
       0,
       0,
       0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 0.625,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.androidauthority.com/best-portrait-camera-mode-3726046/",
-     "title": "ما هو الهاتف الذي يتمتع بأفضل وضع للكاميرا البورتريه؟ لقد اختبرت الثلاثة الكبار لمعرفة ذلك",
-     "summary": "دعنا نكتشف ما إذا كان هاتف Galaxy أو iPhone أو Pixel يتمتع بأفضل جودة وميزات للصورة الشخصية.",
-     "source": "rss",
-     "source_label": "Android Authority",
-     "image": "",
-     "section": "mobile",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-25T13:27:11.934922+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
       0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.625,
+     "confidence": 0.75,
      "velocity": 0.0
     },
     {
@@ -1956,29 +1891,6 @@
      "score": 50.0,
      "raw_score": 0,
      "first_seen": "2026-10-25T17:58:39.229185+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 0.5,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.androidauthority.com/tech-products-that-improved-my-life-3721701/",
-     "title": "المنتجات التقنية السبعة التي حسنت حياتي حقًا",
-     "summary": "من سماعات الرأس Sony الخاصة بي إلى Synology NAS، هذه هي المنتجات التقنية السبعة التي حسنت حياتي اليومية بشكل حقيقي.",
-     "source": "rss",
-     "source_label": "Android Authority",
-     "image": "",
-     "section": "mobile",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-25T13:27:11.934922+00:00",
      "translated": true,
      "spark": [
       0,
@@ -2004,34 +1916,32 @@
      "raw_score": 0,
      "first_seen": "2026-10-25T22:56:04.487981+00:00",
      "translated": true,
-     "spark": [],
-     "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.androidauthority.com/google-fitbit-edge-vs-fitbit-air-3727053/",
-     "title": "Fitbit Edge وFitbit Air: ما هي الميزات الصحية التي تحصل عليها بالفعل؟",
-     "summary": "كل هذه الحافة، ولكن الهواء يفوز؟",
-     "source": "rss",
-     "source_label": "Android Authority",
-     "image": "",
-     "section": "mobile",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-25T13:27:11.934922+00:00",
-     "translated": true,
      "spark": [
-      0,
-      0,
       0,
       0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.625,
+     "confidence": 0.375,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www.androidauthority.com/samsung-galaxy-buds-on-launch-3727745/",
+     "title": "سيتم إطلاق أول سماعات Galaxy Buds من سامسونج غدًا، وهناك أخبار جيدة للمشترين العالميين",
+     "summary": "إن سماعات Buds الجديدة من سامسونج كلها آذان صاغية، وقد يكون العالم هو التالي.",
+     "source": "rss",
+     "source_label": "Android Authority",
+     "image": "",
+     "section": "mobile",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-26T08:16:29.481047+00:00",
+     "translated": true,
+     "spark": [],
+     "change_pct": null,
+     "trajectory": "new",
+     "confidence": 0.0,
      "velocity": 0.0
     },
     {
@@ -2049,35 +1959,12 @@
      "spark": [
       0,
       0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 0.375,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.androidauthority.com/fitbit-edge-alternatives-3725640/",
-     "title": "5 أجهزة قابلة للارتداء يجب عليك شراؤها بدلاً من Fitbit Edge",
-     "summary": "تبدو The Edge رائعة، لكنها لا تخلو من المنافسة.",
-     "source": "rss",
-     "source_label": "Android Authority",
-     "image": "",
-     "section": "mobile",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-25T13:27:11.934922+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
       0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.625,
+     "confidence": 0.5,
      "velocity": 0.0
     }
    ]
@@ -2095,19 +1982,38 @@
      "image": "",
      "section": "hardware",
      "score": 95.8,
-     "raw_score": 88,
+     "raw_score": 103,
      "first_seen": "2026-10-25T17:58:39.229185+00:00",
      "translated": true,
      "spark": [
       47,
       66,
       76,
-      88
+      88,
+      103
      ],
-     "change_pct": 87.2,
+     "change_pct": 119.1,
      "trajectory": "stable",
-     "confidence": 0.5,
-     "velocity": 3.568535567963126
+     "confidence": 0.625,
+     "velocity": 2.509388497518455
+    },
+    {
+     "url": "https://github.com/notaroomba/keybytes",
+     "title": "إظهار HN: لوحة مفاتيح معيارية حقًا",
+     "summary": "",
+     "source": "hackernews",
+     "source_label": "",
+     "image": "",
+     "section": "hardware",
+     "score": 55.2,
+     "raw_score": 126,
+     "first_seen": "2026-10-26T08:16:29.481047+00:00",
+     "translated": true,
+     "spark": [],
+     "change_pct": null,
+     "trajectory": "new",
+     "confidence": 0.0,
+     "velocity": 0.0
     },
     {
      "url": "https://9to5mac.com/2026/10/25/macbook-pro-redesign-oled-touch-launching-this-week/",
@@ -2125,11 +2031,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.5,
+     "confidence": 0.625,
      "velocity": 0.0
     },
     {
@@ -2158,11 +2065,48 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
      "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://9to5mac.com/2026/10/25/macbook-pro-overhaul-cellular-support-touchscreen/",
+     "title": "هل سيوفر جهاز MacBook Pro الذي تم إصلاحه من Apple أخيرًا دعمًا خلويًا لشبكة 5G؟",
+     "summary": "هذا الأسبوع، ستقوم Apple بإصلاح MacBook Pro لـ",
+     "source": "rss",
+     "source_label": "9to5Mac",
+     "image": "https://9to5mac.com/wp-content/uploads/sites/6/2025/12/touchscreen-cellular-mac.jpg?quality=82&strip=all&w=1600",
+     "section": "hardware",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-26T08:16:29.481047+00:00",
+     "translated": true,
+     "spark": [],
+     "change_pct": null,
+     "trajectory": "new",
+     "confidence": 0.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www.androidauthority.com/samsung-galaxy-s27-exynos-snapdragon-benchmark-comparison-leak-3727752/",
+     "title": "يقال إن شريحة Exynos الخاصة بهاتف Galaxy S27 تتفوق على Snapdragon في الاختبارات، ولكن لدينا العديد من الأسئلة",
+     "summary": "ماذا عن الأداء أحادي النواة واختبارات ضغط وحدة معالجة الرسومات؟ ماذا عن عمر البطارية؟ خذوا هذا التقرير ببعض الملح.",
+     "source": "rss",
+     "source_label": "Android Authority",
+     "image": "",
+     "section": "hardware",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-26T08:16:29.481047+00:00",
+     "translated": true,
+     "spark": [],
+     "change_pct": null,
+     "trajectory": "new",
+     "confidence": 0.0,
      "velocity": 0.0
     }
    ]
@@ -2172,6 +2116,24 @@
    "name": "السحابة والبنية التحتية",
    "stories": [
     {
+     "url": "https://dev.to/maame-codes/i-fixed-the-bug-then-my-pipeline-refused-to-run-4c7i",
+     "title": "لقد أصلحت الخلل. ثم رفض خط الأنابيب الخاص بي العمل.",
+     "summary": "كل مهندس يعرف هذا الشعور. لقد أصلحت أخيرًا الخلل الذي كان يعوق تذكرتك، ثم دفعت...",
+     "source": "devto",
+     "source_label": "",
+     "image": "",
+     "section": "devops",
+     "score": 100.0,
+     "raw_score": 106,
+     "first_seen": "2026-10-26T08:16:29.481047+00:00",
+     "translated": true,
+     "spark": [],
+     "change_pct": null,
+     "trajectory": "new",
+     "confidence": 0.0,
+     "velocity": 0.0
+    },
+    {
      "url": "https://github.com/coollabsio/coolify",
      "title": "coollabsio/coolify",
      "summary": "بديل PaaS مفتوح المصدر وقابل للاستضافة الذاتية لـ Vercel وHeroku وNetlify والذي يتيح لك بسهولة نشر المواقع الثابتة وقواعد البيانات والتطبيقات الكاملة وأكثر من 360 خدمة بنقرة واحدة على خوادمك الخاصة.",
@@ -2180,7 +2142,7 @@
      "image": "https://opengraph.githubassets.com/1/coollabsio/coolify",
      "section": "devops",
      "score": 68.8,
-     "raw_score": 64461,
+     "raw_score": 64732,
      "first_seen": "2026-10-25T13:27:11.934922+00:00",
      "translated": false,
      "spark": [
@@ -2188,46 +2150,13 @@
       64094,
       64202,
       64317,
-      64461
+      64461,
+      64732
      ],
-     "change_pct": 0.9,
+     "change_pct": 1.3,
      "trajectory": "rising",
-     "confidence": 0.625,
-     "velocity": 42.82242681555751
-    },
-    {
-     "url": "https://www.infoq.com/news/2026/10/csiro-serverless-genomic-variant/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-     "title": "يستخدم CSIRO بنية بدون خادم للاستعلام عن 100 ضعف من المتغيرات الجينية على AWS",
-     "summary": "قامت CSIRO بتطوير Serverless Beacon، وهي بنية بدون خادم للاستعلام عن المتغيرات الجينومية دون نسخ ملفات VCF إلى قاعدة بيانات مركزية. يجمع النظام بين Amazon S3 وLambda وAthena وDynamoDB، باستخدام البيانات الوصفية",
-     "source": "rss",
-     "source_label": "InfoQ",
-     "image": "https://www.infoq.com/styles/static/images/logo/logo_bigger.jpg",
-     "section": "devops",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-23T18:47:56.648749+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 1.0,
-     "velocity": 0.0
+     "confidence": 0.75,
+     "velocity": 45.33628552183342
     }
    ]
   },
@@ -2243,8 +2172,8 @@
      "source_label": "",
      "image": "",
      "section": "data",
-     "score": 83.3,
-     "raw_score": 44,
+     "score": 84.6,
+     "raw_score": 47,
      "first_seen": "2026-10-24T19:58:16.310047+00:00",
      "translated": true,
      "spark": [
@@ -2256,12 +2185,13 @@
       42,
       43,
       43,
-      44
+      44,
+      47
      ],
-     "change_pct": 158.8,
+     "change_pct": 176.5,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 0.2973779639969272
+     "velocity": 0.501877699503691
     },
     {
      "url": "https://blog.cloudflare.com/post-quantum-geo-key-manager/",
@@ -2276,6 +2206,7 @@
      "first_seen": "2026-10-23T18:47:56.648749+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -2323,6 +2254,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -2337,39 +2269,6 @@
    "name": "لغات البرمجة",
    "stories": [
     {
-     "url": "https://blog.habets.se/2026/10/Attention-people-who-think-UB-is-fine.html",
-     "title": "انتبه إلى الأشخاص الذين يعتقدون أن UB على ما يرام",
-     "summary": "",
-     "source": "lobsters",
-     "source_label": "",
-     "image": "",
-     "section": "lang",
-     "score": 91.7,
-     "raw_score": 77,
-     "first_seen": "2026-10-23T23:40:11.696957+00:00",
-     "translated": true,
-     "spark": [
-      11,
-      16,
-      33,
-      48,
-      63,
-      65,
-      66,
-      67,
-      71,
-      74,
-      75,
-      76,
-      76,
-      77
-     ],
-     "change_pct": 600.0,
-     "trajectory": "stable",
-     "confidence": 1.0,
-     "velocity": 0.2973779639969272
-    },
-    {
      "url": "https://astral.sh/blog/uv-ty-integration",
      "title": "الجمع بين الأشعة فوق البنفسجية والأشعة فوق البنفسجية",
      "summary": "",
@@ -2377,7 +2276,7 @@
      "source_label": "",
      "image": "",
      "section": "lang",
-     "score": 83.3,
+     "score": 79.2,
      "raw_score": 54,
      "first_seen": "2026-10-24T02:30:31.010599+00:00",
      "translated": true,
@@ -2394,12 +2293,13 @@
       47,
       49,
       52,
+      54,
       54
      ],
      "change_pct": 92.9,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 0.5947559279938543
+     "velocity": 0.0
     },
     {
      "url": "https://www.linkedin.com/posts/robertseacord_balloting-has-completed-for-c26-unfortunately-activity-7519795140887035918-5PWL",
@@ -2409,7 +2309,7 @@
      "source_label": "",
      "image": "",
      "section": "lang",
-     "score": 77.1,
+     "score": 75.0,
      "raw_score": 51,
      "first_seen": "2026-10-24T19:58:16.310047+00:00",
      "translated": true,
@@ -2422,12 +2322,37 @@
       45,
       47,
       48,
+      51,
       51
      ],
      "change_pct": 1600.0,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 0.8921338919907815
+     "velocity": 0.0
+    },
+    {
+     "url": "https://ziglang.org/devlog/2026/#2026-10-24",
+     "title": "أسبقية الطلب الجزئي",
+     "summary": "",
+     "source": "lobsters",
+     "source_label": "",
+     "image": "",
+     "section": "lang",
+     "score": 70.8,
+     "raw_score": 45,
+     "first_seen": "2026-10-25T17:58:39.229185+00:00",
+     "translated": true,
+     "spark": [
+      6,
+      18,
+      27,
+      34,
+      45
+     ],
+     "change_pct": 650.0,
+     "trajectory": "stable",
+     "confidence": 0.625,
+     "velocity": 1.8402182315135336
     },
     {
      "url": "https://github.com/pollen-robotics/microduck",
@@ -2438,7 +2363,7 @@
      "image": "https://opengraph.githubassets.com/1/pollen-robotics/microduck",
      "section": "lang",
      "score": 68.8,
-     "raw_score": 11715,
+     "raw_score": 11980,
      "first_seen": "2026-10-24T12:59:49.626320+00:00",
      "translated": false,
      "spark": [
@@ -2452,30 +2377,13 @@
       11490,
       11545,
       11594,
-      11715
+      11715,
+      11980
      ],
-     "change_pct": 10.0,
+     "change_pct": 12.5,
      "trajectory": "rising",
      "confidence": 1.0,
-     "velocity": 35.98273364362819
-    },
-    {
-     "url": "https://www.disneyanimation.com/process/",
-     "title": "ما الذي يدخل في صناعة فيلم الرسوم المتحركة؟",
-     "summary": "",
-     "source": "hackernews",
-     "source_label": "",
-     "image": "",
-     "section": "lang",
-     "score": 65.5,
-     "raw_score": 96,
-     "first_seen": "2026-10-25T22:56:04.487981+00:00",
-     "translated": true,
-     "spark": [],
-     "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
-     "velocity": 0.0
+     "velocity": 44.332530122826036
     },
     {
      "url": "https://github.com/wild-linker/wild/releases/tag/0.11.0",
@@ -2500,35 +2408,35 @@
       36,
       36,
       36,
+      37,
       37
      ],
      "change_pct": 640.0,
      "trajectory": "stable",
      "confidence": 1.0,
-     "velocity": 0.2973779639969272
+     "velocity": 0.0
     },
     {
-     "url": "https://ziglang.org/devlog/2026/#2026-10-24",
-     "title": "أسبقية الطلب الجزئي",
+     "url": "https://www.disneyanimation.com/process/",
+     "title": "ما الذي يدخل في صناعة فيلم الرسوم المتحركة؟",
      "summary": "",
-     "source": "lobsters",
+     "source": "hackernews",
      "source_label": "",
      "image": "",
      "section": "lang",
-     "score": 58.3,
-     "raw_score": 34,
-     "first_seen": "2026-10-25T17:58:39.229185+00:00",
+     "score": 58.6,
+     "raw_score": 136,
+     "first_seen": "2026-10-25T22:56:04.487981+00:00",
      "translated": true,
      "spark": [
-      6,
-      18,
-      27,
-      34
+      0,
+      0,
+      136
      ],
-     "change_pct": 466.7,
-     "trajectory": "stable",
-     "confidence": 0.5,
-     "velocity": 2.0816457479784902
+     "change_pct": null,
+     "trajectory": "rising",
+     "confidence": 0.375,
+     "velocity": 22.751789044167325
     },
     {
      "url": "https://www.infoq.com/news/2026/10/cloudflare-hashing-optimization/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
@@ -2543,6 +2451,7 @@
      "first_seen": "2026-10-24T12:59:49.626320+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -2575,11 +2484,12 @@
      "spark": [
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.375,
+     "confidence": 0.5,
      "velocity": 0.0
     }
    ]
@@ -2596,7 +2506,7 @@
      "source_label": "",
      "image": "",
      "section": "careers",
-     "score": 75.0,
+     "score": 76.9,
      "raw_score": 42,
      "first_seen": "2026-10-23T13:56:20.458164+00:00",
      "translated": true,
@@ -2616,11 +2526,36 @@
       42,
       42,
       42,
+      42,
       42
      ],
      "change_pct": 20.0,
      "trajectory": "stable",
      "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://dev.to/effessdev/im-a-first-year-ece-student-trying-to-figure-out-the-prestige-path-vs-just-building-stuff-26f5",
+     "title": "أنا طالب في السنة الأولى من التعليم في مرحلة الطفولة المبكرة أحاول معرفة \"مسار الهيبة\" مقابل مجرد بناء الأشياء",
+     "summary": "حسنًا، إليك وضعي. 👇 أنا في السنة الأولى في هندسة الإلكترونيات والاتصالات (ECE)...",
+     "source": "devto",
+     "source_label": "",
+     "image": "",
+     "section": "careers",
+     "score": 65.4,
+     "raw_score": 41,
+     "first_seen": "2026-10-23T18:47:56.648749+00:00",
+     "translated": true,
+     "spark": [
+      41,
+      41,
+      41,
+      41,
+      41
+     ],
+     "change_pct": 0.0,
+     "trajectory": "stable",
+     "confidence": 0.625,
      "velocity": 0.0
     }
    ]
@@ -2629,24 +2564,6 @@
    "slug": "misc",
    "name": "منوعات تقنية",
    "stories": [
-    {
-     "url": "https://www.reuters.com/live/brazil-election-live-lula-bolsonaro-face-off-presidential-runoff-2026-10-25/",
-     "title": "لولا يفوز بالانتخابات بعد فرز الأصوات النهائية",
-     "summary": "Article URL: https://www.reuters.com/live/brazil-election-live-lula-bolsonaro-face-off-presidential-runoff-2026-10-25/ Comments URL:",
-     "source": "rss",
-     "source_label": "Hacker News Front Page",
-     "image": "",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-26T02:17:50.294180+00:00",
-     "translated": true,
-     "spark": [],
-     "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
-     "velocity": 0.0
-    },
     {
      "url": "https://arstechnica.com/science/2026/10/crows-can-evaluate-visual-info-twice-as-fast-as-mammals/",
      "title": "يمكن للغربان تقييم المعلومات المرئية أسرع بمرتين من الثدييات",
@@ -2660,6 +2577,7 @@
      "first_seen": "2026-10-23T18:47:56.648749+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -2709,6 +2627,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -2729,6 +2648,7 @@
      "first_seen": "2026-10-23T18:47:56.648749+00:00",
      "translated": true,
      "spark": [
+      0,
       0,
       0,
       0,
@@ -2770,6 +2690,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -2795,6 +2716,35 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://techcrunch.com/2026/10/24/starlink-seems-to-be-working-normally-again-in-ukraine/",
+     "title": "يبدو أن ستارلينك تعمل بشكل طبيعي مرة أخرى في أوكرانيا",
+     "summary": "ورد أن إيلون ماسك أمر سبيس إكس بخنق وصول ستارلينك الأوكراني.",
+     "source": "rss",
+     "source_label": "TechCrunch",
+     "image": "",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-24T22:47:21.550333+00:00",
+     "translated": true,
+     "spark": [
       0,
       0,
       0,
@@ -2838,6 +2788,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -2846,18 +2797,25 @@
      "velocity": 0.0
     },
     {
-     "url": "https://techcrunch.com/2026/10/24/starlink-seems-to-be-working-normally-again-in-ukraine/",
-     "title": "يبدو أن ستارلينك تعمل بشكل طبيعي مرة أخرى في أوكرانيا",
-     "summary": "ورد أن إيلون ماسك أمر سبيس إكس بخنق وصول ستارلينك الأوكراني.",
+     "url": "https://arstechnica.com/space/2026/10/senior-commander-says-space-force-needs-new-spaceport-by-2030/",
+     "title": "داخل البنتاغون، يتم الضغط للعثور على منزل لميناء فضائي جديد",
+     "summary": "قوة الفضاء تنظر في الخيارات: العامة والخاصة، والمنشآت الاتحادية، وأراضي الدولة.",
      "source": "rss",
-     "source_label": "TechCrunch",
+     "source_label": "Ars Technica",
      "image": "",
      "section": "misc",
      "score": 50.0,
      "raw_score": 0,
-     "first_seen": "2026-10-24T22:47:21.550333+00:00",
+     "first_seen": "2026-10-23T23:40:11.696957+00:00",
      "translated": true,
      "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -2888,44 +2846,12 @@
       0,
       0,
       0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 0.5,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://arstechnica.com/space/2026/10/senior-commander-says-space-force-needs-new-spaceport-by-2030/",
-     "title": "داخل البنتاغون، يتم الضغط للعثور على منزل لميناء فضائي جديد",
-     "summary": "قوة الفضاء تنظر في الخيارات: العامة والخاصة، والمنشآت الاتحادية، وأراضي الدولة.",
-     "source": "rss",
-     "source_label": "Ars Technica",
-     "image": "",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-10-23T23:40:11.696957+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 1.0,
+     "confidence": 0.625,
      "velocity": 0.0
     },
     {
@@ -2939,6 +2865,30 @@
      "score": 50.0,
      "raw_score": 0,
      "first_seen": "2026-10-25T17:58:39.229185+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 0.625,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://thehackernews.com/2026/10/php2shell-exploitation-hits-government.html",
+     "title": "تستمر محاولات استغلال PHP2Shell وسط نشاط المسح العالمي المشتبه به في كوريا الشمالية",
+     "summary": "In an update, Palo Alto Networks Unit 42 said it's retracting its earlier assessment that the post-compromise activity targeting the European government agency involved the exploitation of the PHP2Shell flaws. \"What…",
+     "source": "rss",
+     "source_label": "The Hacker News",
+     "image": "",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-25T20:25:16.980979+00:00",
      "translated": true,
      "spark": [
       0,
@@ -2977,6 +2927,7 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
@@ -2999,11 +2950,66 @@
      "spark": [
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.375,
+     "confidence": 0.5,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www.infoq.com/news/2026/10/php-critical-rce-patches/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+     "title": "تقوم PHP بتصحيح اثنين من عيوب RCE الخطيرة التي كانت تحت الهجوم بالفعل",
+     "summary": "أصدرت PHP الإصدارات 8.5.12 و8.4.27 و8.3.36 و8.2.35 لإصلاح اثنين من الأخطاء المهمة الثغرات الأمنية التي تسمح بتنفيذ تعليمات برمجية عن بعد غير مصادق عليها. سجلت أمازون محاولة استغلال",
+     "source": "rss",
+     "source_label": "InfoQ",
+     "image": "https://res.infoq.com/news/2026/10/php-critical-rce-patches/en/headerimage/generatedHeaderImage-1792866020447.jpg",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-25T20:25:16.980979+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 0.5,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://arstechnica.com/science/2026/10/ice-sheet-expansion-may-have-started-2000-years-go-but-we-canceled-that/",
+     "title": "ربما بدأ توسع الغطاء الجليدي قبل 2000 عام، لكننا ألغينا ذلك",
+     "summary": "بدأت بقايا الصفيحة الجليدية لورنتيد الصغيرة تصبح أقل صغرًا إلى حد ما.",
+     "source": "rss",
+     "source_label": "Ars Technica",
+     "image": "",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-10-24T12:59:49.626320+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
      "velocity": 0.0
     }
    ]
@@ -3016,7 +3022,7 @@
    "channel": "Asianometry",
    "image": "https://i.ytimg.com/vi/ksx5g5WvAIw/hqdefault.jpg",
    "published": "2026-10-25T23:00:00+00:00",
-   "views": 14000,
+   "views": 50000,
    "duration": 2555
   },
   {
@@ -3025,7 +3031,7 @@
    "channel": "CNET",
    "image": "https://i.ytimg.com/vi/lwRdAHKC0co/hqdefault.jpg",
    "published": "2026-10-25T12:00:00+00:00",
-   "views": 11000,
+   "views": 12000,
    "duration": 185
   },
   {
@@ -3034,7 +3040,7 @@
    "channel": "IBM Technology",
    "image": "https://i.ytimg.com/vi/UgEA5ictENM/hqdefault.jpg",
    "published": "2026-10-25T11:00:00+00:00",
-   "views": 14000,
+   "views": 16000,
    "duration": 259
   },
   {
@@ -3043,7 +3049,7 @@
    "channel": "CNET",
    "image": "https://i.ytimg.com/vi/eOfp4mZfjKI/hqdefault.jpg",
    "published": "2026-10-25T00:00:00+00:00",
-   "views": 45000,
+   "views": 47000,
    "duration": 270
   },
   {
@@ -3052,7 +3058,7 @@
    "channel": "CNET",
    "image": "https://i.ytimg.com/vi/RUrxnoci_R0/hqdefault.jpg",
    "published": "2026-10-24T00:00:00+00:00",
-   "views": 64000,
+   "views": 65000,
    "duration": 183
   },
   {
@@ -3061,7 +3067,7 @@
    "channel": "CNET",
    "image": "https://i.ytimg.com/vi/47PI0Eu2dzA/hqdefault.jpg",
    "published": "2026-10-24T00:00:00+00:00",
-   "views": 125000,
+   "views": 126000,
    "duration": 362
   },
   {
@@ -3070,34 +3076,34 @@
    "channel": "TechCrunch",
    "image": "https://i.ytimg.com/vi/BEBPN0zFTCE/hqdefault.jpg",
    "published": "2026-10-24T00:00:00+00:00",
-   "views": 1700,
+   "views": 1800,
    "duration": 2145
   },
   {
    "url": "https://www.youtube.com/watch?v=jWQ2gE5k_xI",
-   "title": "هذا هو هاتفي المفضل الجديد!",
+   "title": "OPPO Find X10 Pro Max review: لا يهزم!",
    "channel": "Android Authority",
    "image": "https://i.ytimg.com/vi/jWQ2gE5k_xI/hqdefault.jpg",
    "published": "2026-10-24T00:00:00+00:00",
-   "views": 72000,
+   "views": 73000,
    "duration": 555
   },
   {
    "url": "https://www.youtube.com/watch?v=7xpgdj7Rbjk",
-   "title": "دعم قلم آيفون الثنائي من آبل - هل هو جيد ؟",
+   "title": "Apple Pencil على iPhone Duo: هل هو مفيد ؟",
    "channel": "MacRumors",
    "image": "https://i.ytimg.com/vi/7xpgdj7Rbjk/hqdefault.jpg",
    "published": "2026-10-24T00:00:00+00:00",
-   "views": 83000,
+   "views": 85000,
    "duration": 258
   },
   {
    "url": "https://www.youtube.com/watch?v=TVRCcMlvR10",
-   "title": "أخبار الذكاء الاصطناعي: وكلاء الذكاء الاصطناعي يخترقون كل شيء",
+   "title": "أخبار الذكاء الاصطناعي: 24 شيئًا تحتاج إلى معرفته هذا الأسبوع",
    "channel": "Matt Wolfe",
    "image": "https://i.ytimg.com/vi/TVRCcMlvR10/hqdefault.jpg",
    "published": "2026-10-24T00:00:00+00:00",
-   "views": 124000,
+   "views": 128000,
    "duration": 1618
   },
   {
