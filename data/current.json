@@ -1,34 +1,33 @@
 {
- "number": 51,
- "date": "2026-11-28",
- "built_at": "2026-11-28T19:18:41.886749+00:00",
+ "number": 52,
+ "date": "2026-11-29",
+ "built_at": "2026-11-29T01:45:35.087259+00:00",
  "breaking": null,
  "lead": {
-  "url": "https://dev.to/hemapriya_kanagala/i-built-my-first-multi-agent-system-on-aws-and-it-was-easier-than-i-expected-58c2",
-  "title": "لقد أنشأت أول نظام متعدد الوكلاء على AWS، وكان الأمر أسهل مما توقعت",
-  "summary": "TL;DR لقد أكملت مؤخرًا المشروع النهائي لمهندس وكيل AWS المستقبلي لـ Udacity Nanodegree...",
+  "url": "https://dev.to/thethirdcup/i-built-ai-test-automation-today-i-went-back-to-manual-testing-mlh",
+  "title": "لقد قمت ببناء أتمتة اختبار بالذكاء الاصطناعي. اليوم، عدت إلى الاختبار اليدوي.",
+  "summary": "اليوم، اختبرتُ مشروعًا يدويًا. لا يبدو الأمر وكأنه شيء مميز. بعد كل شيء، لقد كنت...",
   "source": "devto",
   "source_label": "",
   "image": "",
   "section": "ai",
   "score": 100.0,
-  "raw_score": 112,
-  "first_seen": "2026-11-26T01:19:24.278875+00:00",
+  "raw_score": 105,
+  "first_seen": "2026-11-26T20:42:10.728618+00:00",
   "translated": true,
   "spark": [
-   81,
-   99,
-   101,
+   77,
+   83,
+   98,
+   100,
    102,
-   107,
-   108,
-   110,
-   112
+   104,
+   105
   ],
-  "change_pct": 38.3,
+  "change_pct": 36.4,
   "trajectory": "stable",
-  "confidence": 1.0,
-  "velocity": 0.24402301857651593
+  "confidence": 0.875,
+  "velocity": 0.15508417283731118
  },
  "seconds": [
   {
@@ -40,7 +39,7 @@
    "image": "",
    "section": "hardware",
    "score": 95.8,
-   "raw_score": 67,
+   "raw_score": 74,
    "first_seen": "2026-11-27T03:22:59.487778+00:00",
    "translated": true,
    "spark": [
@@ -48,12 +47,13 @@
     476,
     34,
     59,
-    67
+    67,
+    74
    ],
    "change_pct": null,
    "trajectory": "stable",
-   "confidence": 0.625,
-   "velocity": 0.9760920743060637
+   "confidence": 0.75,
+   "velocity": 1.0855892098611784
   },
   {
    "url": "https://cetra3.github.io/blog/state-of-allocators-2026-finally-stabilised/",
@@ -64,18 +64,19 @@
    "image": "",
    "section": "lang",
    "score": 91.7,
-   "raw_score": 60,
+   "raw_score": 62,
    "first_seen": "2026-11-28T00:50:20.537503+00:00",
    "translated": true,
    "spark": [
     38,
     50,
-    60
+    60,
+    62
    ],
-   "change_pct": 57.9,
+   "change_pct": 63.2,
    "trajectory": "stable",
-   "confidence": 0.375,
-   "velocity": 1.2201150928825797
+   "confidence": 0.5,
+   "velocity": 0.31016834567462237
   },
   {
    "url": "https://pub.roddie.digital/3n3aavxi6hc2g",
@@ -85,33 +86,34 @@
    "source_label": "",
    "image": "",
    "section": "web",
-   "score": 83.3,
-   "raw_score": 51,
+   "score": 87.5,
+   "raw_score": 57,
    "first_seen": "2026-11-28T00:50:20.537503+00:00",
    "translated": true,
    "spark": [
     30,
     43,
-    51
+    51,
+    57
    ],
-   "change_pct": 70.0,
+   "change_pct": 90.0,
    "trajectory": "stable",
-   "confidence": 0.375,
-   "velocity": 0.9760920743060637
+   "confidence": 0.5,
+   "velocity": 0.9305050370238671
   }
  ],
  "latest": [
   {
-   "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-   "title": "تخريب Claude Code: القياس المرجعي الأولي",
+   "url": "https://github.com/RiccardoSottini/AffrescoUI",
+   "title": "لماذا التوقف عند إيماكس؟ تقوم أنت أو الذكاء الاصطناعي بإعادة برمجة التطبيقات الأصلية في Clojure أثناء تشغيلها",
    "summary": "",
    "source": "hackernews",
    "source_label": "",
    "image": "",
    "section": "ai",
-   "score": 93.1,
-   "raw_score": 683,
-   "first_seen": "2026-11-28T19:18:41.886749+00:00",
+   "score": 59.3,
+   "raw_score": 103,
+   "first_seen": "2026-11-29T01:45:35.087259+00:00",
    "translated": true,
    "spark": [],
    "change_pct": null,
@@ -120,70 +122,70 @@
    "velocity": 0.0
   },
   {
-   "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
-   "title": "إن الإضعاف الصامت لقدرات النموذج هو تخريب",
+   "url": "https://www.theverge.com/gadgets/1042303/birdbuddy-nook-home-smart-bird-feeders-black-friday-2026-deal-sale",
+   "title": "لا تزال أحدث مغذيات Birdbuddy الذكية بأسعار الجمعة السوداء المنخفضة",
    "summary": "",
-   "source": "hackernews",
-   "source_label": "",
-   "image": "",
-   "section": "ai",
-   "score": 69.0,
-   "raw_score": 267,
-   "first_seen": "2026-11-28T19:18:41.886749+00:00",
-   "translated": true,
-   "spark": [],
-   "change_pct": null,
-   "trajectory": "new",
-   "confidence": 0.0,
-   "velocity": 0.0
-  },
-  {
-   "url": "https://cs.stanford.edu/~knuth/moratorium.html",
-   "title": "دونالد كنوث يعلّق مكافآت الأخطاء بسبب تدفق التقارير التي تولدها الذكاء الاصطناعي",
-   "summary": "",
-   "source": "hackernews",
-   "source_label": "",
-   "image": "",
-   "section": "ai",
-   "score": 62.1,
-   "raw_score": 193,
-   "first_seen": "2026-11-28T19:18:41.886749+00:00",
-   "translated": true,
-   "spark": [],
-   "change_pct": null,
-   "trajectory": "new",
-   "confidence": 0.0,
-   "velocity": 0.0
-  },
-  {
-   "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
-   "title": "وصل عدد ضحايا نماذج GGUF LLM التي تحتوي على برامج ضارة مخفية على Hugging Face إلى 2400 ضحية",
-   "summary": "",
-   "source": "hackernews",
-   "source_label": "",
-   "image": "",
-   "section": "ai",
-   "score": 55.2,
-   "raw_score": 176,
-   "first_seen": "2026-11-28T19:18:41.886749+00:00",
-   "translated": true,
-   "spark": [],
-   "change_pct": null,
-   "trajectory": "new",
-   "confidence": 0.0,
-   "velocity": 0.0
-  },
-  {
-   "url": "https://www.androidauthority.com/tcl-55-inch-qm7l-deal-3740955/",
-   "title": "تلفزيون TCL مقاس 55 بوصة بتقنية Mini-LED ينخفض إلى أدنى سعر له على الإطلاق وهو 697.99 دولارًا",
-   "summary": "وفّر 502 دولار على تلفزيون TCL مقاس 55 بوصة بتقنية SQD-Mini LED مع معدل تحديث 144 هرتز للألعاب وتقنية Dolby Vision IQ ونظام Google TV.",
    "source": "rss",
-   "source_label": "Android Authority",
+   "source_label": "The Verge",
    "image": "",
+   "section": "misc",
+   "score": 50.0,
+   "raw_score": 0,
+   "first_seen": "2026-11-29T01:45:35.087259+00:00",
+   "translated": true,
+   "spark": [],
+   "change_pct": null,
+   "trajectory": "new",
+   "confidence": 0.0,
+   "velocity": 0.0
+  },
+  {
+   "url": "https://www.theverge.com/entertainment/1045450/people-are-pissed-about-shrek-5s-new-look",
+   "title": "الناس غاضبون من المظهر الجديد لـ Shrek 5",
+   "summary": "",
+   "source": "rss",
+   "source_label": "The Verge",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Swiz1XyfhcI-HD.jpg?quality=90&strip=all&crop=0,0,100,100",
+   "section": "misc",
+   "score": 50.0,
+   "raw_score": 0,
+   "first_seen": "2026-11-29T01:45:35.087259+00:00",
+   "translated": true,
+   "spark": [],
+   "change_pct": null,
+   "trajectory": "new",
+   "confidence": 0.0,
+   "velocity": 0.0
+  },
+  {
+   "url": "https://9to5mac.com/2026/11/28/iphone-duo-vs-samsung-z-fold-8-comparison-which-is-better/",
+   "title": "iPhone Duo وSamsung Galaxy Z Fold 8: إليك ما يفعله كل هاتف بشكل أفضل",
+   "summary": "لقد كنت مستخدم محب",
+   "source": "rss",
+   "source_label": "9to5Mac",
+   "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/11/DSC04408-2-2048x1024.jpg.jpeg?quality=82&strip=all&w=1600",
    "section": "mobile",
    "score": 50.0,
    "raw_score": 0,
-   "first_seen": "2026-11-28T19:18:41.886749+00:00",
+   "first_seen": "2026-11-29T01:45:35.087259+00:00",
+   "translated": false,
+   "spark": [],
+   "change_pct": null,
+   "trajectory": "new",
+   "confidence": 0.0,
+   "velocity": 0.0
+  },
+  {
+   "url": "https://www.theverge.com/gadgets/1045324/tech-girlies-press-on-nail-sets-accessories-black-friday",
+   "title": "دليل الجمعة السوداء للفتيات التقنيات للحصول على أظافر رائعة",
+   "summary": "",
+   "source": "rss",
+   "source_label": "The Verge",
+   "image": "",
+   "section": "hardware",
+   "score": 50.0,
+   "raw_score": 0,
+   "first_seen": "2026-11-29T01:45:35.087259+00:00",
    "translated": true,
    "spark": [],
    "change_pct": null,
@@ -194,6 +196,28 @@
  ],
  "radar": [
   {
+   "url": "https://www.madrigalgames.com/blog/so-i-rewrote-my-game-in-c3/",
+   "title": "لذا، قمت بإعادة كتابة لعبتي في C3",
+   "summary": "",
+   "source": "lobsters",
+   "source_label": "",
+   "image": "",
+   "section": "lang",
+   "score": 66.7,
+   "raw_score": 33,
+   "first_seen": "2026-11-28T11:06:56.473522+00:00",
+   "translated": true,
+   "spark": [
+    6,
+    26,
+    33
+   ],
+   "change_pct": 450.0,
+   "trajectory": "stable",
+   "confidence": 0.375,
+   "velocity": 1.0855892098611784
+  },
+  {
    "url": "https://datastar-instant-intent.ndyg.cross.stream/corrosive/",
    "title": "لماذا تعتبر التحديثات المتفائلة مدمرة؟",
    "summary": "",
@@ -202,18 +226,19 @@
    "image": "",
    "section": "web",
    "score": 79.2,
-   "raw_score": 42,
+   "raw_score": 49,
    "first_seen": "2026-11-28T00:50:20.537503+00:00",
    "translated": true,
    "spark": [
     12,
     30,
-    42
+    42,
+    49
    ],
-   "change_pct": 250.0,
+   "change_pct": 308.3,
    "trajectory": "stable",
-   "confidence": 0.375,
-   "velocity": 1.4641381114590954
+   "confidence": 0.5,
+   "velocity": 1.0855892098611784
   },
   {
    "url": "https://dev.to/gramli/nostalgia-and-the-ai-productivity-paradox-4f33",
@@ -223,8 +248,8 @@
    "source_label": "",
    "image": "",
    "section": "ai",
-   "score": 85.7,
-   "raw_score": 99,
+   "score": 90.0,
+   "raw_score": 101,
    "first_seen": "2026-11-26T11:41:54.701920+00:00",
    "translated": true,
    "spark": [
@@ -234,12 +259,13 @@
     75,
     81,
     91,
-    99
+    99,
+    101
    ],
-   "change_pct": 200.0,
+   "change_pct": 206.1,
    "trajectory": "stable",
-   "confidence": 0.875,
-   "velocity": 0.9760920743060637
+   "confidence": 1.0,
+   "velocity": 0.31016834567462237
   },
   {
    "url": "https://www.youtube.com/watch?v=_iTbNy5aOR0",
@@ -250,7 +276,7 @@
    "image": "https://i.ytimg.com/vi/_iTbNy5aOR0/hqdefault.jpg",
    "section": "ai",
    "score": 56.0,
-   "raw_score": 62000,
+   "raw_score": 63000,
    "first_seen": "2026-11-26T20:42:10.728618+00:00",
    "translated": true,
    "spark": [
@@ -259,62 +285,36 @@
     50000,
     57000,
     60000,
-    62000
+    62000,
+    63000
    ],
-   "change_pct": 148.0,
+   "change_pct": 152.0,
    "trajectory": "rising",
-   "confidence": 0.75,
-   "velocity": 244.0230185765159
+   "confidence": 0.875,
+   "velocity": 155.0841728373112
   },
   {
-   "url": "https://roboticoverlords.org/tinyhat",
-   "title": "Tiny Hat: توزيعة Linux جديدة مخصصة لتطوير الألعاب القديمة",
-   "summary": "يستخدم Tiny Hat حوالي 100 ميجابايت فقط من ذاكرة الوصول العشوائي (RAM) بعد التشغيل، ويمكن تشغيله من شريحة ذاكرة أكبر من = 1 جيجابايت. إنه يأتي مع عدد قليل من الألعاب الصغيرة، وطريقة سهلة لتثبيت وتشغيل المزيد من الألعاب…",
+   "url": "https://system76.com/blog/post/pop_os-26-04-lts-has-landed",
+   "title": "تم إصدار نظام التشغيل Pop!_OS 26.04 LTS",
+   "summary": "",
    "source": "lobsters",
    "source_label": "",
    "image": "",
-   "section": "hardware",
-   "score": 87.5,
-   "raw_score": 55,
-   "first_seen": "2026-11-27T15:49:59.554469+00:00",
+   "section": "devops",
+   "score": 58.3,
+   "raw_score": 29,
+   "first_seen": "2026-11-28T00:50:20.537503+00:00",
    "translated": true,
    "spark": [
-    25,
-    44,
-    53,
-    55
+    12,
+    20,
+    26,
+    29
    ],
-   "change_pct": 120.0,
+   "change_pct": 141.7,
    "trajectory": "stable",
    "confidence": 0.5,
-   "velocity": 0.24402301857651593
-  },
-  {
-   "url": "https://www.youtube.com/watch?v=UWvObtGg6Rk",
-   "title": "السبب الحقيقي وراء طي مجلس إدارة NVIDIA",
-   "summary": "",
-   "source": "youtube",
-   "source_label": "ColdFusion",
-   "image": "https://i.ytimg.com/vi/UWvObtGg6Rk/hqdefault.jpg",
-   "section": "hardware",
-   "score": 70.0,
-   "raw_score": 1000000,
-   "first_seen": "2026-11-26T01:19:24.278875+00:00",
-   "translated": true,
-   "spark": [
-    460000,
-    686000,
-    819000,
-    871000,
-    937000,
-    974000,
-    997000,
-    1000000
-   ],
-   "change_pct": 117.4,
-   "trajectory": "rising",
-   "confidence": 1.0,
-   "velocity": 366.0345278647739
+   "velocity": 0.46525251851193355
   }
  ],
  "feature": {
@@ -336,24 +336,25 @@
    0,
    0,
    0,
+   0,
    0
   ],
   "change_pct": null,
   "trajectory": "dead",
-  "confidence": 0.875,
+  "confidence": 1.0,
   "velocity": 0.0
  },
  "most_engaged": [
   {
    "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-   "title": "تخريب Claude Code: القياس المرجعي الأولي",
+   "title": "هل يغير تأطير المهام كيفية عمل كود كلود؟ دراسة أولية",
    "summary": "",
    "source": "hackernews",
    "source_label": "",
    "image": "",
    "section": "ai",
-   "score": 93.1,
-   "raw_score": 683,
+   "score": 92.6,
+   "raw_score": 916,
    "first_seen": "2026-11-28T19:18:41.886749+00:00",
    "translated": true,
    "spark": [],
@@ -363,76 +364,6 @@
    "velocity": 0.0
   },
   {
-   "url": "https://dev.to/thethirdcup/i-built-ai-test-automation-today-i-went-back-to-manual-testing-mlh",
-   "title": "لقد قمت ببناء أتمتة اختبار بالذكاء الاصطناعي. اليوم، عدت إلى الاختبار اليدوي.",
-   "summary": "اليوم، اختبرتُ مشروعًا يدويًا. لا يبدو الأمر وكأنه شيء مميز. بعد كل شيء، لقد كنت...",
-   "source": "devto",
-   "source_label": "",
-   "image": "",
-   "section": "ai",
-   "score": 92.9,
-   "raw_score": 104,
-   "first_seen": "2026-11-26T20:42:10.728618+00:00",
-   "translated": true,
-   "spark": [
-    77,
-    83,
-    98,
-    100,
-    102,
-    104
-   ],
-   "change_pct": 35.1,
-   "trajectory": "stable",
-   "confidence": 0.75,
-   "velocity": 0.24402301857651593
-  },
-  {
-   "url": "https://roboticoverlords.org/tinyhat",
-   "title": "Tiny Hat: توزيعة Linux جديدة مخصصة لتطوير الألعاب القديمة",
-   "summary": "يستخدم Tiny Hat حوالي 100 ميجابايت فقط من ذاكرة الوصول العشوائي (RAM) بعد التشغيل، ويمكن تشغيله من شريحة ذاكرة أكبر من = 1 جيجابايت. إنه يأتي مع عدد قليل من الألعاب الصغيرة، وطريقة سهلة لتثبيت وتشغيل المزيد من الألعاب…",
-   "source": "lobsters",
-   "source_label": "",
-   "image": "",
-   "section": "hardware",
-   "score": 87.5,
-   "raw_score": 55,
-   "first_seen": "2026-11-27T15:49:59.554469+00:00",
-   "translated": true,
-   "spark": [
-    25,
-    44,
-    53,
-    55
-   ],
-   "change_pct": 120.0,
-   "trajectory": "stable",
-   "confidence": 0.5,
-   "velocity": 0.24402301857651593
-  },
-  {
-   "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
-   "title": "تحقق تقنية DeepCrossAttention من Google جودة نموذج مماثلة بسرعة أكبر بمقدار يصل إلى 3 أضعاف",
-   "summary": "",
-   "source": "hackernews",
-   "source_label": "",
-   "image": "",
-   "section": "ai",
-   "score": 86.2,
-   "raw_score": 556,
-   "first_seen": "2026-11-28T00:50:20.537503+00:00",
-   "translated": true,
-   "spark": [
-    0,
-    0,
-    556
-   ],
-   "change_pct": null,
-   "trajectory": "rising",
-   "confidence": 0.375,
-   "velocity": 67.83839916427142
-  },
-  {
    "url": "https://dev.to/gramli/nostalgia-and-the-ai-productivity-paradox-4f33",
    "title": "الحنين إلى الماضي ومفارقة إنتاجية الذكاء الاصطناعي",
    "summary": "هناك شيء حنيني بشكل غريب بشأن نوفمبر 2026. وصلت لعبة GTA VI أخيرًا بعد 13...",
@@ -440,8 +371,8 @@
    "source_label": "",
    "image": "",
    "section": "ai",
-   "score": 85.7,
-   "raw_score": 99,
+   "score": 90.0,
+   "raw_score": 101,
    "first_seen": "2026-11-26T11:41:54.701920+00:00",
    "translated": true,
    "spark": [
@@ -451,12 +382,82 @@
     75,
     81,
     91,
-    99
+    99,
+    101
    ],
-   "change_pct": 200.0,
+   "change_pct": 206.1,
    "trajectory": "stable",
-   "confidence": 0.875,
-   "velocity": 0.9760920743060637
+   "confidence": 1.0,
+   "velocity": 0.31016834567462237
+  },
+  {
+   "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
+   "title": "إن الحط من قدرات النموذج بصمت يعد بمثابة تخريب",
+   "summary": "",
+   "source": "hackernews",
+   "source_label": "",
+   "image": "",
+   "section": "ai",
+   "score": 88.9,
+   "raw_score": 637,
+   "first_seen": "2026-11-28T19:18:41.886749+00:00",
+   "translated": true,
+   "spark": [],
+   "change_pct": null,
+   "trajectory": "new",
+   "confidence": 0.0,
+   "velocity": 0.0
+  },
+  {
+   "url": "https://roboticoverlords.org/tinyhat",
+   "title": "Tiny Hat: توزيعة Linux جديدة مخصصة لتطوير الألعاب القديمة",
+   "summary": "يستخدم Tiny Hat حوالي 100 ميجابايت فقط من ذاكرة الوصول العشوائي (RAM) بعد التشغيل، ويمكن تشغيله من شريحة ذاكرة أكبر من = 1 جيجابايت. إنه يأتي مع عدد قليل من الألعاب الصغيرة، وطريقة سهلة لتثبيت وتشغيل المزيد من الألعاب…",
+   "source": "lobsters",
+   "source_label": "",
+   "image": "",
+   "section": "hardware",
+   "score": 83.3,
+   "raw_score": 55,
+   "first_seen": "2026-11-27T15:49:59.554469+00:00",
+   "translated": true,
+   "spark": [
+    25,
+    44,
+    53,
+    55,
+    55
+   ],
+   "change_pct": 120.0,
+   "trajectory": "stable",
+   "confidence": 0.625,
+   "velocity": 0.0
+  },
+  {
+   "url": "https://dev.to/necoz/which-openapi-codegen-should-you-choose-in-2026-openapi-typescript-vs-hey-api-vs-orval-vs-kubb-m8c",
+   "title": "ما مولد التعليمات البرمجية لـ OpenAPI الذي يجب عليك اختياره في عام 2026؟ 🤔 openapi-typescript مقابل Hey API مقابل Orval مقابل Kubb v5 🔥",
+   "summary": "مرحبًا! أنا @nyaomaru، مهندس واجهة أمامية أحب TypeScript وOSS والتيه في الغابات...",
+   "source": "devto",
+   "source_label": "",
+   "image": "",
+   "section": "web",
+   "score": 80.0,
+   "raw_score": 93,
+   "first_seen": "2026-11-26T11:41:54.701920+00:00",
+   "translated": true,
+   "spark": [
+    71,
+    78,
+    80,
+    89,
+    91,
+    93,
+    93,
+    93
+   ],
+   "change_pct": 31.0,
+   "trajectory": "stable",
+   "confidence": 1.0,
+   "velocity": 0.0
   }
  ],
  "dev_blogs": [
@@ -469,66 +470,19 @@
    "image": "",
    "section": "web",
    "score": 79.2,
-   "raw_score": 42,
+   "raw_score": 49,
    "first_seen": "2026-11-28T00:50:20.537503+00:00",
    "translated": true,
    "spark": [
     12,
     30,
-    42
+    42,
+    49
    ],
-   "change_pct": 250.0,
+   "change_pct": 308.3,
    "trajectory": "stable",
-   "confidence": 0.375,
-   "velocity": 1.4641381114590954
-  },
-  {
-   "url": "https://dev.to/necoz/which-openapi-codegen-should-you-choose-in-2026-openapi-typescript-vs-hey-api-vs-orval-vs-kubb-m8c",
-   "title": "ما مولد التعليمات البرمجية لـ OpenAPI الذي يجب عليك اختياره في عام 2026؟ 🤔 openapi-typescript مقابل Hey API مقابل Orval مقابل Kubb v5 🔥",
-   "summary": "مرحبًا! أنا @nyaomaru، مهندس واجهة أمامية أحب TypeScript وOSS والتيه في الغابات...",
-   "source": "devto",
-   "source_label": "",
-   "image": "",
-   "section": "web",
-   "score": 78.6,
-   "raw_score": 93,
-   "first_seen": "2026-11-26T11:41:54.701920+00:00",
-   "translated": true,
-   "spark": [
-    71,
-    78,
-    80,
-    89,
-    91,
-    93,
-    93
-   ],
-   "change_pct": 31.0,
-   "trajectory": "stable",
-   "confidence": 0.875,
-   "velocity": 0.0
-  },
-  {
-   "url": "https://www.buildyourownpaint.com/en",
-   "title": "صمم طلاءك الخاص",
-   "summary": "",
-   "source": "lobsters",
-   "source_label": "",
-   "image": "",
-   "section": "lang",
-   "score": 75.0,
-   "raw_score": 27,
-   "first_seen": "2026-11-28T00:50:20.537503+00:00",
-   "translated": true,
-   "spark": [
-    14,
-    24,
-    27
-   ],
-   "change_pct": 92.9,
-   "trajectory": "stable",
-   "confidence": 0.375,
-   "velocity": 0.36603452786477386
+   "confidence": 0.5,
+   "velocity": 1.0855892098611784
   },
   {
    "url": "https://www.madrigalgames.com/blog/so-i-rewrote-my-game-in-c3/",
@@ -538,15 +492,64 @@
    "source_label": "",
    "image": "",
    "section": "lang",
-   "score": 68.8,
-   "raw_score": 26,
+   "score": 66.7,
+   "raw_score": 33,
    "first_seen": "2026-11-28T11:06:56.473522+00:00",
    "translated": true,
-   "spark": [],
+   "spark": [
+    6,
+    26,
+    33
+   ],
+   "change_pct": 450.0,
+   "trajectory": "stable",
+   "confidence": 0.375,
+   "velocity": 1.0855892098611784
+  },
+  {
+   "url": "https://www-cs-faculty.stanford.edu/~knuth/moratorium.html",
+   "title": "كنوث: وقف تقارير الأخطاء",
+   "summary": "",
+   "source": "lobsters",
+   "source_label": "",
+   "image": "",
+   "section": "ai",
+   "score": 58.3,
+   "raw_score": 29,
+   "first_seen": "2026-11-28T11:06:56.473522+00:00",
+   "translated": true,
+   "spark": [
+    0,
+    452,
+    29
+   ],
    "change_pct": null,
-   "trajectory": "new",
-   "confidence": 0.0,
-   "velocity": 0.0
+   "trajectory": "falling",
+   "confidence": 0.375,
+   "velocity": -65.60060511018263
+  },
+  {
+   "url": "https://system76.com/blog/post/pop_os-26-04-lts-has-landed",
+   "title": "تم إصدار نظام التشغيل Pop!_OS 26.04 LTS",
+   "summary": "",
+   "source": "lobsters",
+   "source_label": "",
+   "image": "",
+   "section": "devops",
+   "score": 58.3,
+   "raw_score": 29,
+   "first_seen": "2026-11-28T00:50:20.537503+00:00",
+   "translated": true,
+   "spark": [
+    12,
+    20,
+    26,
+    29
+   ],
+   "change_pct": 141.7,
+   "trajectory": "stable",
+   "confidence": 0.5,
+   "velocity": 0.46525251851193355
   }
  ],
  "sections": [
@@ -555,51 +558,6 @@
    "name": "الذكاء الاصطناعي",
    "stories": [
     {
-     "url": "https://dev.to/hemapriya_kanagala/i-built-my-first-multi-agent-system-on-aws-and-it-was-easier-than-i-expected-58c2",
-     "title": "لقد أنشأت أول نظام متعدد الوكلاء على AWS، وكان الأمر أسهل مما توقعت",
-     "summary": "TL;DR لقد أكملت مؤخرًا المشروع النهائي لمهندس وكيل AWS المستقبلي لـ Udacity Nanodegree...",
-     "source": "devto",
-     "source_label": "",
-     "image": "",
-     "section": "ai",
-     "score": 100.0,
-     "raw_score": 112,
-     "first_seen": "2026-11-26T01:19:24.278875+00:00",
-     "translated": true,
-     "spark": [
-      81,
-      99,
-      101,
-      102,
-      107,
-      108,
-      110,
-      112
-     ],
-     "change_pct": 38.3,
-     "trajectory": "stable",
-     "confidence": 1.0,
-     "velocity": 0.24402301857651593
-    },
-    {
-     "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-     "title": "تخريب Claude Code: القياس المرجعي الأولي",
-     "summary": "",
-     "source": "hackernews",
-     "source_label": "",
-     "image": "",
-     "section": "ai",
-     "score": 93.1,
-     "raw_score": 683,
-     "first_seen": "2026-11-28T19:18:41.886749+00:00",
-     "translated": true,
-     "spark": [],
-     "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
-     "velocity": 0.0
-    },
-    {
      "url": "https://dev.to/thethirdcup/i-built-ai-test-automation-today-i-went-back-to-manual-testing-mlh",
      "title": "لقد قمت ببناء أتمتة اختبار بالذكاء الاصطناعي. اليوم، عدت إلى الاختبار اليدوي.",
      "summary": "اليوم، اختبرتُ مشروعًا يدويًا. لا يبدو الأمر وكأنه شيء مميز. بعد كل شيء، لقد كنت...",
@@ -607,8 +565,8 @@
      "source_label": "",
      "image": "",
      "section": "ai",
-     "score": 92.9,
-     "raw_score": 104,
+     "score": 100.0,
+     "raw_score": 105,
      "first_seen": "2026-11-26T20:42:10.728618+00:00",
      "translated": true,
      "spark": [
@@ -617,34 +575,31 @@
       98,
       100,
       102,
-      104
+      104,
+      105
      ],
-     "change_pct": 35.1,
+     "change_pct": 36.4,
      "trajectory": "stable",
-     "confidence": 0.75,
-     "velocity": 0.24402301857651593
+     "confidence": 0.875,
+     "velocity": 0.15508417283731118
     },
     {
-     "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
-     "title": "تحقق تقنية DeepCrossAttention من Google جودة نموذج مماثلة بسرعة أكبر بمقدار يصل إلى 3 أضعاف",
+     "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+     "title": "هل يغير تأطير المهام كيفية عمل كود كلود؟ دراسة أولية",
      "summary": "",
      "source": "hackernews",
      "source_label": "",
      "image": "",
      "section": "ai",
-     "score": 86.2,
-     "raw_score": 556,
-     "first_seen": "2026-11-28T00:50:20.537503+00:00",
+     "score": 92.6,
+     "raw_score": 916,
+     "first_seen": "2026-11-28T19:18:41.886749+00:00",
      "translated": true,
-     "spark": [
-      0,
-      0,
-      556
-     ],
+     "spark": [],
      "change_pct": null,
-     "trajectory": "rising",
-     "confidence": 0.375,
-     "velocity": 67.83839916427142
+     "trajectory": "new",
+     "confidence": 0.0,
+     "velocity": 0.0
     },
     {
      "url": "https://dev.to/gramli/nostalgia-and-the-ai-productivity-paradox-4f33",
@@ -654,8 +609,8 @@
      "source_label": "",
      "image": "",
      "section": "ai",
-     "score": 85.7,
-     "raw_score": 99,
+     "score": 90.0,
+     "raw_score": 101,
      "first_seen": "2026-11-26T11:41:54.701920+00:00",
      "translated": true,
      "spark": [
@@ -665,46 +620,24 @@
       75,
       81,
       91,
-      99
+      99,
+      101
      ],
-     "change_pct": 200.0,
+     "change_pct": 206.1,
      "trajectory": "stable",
-     "confidence": 0.875,
-     "velocity": 0.9760920743060637
-    },
-    {
-     "url": "https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical",
-     "title": "GPT 6.2 Astra يحل لغزًا تاريخيًا",
-     "summary": "",
-     "source": "hackernews",
-     "source_label": "",
-     "image": "",
-     "section": "ai",
-     "score": 75.9,
-     "raw_score": 515,
-     "first_seen": "2026-11-27T15:49:59.554469+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      286,
-      453,
-      515
-     ],
-     "change_pct": null,
-     "trajectory": "stable",
-     "confidence": 0.5,
-     "velocity": 7.564713575871994
+     "confidence": 1.0,
+     "velocity": 0.31016834567462237
     },
     {
      "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
-     "title": "إن الإضعاف الصامت لقدرات النموذج هو تخريب",
+     "title": "إن الحط من قدرات النموذج بصمت يعد بمثابة تخريب",
      "summary": "",
      "source": "hackernews",
      "source_label": "",
      "image": "",
      "section": "ai",
-     "score": 69.0,
-     "raw_score": 267,
+     "score": 88.9,
+     "raw_score": 637,
      "first_seen": "2026-11-28T19:18:41.886749+00:00",
      "translated": true,
      "spark": [],
@@ -714,15 +647,15 @@
      "velocity": 0.0
     },
     {
-     "url": "https://cs.stanford.edu/~knuth/moratorium.html",
-     "title": "دونالد كنوث يعلّق مكافآت الأخطاء بسبب تدفق التقارير التي تولدها الذكاء الاصطناعي",
+     "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+     "title": "وصل عدد ضحايا نماذج GGUF LLM التي تحتوي على برامج ضارة مخفية على Hugging Face إلى 2400 ضحية",
      "summary": "",
      "source": "hackernews",
      "source_label": "",
      "image": "",
      "section": "ai",
-     "score": 62.1,
-     "raw_score": 193,
+     "score": 77.8,
+     "raw_score": 261,
      "first_seen": "2026-11-28T19:18:41.886749+00:00",
      "translated": true,
      "spark": [],
@@ -730,6 +663,46 @@
      "trajectory": "new",
      "confidence": 0.0,
      "velocity": 0.0
+    },
+    {
+     "url": "https://github.com/RiccardoSottini/AffrescoUI",
+     "title": "لماذا التوقف عند إيماكس؟ تقوم أنت أو الذكاء الاصطناعي بإعادة برمجة التطبيقات الأصلية في Clojure أثناء تشغيلها",
+     "summary": "",
+     "source": "hackernews",
+     "source_label": "",
+     "image": "",
+     "section": "ai",
+     "score": 59.3,
+     "raw_score": 103,
+     "first_seen": "2026-11-29T01:45:35.087259+00:00",
+     "translated": true,
+     "spark": [],
+     "change_pct": null,
+     "trajectory": "new",
+     "confidence": 0.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www-cs-faculty.stanford.edu/~knuth/moratorium.html",
+     "title": "كنوث: وقف تقارير الأخطاء",
+     "summary": "",
+     "source": "lobsters",
+     "source_label": "",
+     "image": "",
+     "section": "ai",
+     "score": 58.3,
+     "raw_score": 29,
+     "first_seen": "2026-11-28T11:06:56.473522+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      452,
+      29
+     ],
+     "change_pct": null,
+     "trajectory": "falling",
+     "confidence": 0.375,
+     "velocity": -65.60060511018263
     },
     {
      "url": "https://www.youtube.com/watch?v=_iTbNy5aOR0",
@@ -740,7 +713,7 @@
      "image": "https://i.ytimg.com/vi/_iTbNy5aOR0/hqdefault.jpg",
      "section": "ai",
      "score": 56.0,
-     "raw_score": 62000,
+     "raw_score": 63000,
      "first_seen": "2026-11-26T20:42:10.728618+00:00",
      "translated": true,
      "spark": [
@@ -749,54 +722,13 @@
       50000,
       57000,
       60000,
-      62000
+      62000,
+      63000
      ],
-     "change_pct": 148.0,
+     "change_pct": 152.0,
      "trajectory": "rising",
-     "confidence": 0.75,
-     "velocity": 244.0230185765159
-    },
-    {
-     "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
-     "title": "وصل عدد ضحايا نماذج GGUF LLM التي تحتوي على برامج ضارة مخفية على Hugging Face إلى 2400 ضحية",
-     "summary": "",
-     "source": "hackernews",
-     "source_label": "",
-     "image": "",
-     "section": "ai",
-     "score": 55.2,
-     "raw_score": 176,
-     "first_seen": "2026-11-28T19:18:41.886749+00:00",
-     "translated": true,
-     "spark": [],
-     "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://janlukas.blog/posts/ai-self-hosting",
-     "title": "لقد جعل الذكاء الاصطناعي الاستضافة الذاتية ممتعة مرة أخرى",
-     "summary": "",
-     "source": "lobsters",
-     "source_label": "",
-     "image": "",
-     "section": "ai",
-     "score": 54.2,
-     "raw_score": 22,
-     "first_seen": "2026-11-27T03:22:59.487778+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      920,
-      12,
-      15,
-      22
-     ],
-     "change_pct": null,
-     "trajectory": "stable",
-     "confidence": 0.625,
-     "velocity": 0.8540805650178057
+     "confidence": 0.875,
+     "velocity": 155.0841728373112
     },
     {
      "url": "https://dev.to/varshithvhegde/8-best-mcp-gateways-4ddf",
@@ -806,18 +738,19 @@
      "source_label": "",
      "image": "",
      "section": "ai",
-     "score": 53.6,
+     "score": 55.0,
      "raw_score": 50,
      "first_seen": "2026-11-28T00:50:20.537503+00:00",
      "translated": true,
      "spark": [
       49,
       50,
+      50,
       50
      ],
      "change_pct": 2.0,
      "trajectory": "stable",
-     "confidence": 0.375,
+     "confidence": 0.5,
      "velocity": 0.0
     },
     {
@@ -831,32 +764,6 @@
      "score": 50.0,
      "raw_score": 0,
      "first_seen": "2026-11-26T11:41:54.701920+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 0.875,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://github.blog/ai-and-ml/github-copilot/how-to-choose-the-next-safe-step-in-application-modernization/",
-     "title": "كيفية اختيار الخطوة الآمنة التالية في تحديث التطبيق",
-     "summary": "Learn how to assess a legacy application, choose a bounded modernization step, and reuse the method with a GitHub Copilot agent skill. The post How to choose the next safe",
-     "source": "rss",
-     "source_label": "The GitHub Blog",
-     "image": "",
-     "section": "ai",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-11-26T01:19:24.278875+00:00",
      "translated": true,
      "spark": [
       0,
@@ -891,73 +798,20 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.75,
+     "confidence": 0.875,
      "velocity": 0.0
     },
     {
-     "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
-     "title": "Hill-climbing Inkling 2 Mini الاستدلال على جهاز RTX PRO 6000 واحد",
+     "url": "https://huggingface.co/blog/training-swarms",
+     "title": "الأسراب والقطعان والعصابات: كيفية بناء أنظمة متعددة العوامل وتدريبها وتقييمها",
      "summary": "",
      "source": "rss",
      "source_label": "Hugging Face Blog",
-     "image": "",
-     "section": "ai",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-11-26T01:19:24.278875+00:00",
-     "translated": false,
-     "spark": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 1.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.technologyreview.com/2026/11/25/1149836/data-centers-gas-power-plants/",
-     "title": "كيف تقود مراكز البيانات طفرة الغاز الطبيعي في الولايات المتحدة",
-     "summary": "في مايو 2025، كتب زميلي ديفيد روتمان قصة مميزة تصف كيف يمكن للذكاء الاصطناعي أن يبقينا معتمدين على الغاز الطبيعي. وبعد مرور 18 شهرًا فقط، لم أتمكن من حساب عدد المرات التي ثبت فيها صحة كلامه بالفعل. بالتأكيد، من الممكن…",
-     "source": "rss",
-     "source_label": "MIT Technology Review",
-     "image": "",
-     "section": "ai",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-11-26T01:19:24.278875+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 1.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://techcrunch.com/2026/11/26/as-anthropic-ipos-grand-theft-auto-vi-proves-why-efficiency-isnt-a-virtue/",
-     "title": "تُثبت لعبة Grand Theft Auto VI سبب عدم اعتبار الكفاءة فضيلة",
-     "summary": "في اليوم نفسه الذي دخلت فيه أنثروبيك السوق العامة، أصبحت لعبة فيديو بشرية دقيقة واحدة من أنجح عمليات إطلاق وسائل الترفيه على الإطلاق.",
-     "source": "rss",
-     "source_label": "TechCrunch",
      "image": "",
      "section": "ai",
      "score": 50.0,
@@ -970,11 +824,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.75,
+     "confidence": 0.875,
      "velocity": 0.0
     },
     {
@@ -996,11 +851,39 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.875,
+     "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
+     "title": "الاستفادة من Nemotron 3.5 Parse: البيانات المفتوحة والضبط الدقيق والاستدلال الأسرع",
+     "summary": "",
+     "source": "rss",
+     "source_label": "Hugging Face Blog",
+     "image": "",
+     "section": "ai",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-11-26T11:41:54.701920+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
      "velocity": 0.0
     },
     {
@@ -1019,11 +902,134 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.5,
+     "confidence": 0.625,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www.technologyreview.com/2026/11/26/1149934/the-download-better-bionic-hands-ai-natural-gas-boom/",
+     "title": "الملخص: أيدي بيونية أفضل وطفرة الغاز الطبيعي للذكاء الاصطناعي",
+     "summary": "هذه هي نسخة اليوم من The Download، رسالتنا الإخبارية طوال أيام الأسبوع والتي تقدم جرعة يومية مما يحدث في عالم التكنولوجيا. لقد وصل الجيل القادم من الأيدي الإلكترونية، ويمكنهم أن يشعروا بأن آفي ديفيدسون فقد يده اليسرى…",
+     "source": "rss",
+     "source_label": "MIT Technology Review",
+     "image": "",
+     "section": "ai",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-11-26T20:42:10.728618+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 0.875,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://arxiv.org/abs/2611.34928v1",
+     "title": "مسارات استدلال بديلة متنوعة للمسائل الرياضية الصعبة",
+     "summary": "غالبًا ما تعتمد نماذج اللغة الكبيرة (LLMs) بعد التدريب على التفكير الرياضي على آثار مقبولة تجتاز إجاباتها النهائية أداة التحقق. ومع ذلك، بالنسبة لمشاكل الرياضيات الصعبة، فإن مثل هذه الآثار يمكن أن تكون نادرة في ظل عينات…",
+     "source": "arxiv",
+     "source_label": "",
+     "image": "",
+     "section": "ai",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-11-26T11:41:54.701920+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://9to5mac.com/2026/11/28/cardpointers-updated-for-ios-27-with-siri-ai-automatic-offer-syncing-and-much-more/",
+     "title": "تم تحديث CardPointers لنظام التشغيل iOS 27 مع Siri AI، ومزامنة العروض الترويجية تلقائيًا، والمزيد [وفّر 50%]",
+     "summary": "نوفمبر 28 كانون الثاني (يناير) 2026 : CardPointers",
+     "source": "rss",
+     "source_label": "9to5Mac",
+     "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/09/Screenshot-2026-09-21-at-12.00.09-PM.png?w=1600",
+     "section": "ai",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-11-28T19:18:41.886749+00:00",
+     "translated": true,
+     "spark": [],
+     "change_pct": null,
+     "trajectory": "new",
+     "confidence": 0.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html",
+     "title": "سويسرا تؤكد أن الهجمات الإلكترونية المدعومة بالذكاء الاصطناعي اخترقت مشغلي البنية التحتية الحيوية",
+     "summary": "Attackers using AI agents have broken into computer systems at Swiss organizations in four of five confirmed attacks, the first such cases in the country, the country's cybersecurity agency said yesterday. Three of the…",
+     "source": "rss",
+     "source_label": "The Hacker News",
+     "image": "",
+     "section": "ai",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-11-27T15:49:59.554469+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 0.625,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://arxiv.org/abs/2611.34920v1",
+     "title": "$μ$-Bench: قياس أداء إكمال المهام متعددة المستخدمين في وكلاء الصوت التفاعليين المشتركين",
+     "summary": "يجب أن يلبي وكلاء الصوت في المساحات المشتركة طلبات المستخدمين المتعددين المترابطة مع الحفاظ على سلطة كل مستخدم، والخصوصية، وقيود المهام. توفر التقييمات الحالية تغطية محدودة عندما يتفاعل المشاركون طوال الجلسة. نقدم…",
+     "source": "arxiv",
+     "source_label": "",
+     "image": "",
+     "section": "ai",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-11-26T11:41:54.701920+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
      "velocity": 0.0
     }
    ]
@@ -1047,11 +1053,12 @@
      "spark": [
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.375,
+     "confidence": 0.5,
      "velocity": 0.0
     },
     {
@@ -1069,11 +1076,12 @@
      "spark": [
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.375,
+     "confidence": 0.5,
      "velocity": 0.0
     },
     {
@@ -1091,11 +1099,12 @@
      "spark": [
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.375,
+     "confidence": 0.5,
      "velocity": 0.0
     },
     {
@@ -1113,11 +1122,12 @@
      "spark": [
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.375,
+     "confidence": 0.5,
      "velocity": 0.0
     },
     {
@@ -1131,6 +1141,28 @@
      "score": 50.0,
      "raw_score": 0,
      "first_seen": "2026-11-28T11:06:56.473522+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 0.375,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://aitnews.com/2026/11/28/%d8%ac%d9%88%d8%ac%d9%84-%d8%a8%d9%84%d8%a7%d9%8a-%d8%ae%d8%b5%d9%88%d8%b5%d9%8a%d8%a9-%d8%a8%d9%8a%d8%a7%d9%86%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%b7%d9%88%d8%b1%d9%8a%d9%86/",
+     "title": "جوجل تدرس تقليص البيانات المنشورة عن مطوري أندرويد وسط مخاوف على خصوصيتهم",
+     "summary": "تدرس جوجل الحد من البيانات الشخصية التي ستعرضها في متجر جوجل بلاي، بعدما أثارت خطتها لنشر عناوين المطورين الأفراد ذوي الصفة التجارية وأرقام هواتفهم عالميًا مخاوف تتعلق بالخصوصية. نُشر المقال",
+     "source": "rss",
+     "source_label": "البوابة العربية للأخبار التقنية",
+     "image": "",
+     "section": "arabic",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-11-28T19:18:41.886749+00:00",
      "translated": true,
      "spark": [],
      "change_pct": null,
@@ -1160,11 +1192,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.5,
+     "confidence": 0.625,
      "velocity": 0.0
     },
     {
@@ -1183,11 +1216,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.5,
+     "confidence": 0.625,
      "velocity": 0.0
     },
     {
@@ -1206,11 +1240,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.5,
+     "confidence": 0.625,
      "velocity": 0.0
     },
     {
@@ -1229,11 +1264,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.5,
+     "confidence": 0.625,
      "velocity": 0.0
     },
     {
@@ -1251,11 +1287,12 @@
      "spark": [
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.375,
+     "confidence": 0.5,
      "velocity": 0.0
     },
     {
@@ -1273,11 +1310,12 @@
      "spark": [
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.375,
+     "confidence": 0.5,
      "velocity": 0.0
     },
     {
@@ -1296,11 +1334,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.5,
+     "confidence": 0.625,
      "velocity": 0.0
     },
     {
@@ -1318,11 +1357,12 @@
      "spark": [
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.375,
+     "confidence": 0.5,
      "velocity": 0.0
     }
    ]
@@ -1339,41 +1379,20 @@
      "source_label": "",
      "image": "",
      "section": "web",
-     "score": 83.3,
-     "raw_score": 51,
+     "score": 87.5,
+     "raw_score": 57,
      "first_seen": "2026-11-28T00:50:20.537503+00:00",
      "translated": true,
      "spark": [
       30,
       43,
-      51
+      51,
+      57
      ],
-     "change_pct": 70.0,
+     "change_pct": 90.0,
      "trajectory": "stable",
-     "confidence": 0.375,
-     "velocity": 0.9760920743060637
-    },
-    {
-     "url": "https://datastar-instant-intent.ndyg.cross.stream/corrosive/",
-     "title": "لماذا تعتبر التحديثات المتفائلة مدمرة؟",
-     "summary": "",
-     "source": "lobsters",
-     "source_label": "",
-     "image": "",
-     "section": "web",
-     "score": 79.2,
-     "raw_score": 42,
-     "first_seen": "2026-11-28T00:50:20.537503+00:00",
-     "translated": true,
-     "spark": [
-      12,
-      30,
-      42
-     ],
-     "change_pct": 250.0,
-     "trajectory": "stable",
-     "confidence": 0.375,
-     "velocity": 1.4641381114590954
+     "confidence": 0.5,
+     "velocity": 0.9305050370238671
     },
     {
      "url": "https://dev.to/necoz/which-openapi-codegen-should-you-choose-in-2026-openapi-typescript-vs-hey-api-vs-orval-vs-kubb-m8c",
@@ -1383,7 +1402,7 @@
      "source_label": "",
      "image": "",
      "section": "web",
-     "score": 78.6,
+     "score": 80.0,
      "raw_score": 93,
      "first_seen": "2026-11-26T11:41:54.701920+00:00",
      "translated": true,
@@ -1394,12 +1413,36 @@
       89,
       91,
       93,
+      93,
       93
      ],
      "change_pct": 31.0,
      "trajectory": "stable",
-     "confidence": 0.875,
+     "confidence": 1.0,
      "velocity": 0.0
+    },
+    {
+     "url": "https://datastar-instant-intent.ndyg.cross.stream/corrosive/",
+     "title": "لماذا تعتبر التحديثات المتفائلة مدمرة؟",
+     "summary": "",
+     "source": "lobsters",
+     "source_label": "",
+     "image": "",
+     "section": "web",
+     "score": 79.2,
+     "raw_score": 49,
+     "first_seen": "2026-11-28T00:50:20.537503+00:00",
+     "translated": true,
+     "spark": [
+      12,
+      30,
+      42,
+      49
+     ],
+     "change_pct": 308.3,
+     "trajectory": "stable",
+     "confidence": 0.5,
+     "velocity": 1.0855892098611784
     },
     {
      "url": "https://www.technologyreview.com/2026/11/26/1149923/the-next-generation-of-bionic-hands-is-here-and-they-can-feel/",
@@ -1420,11 +1463,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.875,
+     "confidence": 1.0,
      "velocity": 0.0
     }
    ]
@@ -1434,12 +1478,48 @@
    "name": "تطبيقات الجوال",
    "stories": [
     {
+     "url": "https://www.theverge.com/gadgets/1042667/google-pixel-11-pro-xl-10a-black-friday-2026-deal-sale",
+     "title": "يمكنك الحصول على هاتف Pixel 11 Pro بالسعر الذي كانت تكلفه الهواتف الرائدة في السابق",
+     "summary": "",
+     "source": "rss",
+     "source_label": "The Verge",
+     "image": "",
+     "section": "mobile",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-11-28T19:18:41.886749+00:00",
+     "translated": true,
+     "spark": [],
+     "change_pct": null,
+     "trajectory": "new",
+     "confidence": 0.0,
+     "velocity": 0.0
+    },
+    {
      "url": "https://www.androidauthority.com/tcl-55-inch-qm7l-deal-3740955/",
      "title": "تلفزيون TCL مقاس 55 بوصة بتقنية Mini-LED ينخفض إلى أدنى سعر له على الإطلاق وهو 697.99 دولارًا",
      "summary": "وفّر 502 دولار على تلفزيون TCL مقاس 55 بوصة بتقنية SQD-Mini LED مع معدل تحديث 144 هرتز للألعاب وتقنية Dolby Vision IQ ونظام Google TV.",
      "source": "rss",
      "source_label": "Android Authority",
      "image": "",
+     "section": "mobile",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-11-28T19:18:41.886749+00:00",
+     "translated": true,
+     "spark": [],
+     "change_pct": null,
+     "trajectory": "new",
+     "confidence": 0.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://9to5mac.com/2026/11/28/telegram-issues-security-warning-to-iphone-users-running-older-ios-versions/",
+     "title": "تلغرام تصدر تحذيرًا أمنيًا لمستخدمي الآيفون الذين يستخدمون إصدارات أقدم من نظام التشغيل iOS",
+     "summary": "تقوم منصة المراسلة Telegram بإرسال تنبيهات للمستخدمين الذين يستخدمون إصدارات قديمة من iOS، حثهم على تثبيت ر",
+     "source": "rss",
+     "source_label": "9to5Mac",
+     "image": "https://9to5mac.com/wp-content/uploads/sites/6/2024/06/apple-hacked.jpg?quality=82&strip=all&w=1600",
      "section": "mobile",
      "score": 50.0,
      "raw_score": 0,
@@ -1470,11 +1550,11 @@
      "velocity": 0.0
     },
     {
-     "url": "https://www.androidauthority.com/iphone-18-pro-settings-for-android-users-3738127/",
-     "title": "بصفتي مستخدمًا لنظام التشغيل أندرويد، هذه هي الإعدادات الخمسة الأولى التي غيرتها على جهاز iPhone 18 Pro",
-     "summary": "آبل مع ميزات بيكسل.",
+     "url": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
+     "title": "تختبر سامسونج ميزةً تُغيّر زاوية الصور التي التقطتها بالفعل",
+     "summary": "",
      "source": "rss",
-     "source_label": "Android Authority",
+     "source_label": "The Verge",
      "image": "",
      "section": "mobile",
      "score": 50.0,
@@ -1488,12 +1568,12 @@
      "velocity": 0.0
     },
     {
-     "url": "https://9to5mac.com/2026/11/28/best-apple-black-friday-deals-airpods-pro-3-macbook/",
-     "title": "عروض عطلة نهاية أسبوع سايبر مانداي من آبل: خصم 100 دولار على سماعات AirPods Pro 3، وأجهزة MacBook ابتداءً من 599 دولارًا، وأجهزة iPad، وأجهزة AirTags 2، والمزيد",
-     "summary": "The official Amazon Black Friday sale has now transitioned to the",
+     "url": "https://www.androidauthority.com/iphone-18-pro-settings-for-android-users-3738127/",
+     "title": "بصفتي مستخدمًا لنظام التشغيل أندرويد، هذه هي الإعدادات الخمسة الأولى التي غيرتها على جهاز iPhone 18 Pro",
+     "summary": "آبل مع ميزات بيكسل.",
      "source": "rss",
-     "source_label": "9to5Mac",
-     "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/11/Cyber-Monday-Weekend-Apple-deals-now-live.jpg?quality=82&strip=all&w=1600",
+     "source_label": "Android Authority",
+     "image": "",
      "section": "mobile",
      "score": 50.0,
      "raw_score": 0,
@@ -1542,17 +1622,17 @@
      "velocity": 0.0
     },
     {
-     "url": "https://9to5mac.com/2026/11/28/telegram-issues-security-warning-to-iphone-users-running-older-ios-versions/",
-     "title": "تلغرام تصدر تحذيرًا أمنيًا لمستخدمي الآيفون الذين يستخدمون إصدارات أقدم من نظام التشغيل iOS",
-     "summary": "Messaging platform Telegram is sending out alerts to users running outdated versions of iOS, urging them to install t",
+     "url": "https://9to5mac.com/2026/11/28/iphone-duo-vs-samsung-z-fold-8-comparison-which-is-better/",
+     "title": "iPhone Duo وSamsung Galaxy Z Fold 8: إليك ما يفعله كل هاتف بشكل أفضل",
+     "summary": "لقد كنت مستخدم محب",
      "source": "rss",
      "source_label": "9to5Mac",
-     "image": "https://9to5mac.com/wp-content/uploads/sites/6/2024/06/apple-hacked.jpg?quality=82&strip=all&w=1600",
+     "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/11/DSC04408-2-2048x1024.jpg.jpeg?quality=82&strip=all&w=1600",
      "section": "mobile",
      "score": 50.0,
      "raw_score": 0,
-     "first_seen": "2026-11-28T19:18:41.886749+00:00",
-     "translated": true,
+     "first_seen": "2026-11-29T01:45:35.087259+00:00",
+     "translated": false,
      "spark": [],
      "change_pct": null,
      "trajectory": "new",
@@ -1560,11 +1640,11 @@
      "velocity": 0.0
     },
     {
-     "url": "https://www.theverge.com/gadgets/1042667/google-pixel-11-pro-xl-10a-black-friday-2026-deal-sale",
-     "title": "يمكنك الحصول على هاتف Pixel 11 Pro بالسعر الذي كانت تكلفه الهواتف الرائدة في السابق",
-     "summary": "",
+     "url": "https://techcrunch.com/2026/11/28/this-new-sports-app-is-designed-specifically-for-womens-sports/",
+     "title": "تم تصميم تطبيق الرياضة الجديد هذا خصيصًا للرياضات النسائية",
+     "summary": "يسعى تطبيق رياضي جديد إلى تغيير الطريقة التي يتفاعل بها المشجعون مع الرياضات النسائية — دون المقامرة بأموال حقيقية.",
      "source": "rss",
-     "source_label": "The Verge",
+     "source_label": "TechCrunch",
      "image": "",
      "section": "mobile",
      "score": 50.0,
@@ -1596,16 +1676,16 @@
      "velocity": 0.0
     },
     {
-     "url": "https://techcrunch.com/2026/11/28/this-new-sports-app-is-designed-specifically-for-womens-sports/",
-     "title": "تم تصميم تطبيق الرياضة الجديد هذا خصيصًا للرياضات النسائية",
-     "summary": "يسعى تطبيق رياضي جديد إلى تغيير الطريقة التي يتفاعل بها المشجعون مع الرياضات النسائية — دون المقامرة بأموال حقيقية.",
+     "url": "https://9to5mac.com/2026/11/28/indie-app-spotlight-misma-is-a-gamified-savings-app-that-helps-you-reach-your-goals/",
+     "title": "Indie App Spotlight: \"Misma\" هو تطبيق ادخاري يساعدك على تحقيق أهدافك",
+     "summary": "مرحبًا بك في تسليط الضوء على التطبيقات المستقلة . هذه سلسلة 9to5Mac أسبوعية حيث نعرض فيها",
      "source": "rss",
-     "source_label": "TechCrunch",
-     "image": "",
+     "source_label": "9to5Mac",
+     "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/11/misma-app.png?w=1600",
      "section": "mobile",
      "score": 50.0,
      "raw_score": 0,
-     "first_seen": "2026-11-28T19:18:41.886749+00:00",
+     "first_seen": "2026-11-29T01:45:35.087259+00:00",
      "translated": true,
      "spark": [],
      "change_pct": null,
@@ -1628,7 +1708,7 @@
      "image": "",
      "section": "hardware",
      "score": 95.8,
-     "raw_score": 67,
+     "raw_score": 74,
      "first_seen": "2026-11-27T03:22:59.487778+00:00",
      "translated": true,
      "spark": [
@@ -1636,12 +1716,13 @@
       476,
       34,
       59,
-      67
+      67,
+      74
      ],
      "change_pct": null,
      "trajectory": "stable",
-     "confidence": 0.625,
-     "velocity": 0.9760920743060637
+     "confidence": 0.75,
+     "velocity": 1.0855892098611784
     },
     {
      "url": "https://roboticoverlords.org/tinyhat",
@@ -1651,7 +1732,7 @@
      "source_label": "",
      "image": "",
      "section": "hardware",
-     "score": 87.5,
+     "score": 83.3,
      "raw_score": 55,
      "first_seen": "2026-11-27T15:49:59.554469+00:00",
      "translated": true,
@@ -1659,39 +1740,13 @@
       25,
       44,
       53,
+      55,
       55
      ],
      "change_pct": 120.0,
      "trajectory": "stable",
-     "confidence": 0.5,
-     "velocity": 0.24402301857651593
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=UWvObtGg6Rk",
-     "title": "السبب الحقيقي وراء طي مجلس إدارة NVIDIA",
-     "summary": "",
-     "source": "youtube",
-     "source_label": "ColdFusion",
-     "image": "https://i.ytimg.com/vi/UWvObtGg6Rk/hqdefault.jpg",
-     "section": "hardware",
-     "score": 70.0,
-     "raw_score": 1000000,
-     "first_seen": "2026-11-26T01:19:24.278875+00:00",
-     "translated": true,
-     "spark": [
-      460000,
-      686000,
-      819000,
-      871000,
-      937000,
-      974000,
-      997000,
-      1000000
-     ],
-     "change_pct": 117.4,
-     "trajectory": "rising",
-     "confidence": 1.0,
-     "velocity": 366.0345278647739
+     "confidence": 0.625,
+     "velocity": 0.0
     },
     {
      "url": "https://techcrunch.com/2026/11/26/is-alice-huang-a-spy-or-not/",
@@ -1711,59 +1766,12 @@
       0,
       0,
       0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 0.75,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.technologyreview.com/2026/11/27/1149946/cutting-edge-prosthetics-allow-researchers-to-probe-the-human-mind/",
-     "title": "كيف يمكن للأطراف الصناعية المتطورة أن تساعد في استكشاف العقل البشري",
-     "summary": "خلال الأسابيع القليلة الماضية، كنت أتحدث مع ألكسندر (آفي) ديفيدسون. هناك الكثير من الأشياء الرائعة حول آفي. تعرض لإصابة مروعة عندما كان مراهقًا، مما أدى إلى إصابته بالشلل وفقدان اليد اليسرى. واليوم، يستخدم خبرته الخاصة…",
-     "source": "rss",
-     "source_label": "MIT Technology Review",
-     "image": "",
-     "section": "hardware",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-11-27T15:49:59.554469+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
       0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.5,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/",
-     "title": "إنفيديا توقف شحنات الرقاقات إلى جنوب شرق آسيا",
-     "summary": "أبلغت شركة إنفيديا شركاء التصنيع بضرورة إيقاف شحنات الخوادم إلى ماليزيا وسنغافورة وتايلاند وإندونيسيا مع تشديد الولايات المتحدة لجهودها لإبقاء رقاقات الذكاء الاصطناعي بعيدة عن الصين.",
-     "source": "rss",
-     "source_label": "TechCrunch",
-     "image": "",
-     "section": "hardware",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-11-26T20:42:10.728618+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 0.75,
+     "confidence": 0.875,
      "velocity": 0.0
     },
     {
@@ -1785,11 +1793,80 @@
       0,
       0,
       0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 1.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/",
+     "title": "إنفيديا توقف شحنات الرقاقات إلى جنوب شرق آسيا",
+     "summary": "أبلغت شركة إنفيديا شركاء التصنيع بضرورة إيقاف شحنات الخوادم إلى ماليزيا وسنغافورة وتايلاند وإندونيسيا مع تشديد الولايات المتحدة لجهودها لإبقاء رقاقات الذكاء الاصطناعي بعيدة عن الصين.",
+     "source": "rss",
+     "source_label": "TechCrunch",
+     "image": "",
+     "section": "hardware",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-11-26T20:42:10.728618+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
      "confidence": 0.875,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www.technologyreview.com/2026/11/27/1149946/cutting-edge-prosthetics-allow-researchers-to-probe-the-human-mind/",
+     "title": "كيف يمكن للأطراف الصناعية المتطورة أن تساعد في استكشاف العقل البشري",
+     "summary": "خلال الأسابيع القليلة الماضية، كنت أتحدث مع ألكسندر (آفي) ديفيدسون. هناك الكثير من الأشياء الرائعة حول آفي. تعرض لإصابة مروعة عندما كان مراهقًا، مما أدى إلى إصابته بالشلل وفقدان اليد اليسرى. واليوم، يستخدم خبرته الخاصة…",
+     "source": "rss",
+     "source_label": "MIT Technology Review",
+     "image": "",
+     "section": "hardware",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-11-27T15:49:59.554469+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 0.625,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www.theverge.com/gadgets/1045324/tech-girlies-press-on-nail-sets-accessories-black-friday",
+     "title": "دليل الجمعة السوداء للفتيات التقنيات للحصول على أظافر رائعة",
+     "summary": "",
+     "source": "rss",
+     "source_label": "The Verge",
+     "image": "",
+     "section": "hardware",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-11-29T01:45:35.087259+00:00",
+     "translated": true,
+     "spark": [],
+     "change_pct": null,
+     "trajectory": "new",
+     "confidence": 0.0,
      "velocity": 0.0
     }
    ]
@@ -1799,24 +1876,6 @@
    "name": "السحابة والبنية التحتية",
    "stories": [
     {
-     "url": "https://unkernel.dev",
-     "title": "Unkernel: نواة Linux حقيقية، تم تجميعها إلى WebAssembly",
-     "summary": "",
-     "source": "hackernews",
-     "source_label": "",
-     "image": "",
-     "section": "devops",
-     "score": 79.3,
-     "raw_score": 526,
-     "first_seen": "2026-11-28T11:06:56.473522+00:00",
-     "translated": false,
-     "spark": [],
-     "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
-     "velocity": 0.0
-    },
-    {
      "url": "https://system76.com/blog/post/pop_os-26-04-lts-has-landed",
      "title": "تم إصدار نظام التشغيل Pop!_OS 26.04 LTS",
      "summary": "",
@@ -1824,19 +1883,20 @@
      "source_label": "",
      "image": "",
      "section": "devops",
-     "score": 68.8,
-     "raw_score": 26,
+     "score": 58.3,
+     "raw_score": 29,
      "first_seen": "2026-11-28T00:50:20.537503+00:00",
      "translated": true,
      "spark": [
       12,
       20,
-      26
+      26,
+      29
      ],
-     "change_pct": 116.7,
+     "change_pct": 141.7,
      "trajectory": "stable",
-     "confidence": 0.375,
-     "velocity": 0.7320690557295477
+     "confidence": 0.5,
+     "velocity": 0.46525251851193355
     },
     {
      "url": "https://www.infoq.com/news/2026/11/aws-centralized-workforce-access/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
@@ -1850,10 +1910,14 @@
      "raw_score": 0,
      "first_seen": "2026-11-28T11:06:56.473522+00:00",
      "translated": true,
-     "spark": [],
+     "spark": [
+      0,
+      0,
+      0
+     ],
      "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
+     "trajectory": "dead",
+     "confidence": 0.375,
      "velocity": 0.0
     }
    ]
@@ -1871,40 +1935,19 @@
      "image": "",
      "section": "lang",
      "score": 91.7,
-     "raw_score": 60,
+     "raw_score": 62,
      "first_seen": "2026-11-28T00:50:20.537503+00:00",
      "translated": true,
      "spark": [
       38,
       50,
-      60
+      60,
+      62
      ],
-     "change_pct": 57.9,
+     "change_pct": 63.2,
      "trajectory": "stable",
-     "confidence": 0.375,
-     "velocity": 1.2201150928825797
-    },
-    {
-     "url": "https://www.buildyourownpaint.com/en",
-     "title": "صمم طلاءك الخاص",
-     "summary": "",
-     "source": "lobsters",
-     "source_label": "",
-     "image": "",
-     "section": "lang",
-     "score": 75.0,
-     "raw_score": 27,
-     "first_seen": "2026-11-28T00:50:20.537503+00:00",
-     "translated": true,
-     "spark": [
-      14,
-      24,
-      27
-     ],
-     "change_pct": 92.9,
-     "trajectory": "stable",
-     "confidence": 0.375,
-     "velocity": 0.36603452786477386
+     "confidence": 0.5,
+     "velocity": 0.31016834567462237
     },
     {
      "url": "https://www.madrigalgames.com/blog/so-i-rewrote-my-game-in-c3/",
@@ -1914,14 +1957,64 @@
      "source_label": "",
      "image": "",
      "section": "lang",
-     "score": 68.8,
-     "raw_score": 26,
+     "score": 66.7,
+     "raw_score": 33,
      "first_seen": "2026-11-28T11:06:56.473522+00:00",
      "translated": true,
-     "spark": [],
+     "spark": [
+      6,
+      26,
+      33
+     ],
+     "change_pct": 450.0,
+     "trajectory": "stable",
+     "confidence": 0.375,
+     "velocity": 1.0855892098611784
+    },
+    {
+     "url": "https://www.buildyourownpaint.com/en",
+     "title": "صمم طلاءك الخاص",
+     "summary": "",
+     "source": "lobsters",
+     "source_label": "",
+     "image": "",
+     "section": "lang",
+     "score": 58.3,
+     "raw_score": 29,
+     "first_seen": "2026-11-28T00:50:20.537503+00:00",
+     "translated": true,
+     "spark": [
+      14,
+      24,
+      27,
+      29
+     ],
+     "change_pct": 107.1,
+     "trajectory": "stable",
+     "confidence": 0.5,
+     "velocity": 0.31016834567462237
+    },
+    {
+     "url": "https://arstechnica.com/shopping/2026/11/the-best-black-friday-deals-ars-could-find/",
+     "title": "أفضل عروض الجمعة البيضاء التي تمكنت Ars من العثور عليها",
+     "summary": "ربما بعض التسوق، لمساعدتك على هضم بقايا عيد الشكر بسهولة أكبر؟",
+     "source": "rss",
+     "source_label": "Ars Technica",
+     "image": "",
+     "section": "lang",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-11-28T00:50:20.537503+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0
+     ],
      "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
+     "trajectory": "dead",
+     "confidence": 0.5,
      "velocity": 0.0
     }
    ]
@@ -1946,135 +2039,12 @@
       0,
       0,
       0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 0.5,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://9to5toys.com/2026/11/27/we-buying-amazon-black-friday-deals/",
-     "title": "في عربتي للتسوق: إليك عروض أمازون للجمعة البيضاء التي سنشتريها لأنفسنا",
-     "summary": "الحدث الرئيسي لبيع أمازون الجمعة السوداء",
-     "source": "rss",
-     "source_label": "9to5Mac",
-     "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/11/In-My-Cart-Black-Friday-sale-we-are-buying-Amazon.jpg?quality=82&strip=all&w=1600",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-11-28T00:50:20.537503+00:00",
-     "translated": true,
-     "spark": [
-      0,
       0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.375,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.theverge.com/gadgets/1039645/black-friday-best-cheap-tech-deals-under-30-2026",
-     "title": "إليك أفضل عروض الجمعة البيضاء التي لا يزال بإمكانك الاستفادة منها مقابل 30 دولارًا أو أقل",
-     "summary": "Iniu’s cable-equipped P55-E2 charger delivers plenty of power for just $21.24. \" data-has-syndication-rights=\"1\" src=\"https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Iniu-P55-E2-Power-Bank-Lifestyle-Ima",
-     "source": "rss",
-     "source_label": "The Verge",
-     "image": "",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-11-28T19:18:41.886749+00:00",
-     "translated": true,
-     "spark": [],
-     "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://arstechnica.com/features/2026/11/from-minimalist-to-maximalist-ars-staffers-show-off-their-home-offices/",
-     "title": "من البساطة إلى التكلف: موظفو Ars يعرضون مكاتبهم المنزلية",
-     "summary": "تتراوح مكاتبنا المنزلية من الأنيقة إلى تلك التي تجعلك تقول \"من فضلك اشرح موقفك\".",
-     "source": "rss",
-     "source_label": "Ars Technica",
-     "image": "",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-11-26T20:42:10.728618+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 0.75,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.infoq.com/news/2026/11/grfana-ui-refresh/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-     "title": "Grafana تبدأ أكبر تحديث لواجهة المستخدم منذ الإصدار 7",
-     "summary": "قدمت Grafana Labs المرحلة الأولى من أكبر تحديث مرئي لها منذ Grafana 7، حيث جلبت سمات محدثة ومكونات واجهة أكثر اتساقًا وطبقة مرئية محسنة",
-     "source": "rss",
-     "source_label": "InfoQ",
-     "image": "https://res.infoq.com/news/2026/11/grfana-ui-refresh/en/headerimage/generatedHeaderImage-1795008225435.jpg",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-11-27T15:49:59.554469+00:00",
-     "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 0.5,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://9to5mac.com/2026/11/27/productred-homepod-mini-2-seemingly-surfaces-ahead-of-rumored-announcement/",
-     "title": "يبدو أن المنتج (RED) HomePod mini 2 يظهر قبل الإعلان المشاع [U]",
-     "summary": "في وقت سابق من هذا الأسبوع،",
-     "source": "rss",
-     "source_label": "9to5Mac",
-     "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/11/product-red-render-homepod-mini.jpg?quality=82&strip=all&w=1600",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-11-28T11:06:56.473522+00:00",
-     "translated": true,
-     "spark": [],
-     "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.theverge.com/gadgets/1044917/kodak-charmera-keychain-digital-camera-black-friday-deal-sale-2026",
-     "title": "كاميرا تشارميرا الصغيرة الرائعة من كوداك معروضة للبيع مقابل 30 دولارًا فقط",
-     "summary": "<",
-     "source": "rss",
-     "source_label": "The Verge",
-     "image": "",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-11-28T19:18:41.886749+00:00",
-     "translated": true,
-     "spark": [],
-     "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
+     "confidence": 0.625,
      "velocity": 0.0
     },
     {
@@ -2095,11 +2065,98 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.75,
+     "confidence": 0.875,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://arstechnica.com/features/2026/11/from-minimalist-to-maximalist-ars-staffers-show-off-their-home-offices/",
+     "title": "من البساطة إلى التكلف: موظفو Ars يعرضون مكاتبهم المنزلية",
+     "summary": "تتراوح مكاتبنا المنزلية من الأنيقة إلى تلك التي تجعلك تقول \"من فضلك اشرح موقفك\".",
+     "source": "rss",
+     "source_label": "Ars Technica",
+     "image": "",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-11-26T20:42:10.728618+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 0.875,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www.theverge.com/gadgets/1044906/nimble-sharepower-portable-charger-black-friday-2026-deal-sale",
+     "title": "يمكنك توفير 20 دولارًا على شاحن الطاقة المحمول القابل للتقسيم من Nimble بسعة 10000 مللي أمبير في الساعة الآن",
+     "summary": "",
+     "source": "rss",
+     "source_label": "The Verge",
+     "image": "",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-11-28T19:18:41.886749+00:00",
+     "translated": true,
+     "spark": [],
+     "change_pct": null,
+     "trajectory": "new",
+     "confidence": 0.0,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www.infoq.com/news/2026/11/grfana-ui-refresh/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+     "title": "Grafana تبدأ أكبر تحديث لواجهة المستخدم منذ الإصدار 7",
+     "summary": "قدمت Grafana Labs المرحلة الأولى من أكبر تحديث مرئي لها منذ Grafana 7، حيث جلبت سمات محدثة ومكونات واجهة أكثر اتساقًا وطبقة مرئية محسنة",
+     "source": "rss",
+     "source_label": "InfoQ",
+     "image": "https://res.infoq.com/news/2026/11/grfana-ui-refresh/en/headerimage/generatedHeaderImage-1795008225435.jpg",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-11-27T15:49:59.554469+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 0.625,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://9to5mac.com/2026/11/28/best-homekit-black-friday-deals-home-key-locks-adaptive-temperature-more/",
+     "title": "أفضل عروض الجمعة البيضاء لـ HomeKit: أقفال Home Key، وضبط درجة الحرارة التكيفي، والمزيد",
+     "summary": "مع لا يزال سعر AirPods Pro 3 منخفضًا عند 100 دولار",
+     "source": "rss",
+     "source_label": "9to5Mac",
+     "image": "https://9to5mac.com/wp-content/uploads/sites/6/2024/11/homekit-gifts.jpg?quality=82&strip=all&w=1600",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-11-28T19:18:41.886749+00:00",
+     "translated": true,
+     "spark": [],
+     "change_pct": null,
+     "trajectory": "new",
+     "confidence": 0.0,
      "velocity": 0.0
     },
     {
@@ -2120,11 +2177,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.75,
+     "confidence": 0.875,
      "velocity": 0.0
     },
     {
@@ -2143,29 +2201,12 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.5,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.theverge.com/tech/1045256/indian-police-reportedly-turn-water-cannons-on-protesters-outside-meta-offices",
-     "title": "أفادت التقارير أن الشرطة وجهت مدافع المياه نحو المتظاهرين خارج مكاتب ميتا في الهند",
-     "summary": "",
-     "source": "rss",
-     "source_label": "The Verge",
-     "image": "",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-11-28T19:18:41.886749+00:00",
-     "translated": true,
-     "spark": [],
-     "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
+     "confidence": 0.625,
      "velocity": 0.0
     },
     {
@@ -2186,34 +2227,17 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.75,
+     "confidence": 0.875,
      "velocity": 0.0
     },
     {
-     "url": "https://9to5mac.com/2026/11/28/apple-quietly-fixes-the-rosetta-problem-it-created-in-golden-gate/",
-     "title": "Apple @ Work: أصلحت Apple بهدوء مشكلة Rosetta التي خلقتها في Golden Gate",
-     "summary": "Apple @ Work هو برنامج حصري حصريًا",
-     "source": "rss",
-     "source_label": "9to5Mac",
-     "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/06/apple-at-work-27.jpg?quality=82&strip=all&w=1600",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-11-28T19:18:41.886749+00:00",
-     "translated": false,
-     "spark": [],
-     "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.theverge.com/gadgets/1045251/what-verge-readers-bought-black-friday",
-     "title": "إليك ما اشتراه قُرّاء \"ذا فيرج\" الآخرون خلال الجمعة البيضاء",
+     "url": "https://www.theverge.com/gadgets/1042303/birdbuddy-nook-home-smart-bird-feeders-black-friday-2026-deal-sale",
+     "title": "لا تزال أحدث مغذيات Birdbuddy الذكية بأسعار الجمعة السوداء المنخفضة",
      "summary": "",
      "source": "rss",
      "source_label": "The Verge",
@@ -2221,7 +2245,7 @@
      "section": "misc",
      "score": 50.0,
      "raw_score": 0,
-     "first_seen": "2026-11-28T19:18:41.886749+00:00",
+     "first_seen": "2026-11-29T01:45:35.087259+00:00",
      "translated": true,
      "spark": [],
      "change_pct": null,
@@ -2230,26 +2254,21 @@
      "velocity": 0.0
     },
     {
-     "url": "https://arstechnica.com/cars/2026/11/volvos-big-batteries-we-drive-its-updated-2028-plug-in-hybrids/",
-     "title": "بطاريات فولفو الكبيرة: نحن نقود سياراتها الهجينة المحدثة لعام 2028",
-     "summary": "هناك شيء واحد فقط لا نزال لا نعرفه: كم ستكلف؟",
+     "url": "https://9to5mac.com/2026/11/28/apples-excellent-beats-360-headphones-are-finally-on-sale-for-black-friday-weekend/",
+     "title": "سماعات الرأس Beats 360 الممتازة من Apple معروضة أخيرًا للبيع في عطلة نهاية أسبوع الجمعة البيضاء",
+     "summary": "Beats 360، سماعات الرأس Beats الجديدة التي طال انتظارها والقابلة للتخصيص من شركة Apple، حصلت للتو على أول خصم كبير لها",
      "source": "rss",
-     "source_label": "Ars Technica",
-     "image": "",
+     "source_label": "9to5Mac",
+     "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/09/DSC02567.jpg?quality=82&strip=all&w=1500",
      "section": "misc",
      "score": 50.0,
      "raw_score": 0,
-     "first_seen": "2026-11-27T15:49:59.554469+00:00",
+     "first_seen": "2026-11-28T19:18:41.886749+00:00",
      "translated": true,
-     "spark": [
-      0,
-      0,
-      0,
-      0
-     ],
+     "spark": [],
      "change_pct": null,
-     "trajectory": "dead",
-     "confidence": 0.5,
+     "trajectory": "new",
+     "confidence": 0.0,
      "velocity": 0.0
     },
     {
@@ -2268,17 +2287,18 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.5,
+     "confidence": 0.625,
      "velocity": 0.0
     },
     {
-     "url": "https://arstechnica.com/shopping/2026/11/books-bikes-and-the-burbs-these-are-ars-staffs-holiday-gift-picks-for-2026/",
-     "title": "الكتب والدراجات وThe Burbs: هذه هي اختيارات هدايا العطلات لموظفي Ars لعام 2026",
-     "summary": "لقد قمنا باستطلاع آراء موظفي Ars حول شاحناتهم المفضلة هذا العام؛ وهنا القائمة.",
+     "url": "https://arstechnica.com/cars/2026/11/volvos-big-batteries-we-drive-its-updated-2028-plug-in-hybrids/",
+     "title": "بطاريات فولفو الكبيرة: نحن نقود سياراتها الهجينة المحدثة لعام 2028",
+     "summary": "هناك شيء واحد فقط لا نزال لا نعرفه: كم ستكلف؟",
      "source": "rss",
      "source_label": "Ars Technica",
      "image": "",
@@ -2291,42 +2311,25 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.5,
+     "confidence": 0.625,
      "velocity": 0.0
     },
     {
-     "url": "https://9to5mac.com/2026/11/28/best-homekit-black-friday-deals-home-key-locks-adaptive-temperature-more/",
-     "title": "أفضل عروض الجمعة البيضاء لـ HomeKit: أقفال Home Key، وضبط درجة الحرارة التكيفي، والمزيد",
-     "summary": "With AirPods Pro 3 still down at a wild $100",
-     "source": "rss",
-     "source_label": "9to5Mac",
-     "image": "https://9to5mac.com/wp-content/uploads/sites/6/2024/11/homekit-gifts.jpg?quality=82&strip=all&w=1600",
-     "section": "misc",
-     "score": 50.0,
-     "raw_score": 0,
-     "first_seen": "2026-11-28T19:18:41.886749+00:00",
-     "translated": true,
-     "spark": [],
-     "change_pct": null,
-     "trajectory": "new",
-     "confidence": 0.0,
-     "velocity": 0.0
-    },
-    {
-     "url": "https://www.theverge.com/gadgets/1044906/nimble-sharepower-portable-charger-black-friday-2026-deal-sale",
-     "title": "يمكنك توفير 20 دولارًا على شاحن الطاقة المحمول القابل للتقسيم من Nimble بسعة 10000 مللي أمبير في الساعة الآن",
+     "url": "https://www.theverge.com/entertainment/1045450/people-are-pissed-about-shrek-5s-new-look",
+     "title": "الناس غاضبون من المظهر الجديد لـ Shrek 5",
      "summary": "",
      "source": "rss",
      "source_label": "The Verge",
-     "image": "",
+     "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Swiz1XyfhcI-HD.jpg?quality=90&strip=all&crop=0,0,100,100",
      "section": "misc",
      "score": 50.0,
      "raw_score": 0,
-     "first_seen": "2026-11-28T19:18:41.886749+00:00",
+     "first_seen": "2026-11-29T01:45:35.087259+00:00",
      "translated": true,
      "spark": [],
      "change_pct": null,
@@ -2350,11 +2353,54 @@
       0,
       0,
       0,
+      0,
       0
      ],
      "change_pct": null,
      "trajectory": "dead",
-     "confidence": 0.5,
+     "confidence": 0.625,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://arstechnica.com/shopping/2026/11/books-bikes-and-the-burbs-these-are-ars-staffs-holiday-gift-picks-for-2026/",
+     "title": "الكتب والدراجات وThe Burbs: هذه هي اختيارات هدايا العطلات لموظفي Ars لعام 2026",
+     "summary": "لقد قمنا باستطلاع آراء موظفي Ars حول شاحناتهم المفضلة هذا العام؛ وهنا القائمة.",
+     "source": "rss",
+     "source_label": "Ars Technica",
+     "image": "",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-11-27T15:49:59.554469+00:00",
+     "translated": true,
+     "spark": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "change_pct": null,
+     "trajectory": "dead",
+     "confidence": 0.625,
+     "velocity": 0.0
+    },
+    {
+     "url": "https://www.theverge.com/gadgets/1044073/govee-permanent-outdoor-lights-2-black-friday-2026-deal-sale",
+     "title": "يتم خصم 30 بالمائة على مصابيح Govee الخارجية الذكية في الوقت المناسب لقضاء العطلات",
+     "summary": "",
+     "source": "rss",
+     "source_label": "The Verge",
+     "image": "",
+     "section": "misc",
+     "score": 50.0,
+     "raw_score": 0,
+     "first_seen": "2026-11-29T01:45:35.087259+00:00",
+     "translated": true,
+     "spark": [],
+     "change_pct": null,
+     "trajectory": "new",
+     "confidence": 0.0,
      "velocity": 0.0
     }
    ]
@@ -2363,11 +2409,11 @@
  "videos": [
   {
    "url": "https://www.youtube.com/watch?v=qV-JDd4V41k",
-   "title": "لماذا لا ينجح رهان مايكروسوفت على Xbox؟",
+   "title": "لماذا يموت اكس بوكس",
    "channel": "ColdFusion",
    "image": "https://i.ytimg.com/vi/qV-JDd4V41k/hqdefault.jpg",
    "published": "2026-11-28T13:00:00+00:00",
-   "views": 281000,
+   "views": 487000,
    "duration": 1471
   },
   {
@@ -2376,7 +2422,7 @@
    "channel": "Engadget",
    "image": "https://i.ytimg.com/vi/FL6KABTVreg/hqdefault.jpg",
    "published": "2026-11-28T00:00:00+00:00",
-   "views": 4000,
+   "views": 4200,
    "duration": 176
   },
   {
@@ -2394,7 +2440,7 @@
    "channel": "IBM Technology",
    "image": "https://i.ytimg.com/vi/8zo0sFIhTPI/hqdefault.jpg",
    "published": "2026-11-28T00:00:00+00:00",
-   "views": 10000,
+   "views": 11000,
    "duration": 2020
   },
   {
@@ -2403,7 +2449,7 @@
    "channel": "Engadget",
    "image": "https://i.ytimg.com/vi/F6JHI80iFnY/hqdefault.jpg",
    "published": "2026-11-27T00:00:00+00:00",
-   "views": 5500,
+   "views": 5600,
    "duration": 170
   },
   {
@@ -2412,7 +2458,7 @@
    "channel": "MacRumors",
    "image": "https://i.ytimg.com/vi/n-5DBuFOWmM/hqdefault.jpg",
    "published": "2026-11-27T00:00:00+00:00",
-   "views": 6300,
+   "views": 6400,
    "duration": 412
   },
   {
@@ -2421,53 +2467,8 @@
    "channel": "IBM Technology",
    "image": "https://i.ytimg.com/vi/_iTbNy5aOR0/hqdefault.jpg",
    "published": "2026-11-27T00:00:00+00:00",
-   "views": 62000,
+   "views": 63000,
    "duration": 421
-  },
-  {
-   "url": "https://www.youtube.com/watch?v=xP1AjH1Bu3M",
-   "title": "ما هو الغرض من رمز البطارية بجوار منفذ USB؟",
-   "channel": "Engadget",
-   "image": "https://i.ytimg.com/vi/xP1AjH1Bu3M/hqdefault.jpg",
-   "published": "2026-11-26T00:00:00+00:00",
-   "views": 14000,
-   "duration": 113
-  },
-  {
-   "url": "https://www.youtube.com/watch?v=oOZcbHyZhCU",
-   "title": "مراجعة Xiaomi 18 Pro: الكثير من العيوب!",
-   "channel": "Android Authority",
-   "image": "https://i.ytimg.com/vi/oOZcbHyZhCU/hqdefault.jpg",
-   "published": "2026-11-26T00:00:00+00:00",
-   "views": 59000,
-   "duration": 495
-  },
-  {
-   "url": "https://www.youtube.com/watch?v=ZrlJAiwYuBo",
-   "title": "الجمعة السوداء 2026: عروض التكنولوجيا غير التابعة لشركة Apple التي سأشتريها بالفعل",
-   "channel": "MacRumors",
-   "image": "https://i.ytimg.com/vi/ZrlJAiwYuBo/hqdefault.jpg",
-   "published": "2026-11-26T00:00:00+00:00",
-   "views": 30000,
-   "duration": 501
-  },
-  {
-   "url": "https://www.youtube.com/watch?v=51rbs_HA3m4",
-   "title": "عملية البحث عن الأخطاء من OpenAI بقيمة 1.2 مليون دولار، وGrok Bot بعد البرامج الضارة المظلمة وOptimizely",
-   "channel": "IBM Technology",
-   "image": "https://i.ytimg.com/vi/51rbs_HA3m4/hqdefault.jpg",
-   "published": "2026-11-26T00:00:00+00:00",
-   "views": 13000,
-   "duration": 1664
-  },
-  {
-   "url": "https://www.youtube.com/watch?v=UWvObtGg6Rk",
-   "title": "السبب الحقيقي وراء طي مجلس إدارة NVIDIA",
-   "channel": "ColdFusion",
-   "image": "https://i.ytimg.com/vi/UWvObtGg6Rk/hqdefault.jpg",
-   "published": "2026-11-26T00:00:00+00:00",
-   "views": 1000000,
-   "duration": 1133
   }
  ]
 }
