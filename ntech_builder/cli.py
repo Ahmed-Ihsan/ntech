@@ -14,8 +14,9 @@ from zoneinfo import ZoneInfo
 from trend_radar.models import SourceType
 from trend_radar.translate import Translator
 
+from ntech_builder.ai import filter_selection, load_decisions, run_jev, save_decisions
 from ntech_builder.collect import collect, load_offline
-from ntech_builder.config import ConfigError, load_config
+from ntech_builder.config import Config, ConfigError, load_config
 from ntech_builder.curate import curate, fresh_videos, select
 from ntech_builder.history import History
 from ntech_builder.issue import (
@@ -30,6 +31,7 @@ from ntech_builder.pdf import make_pdf
 from ntech_builder.render import render_site
 
 TRANSLATIONS_CACHE = "translations_ar.json"
+AI_DECISIONS = "ai_decisions.json"
 
 
 def _stored_pdfs(pdf_dir: Path, archive: list[Issue]) -> dict[date, str]:
@@ -76,6 +78,31 @@ def restore_name_titles(items: list) -> None:
         original = str(item.extra.get("original_title") or item.title)
         item.title = original
         item.extra["original_title"] = original
+
+
+def _select_with_ai(
+    curated: list, cfg: Config, history: History, path: Path
+) -> tuple[list, list]:
+    decisions = load_decisions(path)
+
+    def judge(records: list[dict]) -> dict:
+        verdicts = run_jev(records, cfg)
+        decisions.update(verdicts)
+        # Saved per batch: judging takes minutes, so an interrupted build keeps its work.
+        # History drops old URLs, which keeps the verdict file from growing forever.
+        save_decisions(path, {url: v for url, v in decisions.items() if history.first_seen(url)})
+        return verdicts
+
+    kept, rejected = filter_selection(curated, cfg, decisions, judge)
+    if len(kept) < cfg.min_items:
+        unfiltered = select(curated, cfg)
+        if len(unfiltered) >= cfg.min_items:
+            print(
+                f"الفرز بالذكاء الاصطناعي أبقى {len(kept)} فقط؛ تجاهل الفرز في هذا البناء.",
+                file=sys.stderr,
+            )
+            return unfiltered, []
+    return kept, rejected
 
 
 def _render_or_abort(out: Path, current: Issue, archive: list[Issue], cfg, pdfs) -> bool:
@@ -127,8 +154,11 @@ def _build(args: argparse.Namespace) -> int:
         history.record(item.url, item.score, now)
 
     curated, drops = curate(items, cfg, history, now)
-    kept = select(curated, cfg)
-    drops["over_cap"] = len(curated) - len(kept)
+    if cfg.ai_enabled and not args.offline:
+        kept, rejected = _select_with_ai(curated, cfg, history, data_dir / AI_DECISIONS)
+    else:
+        kept, rejected = select(curated, cfg), []
+    drops["over_cap"] = len(curated) - len(kept) - len(rejected)
     if len(kept) < cfg.min_items:
         print(
             f"عدد العناصر بعد الفلترة ({len(kept)}) أقل من الحد الأدنى ({cfg.min_items})."
@@ -182,6 +212,10 @@ def _build(args: argparse.Namespace) -> int:
         + ", ".join(f"{name}: {count}" for name, count in sorted(per_source.items()))
     )
     print("المحذوف: " + ", ".join(f"{reason}: {count}" for reason, count in drops.items()))
+    if rejected:
+        print(f"استبعد الذكاء الاصطناعي: {len(rejected)}")
+        for item in rejected:
+            print(f"  - {item.extra.get('original_title') or item.title}")
     print("الأقسام: " + ", ".join(f"{s.name}: {len(s.stories)}" for s in current.sections))
     print(f"المدة: {duration:.1f} ثانية")
     return 0

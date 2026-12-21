@@ -313,3 +313,25 @@ def test_unknown_timezone(tmp_path):
     with pytest.raises(ConfigError) as exc_info:
         load_config(path)
     assert "site.timezone" in str(exc_info.value)
+
+
+def test_ai_defaults_to_disabled(tmp_path):
+    path = tmp_path / "c.yaml"
+    path.write_text("", encoding="utf-8")
+    cfg = load_config(path)
+    assert (cfg.ai_enabled, cfg.ai_min_tech, cfg.ai_max_promo) == (False, 0.2, 0.7)
+
+
+def test_ai_section_is_read(tmp_path):
+    path = tmp_path / "c.yaml"
+    path.write_text("ai:\n  enabled: true\n  jev_dir: /m\n  max_promo: 0.8\n", encoding="utf-8")
+    cfg = load_config(path)
+    assert (cfg.ai_enabled, cfg.ai_jev_dir, cfg.ai_max_promo) == (True, "/m", 0.8)
+
+
+@pytest.mark.parametrize("line", ["min_tech: 1.5", "max_promo: -0.1", "enabled: 3"])
+def test_ai_rejects_bad_values(tmp_path, line):
+    path = tmp_path / "c.yaml"
+    path.write_text(f"ai:\n  {line}\n", encoding="utf-8")
+    with pytest.raises(ConfigError, match="ai\\."):
+        load_config(path)

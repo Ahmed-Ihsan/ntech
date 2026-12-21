@@ -5,10 +5,13 @@ import shutil
 from pathlib import Path
 from typing import ClassVar
 
+import pytest
 from conftest import FIXTURES_DIR, make_item
 from trend_radar.models import SourceType
 
 from ntech_builder import cli
+from ntech_builder.ai import Verdict
+from ntech_builder.collect import load_offline
 from ntech_builder.issue import Issue
 from ntech_builder.pdf import make_pdf
 
@@ -357,3 +360,92 @@ def test_restore_name_titles_keeps_repo_and_product_names():
     cli.restore_name_titles(items)
 
     assert [item.title for item in items] == ["owner/repo", "Voicera", "مترجم A story"]
+
+
+def _ai_build_args(tmp_path: Path, monkeypatch) -> list[str]:
+    monkeypatch.setattr(cli, "make_pdf", _no_pdf)
+    monkeypatch.setattr(cli, "collect", lambda cfg: (load_offline(Path(FIXTURE)), []))
+    config = tmp_path / "ai.yaml"
+    config.write_text(
+        "build:\n  min_items: 5\n  translate: false\nai:\n  enabled: true\n", encoding="utf-8"
+    )
+    data, out = tmp_path / "data", tmp_path / "site"
+    online = [arg for arg in _offline_args(data, out) if arg not in ("--offline", FIXTURE)]
+    return [*online, "--config", str(config)]
+
+
+def _story_urls(data: Path) -> set[str]:
+    issue = Issue.from_dict(json.loads((data / "current.json").read_text(encoding="utf-8")))
+    return {story.url for section in issue.sections for story in section.stories}
+
+
+def test_build_drops_rejected_stories(tmp_path, monkeypatch, capsys):
+    rejected: list[dict] = []
+
+    def judge(records, cfg):
+        if not rejected:
+            rejected.append(next(r for r in records if r["source"] != "youtube"))
+        return {
+            r["url"]: Verdict(0.0 if r["url"] == rejected[0]["url"] else 0.9, 0.0)
+            for r in records
+        }
+
+    monkeypatch.setattr(cli, "run_jev", judge)
+
+    code = cli.main(_ai_build_args(tmp_path, monkeypatch))
+
+    assert code == 0
+    assert rejected[0]["url"] not in _story_urls(tmp_path / "data")
+    assert rejected[0]["url"] in (tmp_path / "data" / "ai_decisions.json").read_text("utf-8")
+    output = capsys.readouterr().out
+    assert "استبعد الذكاء الاصطناعي: 1" in output
+    assert rejected[0]["title"] in output
+
+
+def test_build_ignores_ai_when_it_rejects_everything(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(
+        cli, "run_jev", lambda records, cfg: {r["url"]: Verdict(0.0, 1.0) for r in records}
+    )
+
+    code = cli.main(_ai_build_args(tmp_path, monkeypatch))
+
+    assert code == 0
+    assert len(_story_urls(tmp_path / "data")) >= 5
+    assert "تجاهل الفرز" in capsys.readouterr().err
+
+
+def test_offline_build_never_calls_model(tmp_path, monkeypatch):
+    def judge(records, cfg):
+        raise AssertionError("offline builds must not run the model")
+
+    args = _ai_build_args(tmp_path, monkeypatch)
+    monkeypatch.setattr(cli, "run_jev", judge)
+
+    code = cli.main([*args, "--offline", FIXTURE])
+
+    assert code == 0
+    assert not (tmp_path / "data" / "ai_decisions.json").exists()
+
+
+def test_verdicts_survive_an_interrupted_build(tmp_path, monkeypatch):
+    rounds: list[list[dict]] = []
+
+    def judge(records, cfg):
+        rounds.append(records)
+        if len(rounds) > 1:
+            raise KeyboardInterrupt
+        first = next(r for r in records if r["source"] != "youtube")
+        return {r["url"]: Verdict(0.0 if r is first else 0.9, 0.0) for r in records}
+
+    args = _ai_build_args(tmp_path, monkeypatch)
+    config = tmp_path / "ai.yaml"
+    config.write_text(
+        config.read_text("utf-8") + "issue:\n  max_stories: 10\n  max_source_share: 1.0\n", "utf-8"
+    )
+    monkeypatch.setattr(cli, "run_jev", judge)
+
+    with pytest.raises(KeyboardInterrupt):
+        cli.main(args)
+
+    saved = json.loads((tmp_path / "data" / "ai_decisions.json").read_text("utf-8"))
+    assert {r["url"] for r in rounds[0]} == set(saved)

@@ -65,6 +65,14 @@ issue:
   max_stories: 80
   max_source_share: 0.25
   max_per_section: 20
+# A local decision model drops non-tech and promotional stories. Offline builds
+# skip it, and a build still completes when the model is missing.
+ai:
+  enabled: true
+  jev_dir: ~/models/jev-v3-gguf
+  python: python3        # needs the tokenizers and numpy packages
+  min_tech: 0.2
+  max_promo: 0.7
 filters:
   min_score: 20
   max_age_hours: 72

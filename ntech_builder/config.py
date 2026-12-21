@@ -150,6 +150,11 @@ class Config:
     max_stories: int = 80
     max_source_share: float = 0.25
     max_per_section: int = 20
+    ai_enabled: bool = False
+    ai_jev_dir: str = "~/models/jev-v3-gguf"
+    ai_python: str = "python3"
+    ai_min_tech: float = 0.2
+    ai_max_promo: float = 0.7
 
 
 def _string(section: dict, key: str, dotted: str, default: str) -> str:
@@ -227,6 +232,13 @@ def _share(section: dict, key: str, dotted: str, default: float) -> float:
     return value
 
 
+def _probability(section: dict, key: str, dotted: str, default: float) -> float:
+    value = _number(section, key, dotted, default)
+    if not 0 <= value <= 1:
+        raise ConfigError(f"{dotted} must be between 0 and 1")
+    return value
+
+
 def _section(raw: dict, name: str) -> dict:
     value = raw.get(name)
     if value is None:
@@ -301,6 +313,7 @@ def load_config(path: Path) -> Config:
     ranking = _section(raw, "ranking")
     issue = _section(raw, "issue")
     youtube = _section(raw, "youtube")
+    ai = _section(raw, "ai")
 
     spam_patterns = _string_list(
         filters, "spam_patterns", "filters.spam_patterns", _DEFAULT_SPAM_PATTERNS
@@ -348,4 +361,9 @@ def load_config(path: Path) -> Config:
         max_stories=_positive_integer(issue, "max_stories", "issue.max_stories", 80),
         max_source_share=_share(issue, "max_source_share", "issue.max_source_share", 0.25),
         max_per_section=_positive_integer(issue, "max_per_section", "issue.max_per_section", 20),
+        ai_enabled=_boolean(ai, "enabled", "ai.enabled", False),
+        ai_jev_dir=_string(ai, "jev_dir", "ai.jev_dir", "~/models/jev-v3-gguf"),
+        ai_python=_string(ai, "python", "ai.python", "python3"),
+        ai_min_tech=_probability(ai, "min_tech", "ai.min_tech", 0.2),
+        ai_max_promo=_probability(ai, "max_promo", "ai.max_promo", 0.7),
     )
