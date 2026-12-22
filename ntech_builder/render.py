@@ -1,5 +1,6 @@
 """Render issues into the static site, written atomically."""
 
+import hashlib
 import re
 import shutil
 from collections import Counter
@@ -15,7 +16,9 @@ from ntech_builder.curate import is_arabic
 from ntech_builder.feed import build_feed
 from ntech_builder.labs import LabEntry
 from ntech_builder.layout import front_page, is_repository, page_urls
-from ntech_builder.models import SECTION_SHORT_NAMES, SECTIONS, Issue, Video
+from ntech_builder.models import SECTIONS, Issue, Story, Video
+from ntech_builder.nav import build_nav
+from ntech_builder.sources import source_groups
 
 WEEKDAY_NAMES = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"]
 MONTH_NAMES = [
@@ -34,6 +37,7 @@ MONTH_NAMES = [
 ]
 LAB_KIND_NAMES = {"news": "أخبار", "research": "أبحاث", "engineering": "هندسة"}
 LAB_STRIP_COUNT = 5
+STATIC_DIR = Path(__file__).parent / "static"
 # A full stop inside a number (3.5) is not followed by a space.
 _SENTENCE_END_RE = re.compile(r"[.!?؟](?=\s|$)")
 
@@ -216,6 +220,12 @@ def _labs_page(entries: list[LabEntry], issue: Issue, cfg: Config) -> dict:
     }
 
 
+def static_url(name: str) -> str:
+    """The file's address, changed with its content: a page never meets a cached older style."""
+    digest = hashlib.sha256((STATIC_DIR / name).read_bytes()).hexdigest()[:10]
+    return f"static/{name}?v={digest}"
+
+
 def _environment() -> Environment:
     env = Environment(loader=PackageLoader("ntech_builder", "templates"), autoescape=True)
     env.filters["ar_date"] = arabic_date
@@ -231,8 +241,8 @@ def _environment() -> Environment:
     # text itself, not the story-level translated flag (which gates lead choice).
     env.tests["arabic"] = is_arabic
     env.tests["repository"] = is_repository
+    env.globals["static_url"] = static_url
     env.globals["section_names"] = {slug: name for _topic, slug, name in SECTIONS}
-    env.globals["section_short"] = SECTION_SHORT_NAMES
     return env
 
 
@@ -267,6 +277,7 @@ def _render_into(
     cfg: Config,
     pdfs: dict,
     labs: list[LabEntry],
+    pool: list[Story],
 ) -> None:
     env = _environment()
     shared = {
@@ -275,16 +286,25 @@ def _render_into(
         "nav_sections": current.sections,
         "archive": archive,
         "pdfs": pdfs,
-        "has_videos": bool(current.videos),
         "has_labs": bool(labs),
+        "has_mine": bool(pool),
         "lab_names": {company.slug: company.name for company in cfg.labs},
         "lab_kinds": LAB_KIND_NAMES,
     }
 
+    present = {"home"} | {section.slug for section in current.sections}
+    if labs:
+        present.add("labs")
+    if current.videos:
+        present.add("videos")
+    if pool:
+        present.add("mine")
+
     def page(rel_path: str, template: str, **extra) -> None:
         path = tmp_dir / rel_path
         path.parent.mkdir(parents=True, exist_ok=True)
-        rendered = env.get_template(template).render(**shared, **extra)
+        nav = build_nav(present, extra.get("active"))
+        rendered = env.get_template(template).render(**shared, nav=nav, **extra)
         path.write_text(rendered, encoding="utf-8")
 
     home = _edition(cfg, current, "", "home", None)
@@ -297,6 +317,14 @@ def _render_into(
             "labs.html",
             **_labs_page(labs, current, cfg),
             **_edition(cfg, current, "", "labs", None),
+        )
+    if pool:
+        page(
+            "mine.html",
+            "mine.html",
+            stories=pool,
+            source_groups=source_groups(cfg, pool),
+            **_edition(cfg, current, "", "mine", None),
         )
     for section in current.sections:
         page(
@@ -327,7 +355,7 @@ def _render_into(
     page("archive.html", "archive.html", **_edition(cfg, current, "", None, None))
     page("print.html", "edition.html", **_print_edition(current), **_edition(cfg, current, "", None, None))
     (tmp_dir / "feed.xml").write_text(build_feed(current, cfg), encoding="utf-8")
-    shutil.copytree(Path(__file__).parent / "static", tmp_dir / "static")
+    shutil.copytree(STATIC_DIR, tmp_dir / "static")
 
 
 def render_site(
@@ -337,12 +365,13 @@ def render_site(
     cfg: Config,
     pdfs: dict[date, str],
     labs: list[LabEntry] | tuple = (),
+    pool: list[Story] | tuple = (),
 ) -> None:
     out_dir = Path(out_dir)
     tmp_dir = out_dir.with_name(out_dir.name + ".tmp")
     try:
         shutil.rmtree(tmp_dir, ignore_errors=True)
-        _render_into(tmp_dir, current, archive, cfg, pdfs, list(labs))
+        _render_into(tmp_dir, current, archive, cfg, pdfs, list(labs), list(pool))
     except BaseException:
         shutil.rmtree(tmp_dir, ignore_errors=True)
         raise

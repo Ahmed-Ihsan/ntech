@@ -119,6 +119,112 @@
     try { localStorage.setItem("ntech-labs-seen", new Date(newest).toISOString()); } catch (e) { /* storage unavailable */ }
   });
 
+  // ---------- Reader's sources ----------
+  // Only the stopped names are kept, so a source added later starts switched on.
+  const STOPPED_KEY = "ntech-stopped-sources";
+  function readStopped() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STOPPED_KEY));
+      if (Array.isArray(saved)) return new Set(saved.filter((name) => typeof name === "string"));
+    } catch (e) { /* storage unavailable, or the value is not ours */ }
+    return new Set();
+  }
+  function saveStopped(stopped) {
+    try { localStorage.setItem(STOPPED_KEY, JSON.stringify([...stopped])); } catch (e) { /* storage unavailable */ }
+  }
+
+  // Another open tab changed the choice; without this, saving here would undo it.
+  function onChoiceElsewhere(callback) {
+    window.addEventListener("storage", (event) => {
+      // The key is null when the whole storage was cleared.
+      if (event.key === STOPPED_KEY || event.key === null) callback();
+    });
+  }
+
+  // The picker ships hidden so the feed stays complete without scripts.
+  document.querySelectorAll("[data-source-picker]").forEach((picker) => {
+    const boxes = [...picker.querySelectorAll("input[type=checkbox]")];
+    const items = [...document.querySelectorAll(".feed-list > li")];
+    const empty = document.querySelector("[data-source-empty]");
+    const count = picker.querySelector("[data-source-count]");
+    let stopped = readStopped();
+
+    function apply() {
+      // A restored form can disagree with the set, so the boxes are set from it too.
+      boxes.forEach((box) => { box.checked = !stopped.has(box.value); });
+      items.forEach((item) => { item.hidden = stopped.has(item.dataset.source); });
+      empty.hidden = items.some((item) => !item.hidden);
+      const running = boxes.filter((box) => box.checked).length;
+      count.textContent = `${running} من ${boxes.length} مصدرًا مشغّلة`;
+    }
+    function keep(changed) {
+      changed.forEach((box) => {
+        if (box.checked) stopped.delete(box.value);
+        else stopped.add(box.value);
+      });
+      saveStopped(stopped);
+      apply();
+    }
+    picker.addEventListener("change", (event) => keep([event.target]));
+    picker.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-group-all]");
+      if (!button) return;
+      const changed = [...button.closest("fieldset").querySelectorAll("input")];
+      changed.forEach((box) => { box.checked = button.dataset.groupAll === "on"; });
+      keep(changed);
+    });
+    // Also fires after the browser restores form values, which apply() then overrides.
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) stopped = readStopped();
+      apply();
+    });
+    onChoiceElsewhere(() => { stopped = readStopped(); apply(); });
+    apply();
+    picker.hidden = false;
+  });
+
+  function hiddenSentence(n) {
+    if (n === 1) return "أُخفيت قصة واحدة من مصادر أوقفتها";
+    if (n === 2) return "أُخفيت قصتان من مصادر أوقفتها";
+    const few = n % 100 >= 3 && n % 100 <= 10;
+    return `أُخفيت ${n} ${few ? "قصص" : "قصة"} من مصادر أوقفتها`;
+  }
+
+  // Section pages keep their layout; the stopped stories just drop out of it.
+  document.querySelectorAll("[data-source-note]").forEach((note) => {
+    const stories = [...document.querySelectorAll("main [data-source]")];
+    const link = note.querySelector("a");
+    // Stories shown on request stay shown for the visit, or until the choice changes.
+    const shownKey = `ntech-shown:${location.pathname}`;
+    let applied = "";
+
+    function shownFor(choice) {
+      try { return sessionStorage.getItem(shownKey) === choice; } catch (e) { return false; }
+    }
+    function apply() {
+      const stopped = readStopped();
+      applied = JSON.stringify([...stopped]);
+      const shown = shownFor(applied);
+      stories.forEach((story) => { story.hidden = !shown && stopped.has(story.dataset.source); });
+      const gone = stories.filter((story) => story.hidden).length;
+      note.hidden = gone === 0;
+      note.querySelector("span").textContent = hiddenSentence(gone);
+      if (link) link.hidden = gone < stories.length;
+    }
+    note.querySelector("button").addEventListener("click", () => {
+      stories.forEach((story) => { story.hidden = false; });
+      note.hidden = true;
+      try { sessionStorage.setItem(shownKey, applied); } catch (e) { /* storage unavailable */ }
+    });
+    function refresh() {
+      if (JSON.stringify([...readStopped()]) !== applied) apply();
+    }
+    // A return through history restores the page as it was left, with an older choice.
+    window.addEventListener("pageshow", (event) => { if (event.persisted) refresh(); });
+    onChoiceElsewhere(refresh);
+    apply();
+  });
+
   // ---------- PDF export (browser print → Save as PDF) ----------
   const originalTitle = document.title;
   document.querySelectorAll(".print-source").forEach((el) => {

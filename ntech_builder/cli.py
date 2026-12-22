@@ -14,7 +14,14 @@ from zoneinfo import ZoneInfo
 from trend_radar.models import SourceType
 from trend_radar.translate import Translator
 
-from ntech_builder.ai import filter_selection, load_decisions, run_jev, save_decisions
+from ntech_builder.ai import (
+    filter_selection,
+    judge_rest,
+    load_decisions,
+    run_jev,
+    save_decisions,
+    without_rejected,
+)
 from ntech_builder.collect import collect, load_offline
 from ntech_builder.config import Config, ConfigError, load_config
 from ntech_builder.curate import curate, fresh_videos, select
@@ -25,6 +32,7 @@ from ntech_builder.issue import (
     issue_number,
     load_archive,
     save_current,
+    to_story,
 )
 from ntech_builder.labs import entries_from_items, load_labs, merge, save_labs
 from ntech_builder.models import Issue
@@ -106,11 +114,15 @@ def _add_previews(
 
 def _select_with_ai(
     curated: list, cfg: Config, history: History, path: Path
-) -> tuple[list, list]:
+) -> tuple[list, list, list]:
+    """The issue's items, the ones the model turned down, and every item it has not."""
     decisions = load_decisions(path)
+    model_works = True
 
     def judge(records: list[dict]) -> dict:
+        nonlocal model_works
         verdicts = run_jev(records, cfg)
+        model_works = bool(verdicts)
         decisions.update(verdicts)
         # Saved per batch: judging takes minutes, so an interrupted build keeps its work.
         # History drops old URLs, which keeps the verdict file from growing forever.
@@ -125,15 +137,17 @@ def _select_with_ai(
                 f"الفرز بالذكاء الاصطناعي أبقى {len(kept)} فقط؛ تجاهل الفرز في هذا البناء.",
                 file=sys.stderr,
             )
-            return unfiltered, []
-    return kept, rejected
+            return unfiltered, [], curated
+    if model_works:
+        judge_rest(curated, decisions, judge)
+    return kept, rejected, without_rejected(curated, cfg, decisions)
 
 
 def _render_or_abort(
-    out: Path, current: Issue, archive: list[Issue], cfg, pdfs, labs: list
+    out: Path, current: Issue, archive: list[Issue], cfg, pdfs, labs: list, pool: list
 ) -> bool:
     try:
-        render_site(out, current, archive, cfg, pdfs, labs=labs)
+        render_site(out, current, archive, cfg, pdfs, labs=labs, pool=pool)
     except Exception as exc:  # noqa: BLE001 — template/IO errors are arbitrary; report and keep the old site
         print(f"تعذّر توليد الموقع: {exc}", file=sys.stderr)
         return False
@@ -188,9 +202,11 @@ def _build(args: argparse.Namespace) -> int:
 
     curated, drops = curate(items, cfg, history, now)
     if cfg.ai_enabled and not args.offline:
-        kept, rejected = _select_with_ai(curated, cfg, history, data_dir / AI_DECISIONS)
+        kept, rejected, candidates = _select_with_ai(
+            curated, cfg, history, data_dir / AI_DECISIONS
+        )
     else:
-        kept, rejected = select(curated, cfg), []
+        kept, rejected, candidates = select(curated, cfg), [], curated
     drops["over_cap"] = len(curated) - len(kept) - len(rejected)
     if len(kept) < cfg.min_items:
         print(
@@ -214,11 +230,13 @@ def _build(args: argparse.Namespace) -> int:
         videos=fresh_videos(items, cfg, now),
     )
     archive = load_archive(data_dir / "issues")
+    # Converted after the previews, which fill in the selected items in place.
+    pool = [to_story(item, history) for item in candidates]
 
     pdf_dir = data_dir / "pdfs"
     pdf_dir.mkdir(parents=True, exist_ok=True)
     pdfs = _stored_pdfs(pdf_dir, archive)
-    if not _render_or_abort(out, current, archive, cfg, pdfs, lab_entries):
+    if not _render_or_abort(out, current, archive, cfg, pdfs, lab_entries, pool):
         return 1
     _copy_pdfs(pdf_dir, out, archive)
 
@@ -232,7 +250,7 @@ def _build(args: argparse.Namespace) -> int:
             pdfs[issue.date] = stored.name
             produced = True
     if produced:
-        if not _render_or_abort(out, current, archive, cfg, pdfs, lab_entries):
+        if not _render_or_abort(out, current, archive, cfg, pdfs, lab_entries, pool):
             return 1
         _copy_pdfs(pdf_dir, out, archive)
 
@@ -255,6 +273,12 @@ def _build(args: argparse.Namespace) -> int:
         print(f"استبعد الذكاء الاصطناعي: {len(rejected)}")
         for item in rejected:
             print(f"  - {item.extra.get('original_title') or item.title}")
+    chosen = {item.url for item in [*candidates, *rejected]}
+    left_out = [item for item in curated if item.url not in chosen]
+    if left_out:
+        print(f"استُبعد من «خلاصتي»: {len(left_out)}")
+        for item in left_out:
+            print(f"  - {item.extra.get('original_title') or item.title}")
     if lab_entries:
         print(f"المختبرات: {len(lab_entries)} منشورًا")
     if undated:
@@ -264,9 +288,20 @@ def _build(args: argparse.Namespace) -> int:
     return 0
 
 
+class _SiteHandler(SimpleHTTPRequestHandler):
+    def end_headers(self) -> None:
+        # Without it a browser guesses how long to keep a page, and shows an old
+        # build after a new one.
+        self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
+
+def site_server(out: Path, port: int) -> ThreadingHTTPServer:
+    return ThreadingHTTPServer(("127.0.0.1", port), partial(_SiteHandler, directory=str(out)))
+
+
 def _serve(args: argparse.Namespace) -> int:
-    handler = partial(SimpleHTTPRequestHandler, directory=str(Path(args.out)))
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), handler)
+    server = site_server(Path(args.out), args.port)
     print(f"عرض الموقع على http://localhost:{args.port}/")
     try:
         server.serve_forever()

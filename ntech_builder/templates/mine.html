@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "partials/story_card.html" import item %}
+
+{% block title %}خلاصتي | {{ cfg.title }}{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <header class="page-head">
+    <h1>خلاصتي</h1>
+    <p>قصص من مصادرك، الأهم أولًا</p>
+  </header>
+
+  <details class="source-picker" data-source-picker hidden>
+    <summary>اختر مصادرك <span data-source-count></span></summary>
+    {% for group in source_groups %}
+    <fieldset>
+      <legend>{{ group.label }}</legend>
+      <p class="source-all">
+        <button type="button" data-group-all="on">تشغيل الكل</button>
+        <button type="button" data-group-all="off">إيقاف الكل</button>
+      </p>
+      <div class="source-list">
+        {% for name, count in group.sources %}
+        <label><input type="checkbox" value="{{ name }}" checked> <bdi>{{ name }}</bdi> <span>{{ count }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+  </details>
+  <p class="source-empty" data-source-empty role="status" hidden>لا قصص من المصادر المشغّلة. شغّل مصادر أخرى من «اختر مصادرك».</p>
+
+  <ul class="index feed-list">
+    {% for story in stories %}
+    <li data-source="{{ story.source_name }}">{{ item(story, root, level="h2", summary=150) }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

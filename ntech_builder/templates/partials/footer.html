@@ -13,6 +13,7 @@
       <div>
         <h2>المجلة</h2>
         <ul>
+          {% if has_mine %}<li><a href="{{ root }}mine.html">خلاصتي</a></li>{% endif %}
           {% if has_labs %}<li><a href="{{ root }}labs.html">المختبرات</a></li>{% endif %}
           <li><a href="{{ root }}archive.html">أرشيف الأعداد</a></li>
           <li><a href="{{ root }}feed.xml">تغذية RSS</a></li>

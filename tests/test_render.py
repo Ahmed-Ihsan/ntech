@@ -8,6 +8,7 @@ import jinja2
 import pytest
 from trend_radar.models import IntelItem
 
+from ntech_builder import render
 from ntech_builder.config import Config
 from ntech_builder.curate import curate
 from ntech_builder.feed import build_feed
@@ -245,8 +246,18 @@ def test_relative_paths(site, issue):
     slug = issue.sections[0].slug
     index_html = (site / "index.html").read_text(encoding="utf-8")
     section_html = (site / "sections" / f"{slug}.html").read_text(encoding="utf-8")
-    assert 'href="static/styles.css"' in index_html
-    assert 'href="../static/styles.css"' in section_html
+    assert 'href="static/styles.css?v=' in index_html
+    assert 'href="../static/styles.css?v=' in section_html
+
+
+def test_static_addresses_change_with_the_file(tmp_path, monkeypatch):
+    monkeypatch.setattr(render, "STATIC_DIR", tmp_path)
+    (tmp_path / "app.js").write_text("one", encoding="utf-8")
+    before = render.static_url("app.js")
+    (tmp_path / "app.js").write_text("two", encoding="utf-8")
+
+    assert before.startswith("static/app.js?v=")
+    assert render.static_url("app.js") != before
 
 
 def test_archive_lists_issues_with_pdf(tmp_path, issue):
@@ -261,14 +272,14 @@ def test_archive_lists_issues_with_pdf(tmp_path, issue):
     assert 'href="ntech-2026-10-08.pdf" download' in issue_html
     # The PDF sits beside its issue, not at the site root.
     assert 'href="issues/2026-10-08/ntech-2026-10-08.pdf" download' in archive_html
-    assert 'href="../../static/styles.css"' in issue_html
+    assert 'href="../../static/styles.css?v=' in issue_html
 
 
 def test_print_edition_for_archived_issue(tmp_path, issue):
     out = tmp_path / "site"
     render_site(out, issue, [issue], Config(), {})
     edition = (out / "issues" / issue.date.isoformat() / "print.html").read_text(encoding="utf-8")
-    assert 'href="../../static/edition.css"' in edition
+    assert 'href="../../static/edition.css?v=' in edition
     assert (out / "static" / "edition.css").is_file()
     assert f"العدد {issue.number}" in edition
     assert 'class="cover"' in edition and 'class="back"' in edition
@@ -309,7 +320,7 @@ def test_download_button_opens_print_edition(tmp_path, issue):
     archived_html = (out / "issues" / "2026-10-08" / "index.html").read_text(encoding="utf-8")
     assert 'href="print.html#print"' in archived_html
     edition = (out / "print.html").read_text(encoding="utf-8")
-    assert 'href="static/edition.css"' in edition
+    assert 'href="static/edition.css?v=' in edition
     assert f"العدد {issue.number}" in edition
 
 
@@ -434,10 +445,9 @@ def test_labs_page_tab_and_entry(tmp_path, issue):
     assert 'data-company="anthropic"' in page
     assert 'data-company="openai"' not in page
     assert "data-lab-controls hidden" in page
-    index = (out / "index.html").read_text(encoding="utf-8")
-    nav = index[index.index('class="sections"'):index.index("</nav>")]
-    assert nav.index("الرئيسية") < nav.index("labs.html") < nav.index("sections/")
-    assert "من المختبرات" in index
+    nav = page[page.index('class="sections"') : page.index("</nav>")]
+    assert 'href="labs.html" aria-current="page">المختبرات</a>' in nav
+    assert "من المختبرات" in (out / "index.html").read_text(encoding="utf-8")
 
 
 def test_day_headings_follow_site_timezone(tmp_path, issue):
@@ -484,3 +494,40 @@ def test_strip_skips_a_variant_of_an_address_on_the_page(tmp_path, issue):
     strip = index[index.index('class="wrap lab-strip"'):].split("</section>")[0]
     assert "utm_source" not in strip
     assert strip.count("<li") == 1
+
+
+def test_section_page_marks_its_group_and_itself(tmp_path, issue):
+    issue.sections = [
+        Section(slug, slug, [synthetic_story(f"https://example.com/{slug}", "عنوان", slug)])
+        for slug in ("web", "lang")
+    ]
+    out = tmp_path / "site"
+    render_site(out, issue, [], Config(), {})
+    html = (out / "sections" / "lang.html").read_text(encoding="utf-8")
+    assert 'href="../sections/web.html" aria-current="true">التطوير</a>' in html
+    assert 'href="../sections/lang.html" aria-current="page">البرمجة</a>' in html
+    assert 'class="members wrap"' not in (out / "index.html").read_text(encoding="utf-8")
+
+
+def test_mine_page_lists_the_pool_by_source(tmp_path, issue):
+    story = synthetic_story("https://example.com/pool", "<b>x</b>", "web")
+    story.source_label = "Tom's Hardware"
+    out = tmp_path / "site"
+    render_site(out, issue, [], Config(), {}, pool=[story])
+    html = (out / "mine.html").read_text(encoding="utf-8")
+    assert 'data-source="Tom&#39;s Hardware"' in html
+    assert 'value="Tom&#39;s Hardware"' in html
+    assert "&lt;b&gt;x&lt;/b&gt;" in html
+    assert 'href="mine.html" aria-current="page">خلاصتي</a>' in html
+
+
+def test_without_a_pool_there_is_no_mine_page(site):
+    assert not (site / "mine.html").exists()
+    assert "mine.html" not in (site / "index.html").read_text(encoding="utf-8")
+
+
+def test_section_page_names_each_story_source(site, issue):
+    section = issue.sections[0]
+    html = (site / "sections" / f"{section.slug}.html").read_text(encoding="utf-8")
+    assert html.count('data-source="') == len(section.stories)
+    assert "data-source-note" in html

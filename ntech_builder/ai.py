@@ -15,6 +15,8 @@ from ntech_builder.curate import clean_summary, select
 WORKER = Path(__file__).with_name("jev_worker.py")
 TIMEOUT_BASE_SECONDS = 60
 TIMEOUT_PER_ITEM_SECONDS = 20
+# Verdicts are saved after each batch, so an interrupted build loses at most this many.
+JUDGE_BATCH = 40
 # Huge integers and deeply nested JSON raise outside ValueError.
 _UNREADABLE = (KeyError, TypeError, ValueError, OverflowError, RecursionError)
 
@@ -136,6 +138,28 @@ def _turned_down(item: IntelItem, verdict: Verdict | None, cfg: Config) -> bool:
         return True
     # A repository describes itself, which the model reads as promotion.
     return item.source is not SourceType.GITHUB and verdict.promo >= cfg.ai_max_promo
+
+
+def judge_rest(items: list[IntelItem], decisions: dict[str, Verdict], judge: Judge) -> None:
+    """Judge the items the selection never reached, adding their verdicts to ``decisions``."""
+    pending = [item for item in items if _judgeable(item) and item.url not in decisions]
+    for start in range(0, len(pending), JUDGE_BATCH):
+        verdicts = judge([_record(item) for item in pending[start : start + JUDGE_BATCH]])
+        # A broken model would spend its whole timeout again on every batch.
+        if not verdicts:
+            return
+        decisions.update(verdicts)
+
+
+def without_rejected(
+    items: list[IntelItem], cfg: Config, decisions: dict[str, Verdict]
+) -> list[IntelItem]:
+    """The items no stored verdict turns down; the ones never judged stay."""
+    return [
+        item
+        for item in items
+        if not (_judgeable(item) and _turned_down(item, decisions.get(item.url), cfg))
+    ]
 
 
 def filter_selection(

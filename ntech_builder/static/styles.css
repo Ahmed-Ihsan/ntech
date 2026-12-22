@@ -120,15 +120,17 @@ h1 a:hover, h2 a:hover, h3 a:hover, h4 a:hover, .alert a:hover { color: var(--re
 .btn-pdf { margin-inline-start: auto; }
 
 /* ---------- Section bar ---------- */
+/* One row of groups and, under it, the pages of the group being read. */
 .sections { position: sticky; top: 0; z-index: 10; background: var(--paper); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
-.sections ul { display: flex; justify-content: space-between; gap: 6px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
-.sections ul::-webkit-scrollbar { display: none; }
-.sections li { flex: none; }
+.sections ul { display: flex; white-space: nowrap; }
+.sections .groups { justify-content: space-between; gap: 6px; }
+.sections .members { gap: 24px; background: var(--soft); }
 .sections a { display: block; padding: 11px 2px 9px; border-bottom: 3px solid transparent; font-size: 14px; font-weight: 500; line-height: 1.6; }
 .sections a:hover { color: var(--red); }
-.sections a[aria-current="page"] { border-bottom-color: var(--red); color: var(--red); font-weight: 600; }
-/* The bar scrolls, so an outline drawn outside a link would be clipped. */
+.sections a[aria-current] { border-bottom-color: var(--red); color: var(--red); font-weight: 600; }
 .sections a:focus-visible { outline-offset: -2px; }
+/* The tint runs the width of the column, not of the padding around it. */
+.sections .members.wrap { max-width: calc(var(--max) - var(--gutter) * 2); margin-inline: max(var(--gutter), (100% - var(--max)) / 2 + var(--gutter)); padding-inline: 12px; }
 
 .alert { border-bottom: 1px solid var(--rule); font-size: 15px; font-weight: 600; }
 .alert .wrap { display: flex; align-items: center; gap: 12px; padding-block: 10px; }
@@ -193,7 +195,8 @@ h1 a:hover, h2 a:hover, h3 a:hover, h4 a:hover, .alert a:hover { color: var(--re
 .feature .dek { margin-top: 8px; font-size: 17px; line-height: 1.85; }
 .stack li + li { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rule); }
 
-.item { display: flex; gap: 14px; align-items: flex-start; }
+/* A repository name is one long word, which would otherwise push a narrow page sideways. */
+.item { display: flex; gap: 14px; align-items: flex-start; overflow-wrap: anywhere; }
 .item > .pic-link { flex: none; width: 112px; }
 .item > div { flex: 1; min-width: 0; }
 .item h2, .item h3 { font-size: 16.5px; font-weight: 600; line-height: 1.65; }
@@ -358,6 +361,27 @@ h1 a:hover, h2 a:hover, h3 a:hover, h4 a:hover, .alert a:hover { color: var(--re
 .lab-empty { padding: 24px 0; color: var(--meta); }
 .lab-controls[hidden], .lab-day[hidden], .lab-entry[hidden], .lab-new[hidden], .lab-empty[hidden] { display: none; }
 
+/* ---------- Reader's sources ---------- */
+.source-picker { margin-top: 20px; border: 1px solid var(--rule); border-radius: 2px; background: var(--soft); }
+.source-picker summary { padding: 12px 16px; cursor: pointer; font-weight: 600; }
+.source-picker summary span { margin-inline-start: 10px; font-size: 13px; font-weight: 400; color: var(--meta); }
+.source-picker fieldset { min-width: 0; margin: 0; padding: 12px 16px 16px; border: 0; border-top: 1px solid var(--rule); }
+/* Floated so it sits inside the fieldset instead of straddling its rule. */
+.source-picker legend { float: inline-start; padding: 0; font-size: 15px; font-weight: 700; }
+.source-all { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 8px; }
+.source-all button { padding: 4px 10px; border: 1px solid var(--rule); border-radius: 2px; background: var(--paper); color: var(--ink-2); font: 500 13px/1.4 var(--ui); cursor: pointer; }
+.source-all button:hover { border-color: var(--ink-2); color: var(--ink); }
+.source-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 24px; clear: both; }
+.source-list label { display: flex; align-items: center; gap: 8px; min-height: 36px; font-size: 14px; cursor: pointer; }
+.source-list input { flex: none; width: 17px; height: 17px; accent-color: var(--red); }
+.source-list span { margin-inline-start: auto; color: var(--meta); font-variant-numeric: tabular-nums; }
+.source-empty { padding: 24px 0; color: var(--meta); }
+.source-note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 16px; padding: 10px 14px; background: var(--soft); font-size: 14px; color: var(--ink-2); }
+.source-note button { padding: 0; border: 0; background: none; color: var(--red); font: 600 14px/1.6 var(--ui); text-decoration: underline; cursor: pointer; }
+.source-note a { text-decoration: underline; }
+/* These set a display of their own, which would otherwise beat the attribute. */
+.page-lead[hidden], .source-note[hidden] { display: none; }
+
 /* ---------- Responsive ---------- */
 @media screen and (max-width: 1080px) {
   .cover { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
@@ -384,7 +408,13 @@ h1 a:hover, h2 a:hover, h3 a:hover, h4 a:hover, .alert a:hover { color: var(--re
   .tagline { padding-inline-start: 12px; font-size: 13px; line-height: 1.4; }
   .btn-pdf { flex: none; padding: 9px; }
   .btn-pdf span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .sections ul { justify-content: flex-start; gap: 20px; }
+  .sections .groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 6px; }
+  .sections .groups a { height: 40px; padding-block: 8px 6px; text-align: center; }
+  .sections .members { justify-content: center; }
+  .sections .members.wrap { margin-inline: 0; max-width: none; }
+  /* Only the pages of the current group follow the reader down a small screen. */
+  .sections { top: calc(var(--group-rows) * -40px - 2px); }
+  .sections:not(:has(.members)) { position: static; }
 
   .cover, .cover:not(:has(.cover-art)) { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 18px 22px; }
   .cover-art { order: -1; }

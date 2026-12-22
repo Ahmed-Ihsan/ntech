@@ -2,11 +2,14 @@
 
 import json
 import shutil
+import threading
+from http.client import HTTPConnection
 from pathlib import Path
 from typing import ClassVar
 
 import pytest
 from conftest import FIXTURES_DIR, make_item
+from markupsafe import escape
 from trend_radar.models import SourceType
 
 from ntech_builder import cli
@@ -412,6 +415,31 @@ def test_build_ignores_ai_when_it_rejects_everything(tmp_path, monkeypatch, caps
     assert code == 0
     assert len(_story_urls(tmp_path / "data")) >= 5
     assert "تجاهل الفرز" in capsys.readouterr().err
+    assert 'data-source="' in (tmp_path / "site" / "mine.html").read_text("utf-8")
+
+
+def test_feed_page_holds_every_unrejected_candidate(tmp_path, monkeypatch):
+    rejected: list[str] = []
+
+    def judge(records, cfg):
+        if not rejected:
+            rejected.append(next(r["url"] for r in records if r["source"] != "youtube"))
+        return {r["url"]: Verdict(0.0 if r["url"] == rejected[0] else 0.9, 0.0) for r in records}
+
+    args = _ai_build_args(tmp_path, monkeypatch)
+    (tmp_path / "ai.yaml").write_text(
+        "build:\n  min_items: 5\n  translate: false\nai:\n  enabled: true\n"
+        "issue:\n  max_stories: 10\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(cli, "run_jev", judge)
+
+    assert cli.main(args) == 0
+
+    page = (tmp_path / "site" / "mine.html").read_text(encoding="utf-8")
+    assert page.count('data-source="') > 10
+    assert str(escape(rejected[0])) not in page
+    assert len(_story_urls(tmp_path / "data")) <= 10
 
 
 def test_offline_build_never_calls_model(tmp_path, monkeypatch):
@@ -555,3 +583,55 @@ def test_offline_build_leaves_stored_labs_untouched(tmp_path, monkeypatch, capsy
 
     assert json.loads((data / "labs.json").read_text(encoding="utf-8")) == [record]
     assert "المختبرات: 1" in capsys.readouterr().out
+
+
+def test_feed_stories_outside_the_issue_are_judged_too(tmp_path, monkeypatch, capsys):
+    judged: list[dict] = []
+
+    def judge(records, cfg):
+        judged.extend(records)
+        # Only the issue's own ten or so are fine, so whatever is turned down was outside it.
+        return {
+            r["url"]: Verdict(0.9 if len(judged) <= 10 else 0.0, 0.0) for r in records
+        }
+
+    args = _ai_build_args(tmp_path, monkeypatch)
+    (tmp_path / "ai.yaml").write_text(
+        "build:\n  min_items: 5\n  translate: false\nai:\n  enabled: true\n"
+        "issue:\n  max_stories: 10\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(cli, "run_jev", judge)
+
+    assert cli.main(args) == 0
+
+    page = (tmp_path / "site" / "mine.html").read_text(encoding="utf-8")
+    assert len(judged) > 10
+    assert all(str(escape(record["url"])) not in page for record in judged[10:])
+    assert len(_story_urls(tmp_path / "data")) == 10
+    output = capsys.readouterr().out
+    assert f"استُبعد من «خلاصتي»: {len(judged) - 10}" in output
+    assert judged[-1]["title"] in output
+
+
+def test_a_broken_model_is_not_asked_again_for_the_feed(tmp_path, monkeypatch):
+    calls: list[int] = []
+    monkeypatch.setattr(cli, "run_jev", lambda records, cfg: calls.append(len(records)) or {})
+
+    assert cli.main(_ai_build_args(tmp_path, monkeypatch)) == 0
+
+    assert len(calls) == 1
+
+
+def test_served_pages_are_always_revalidated(tmp_path):
+    (tmp_path / "index.html").write_text("page", encoding="utf-8")
+    server = cli.site_server(tmp_path, 0)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        connection = HTTPConnection("127.0.0.1", server.server_address[1], timeout=5)
+        connection.request("GET", "/index.html")
+        assert connection.getresponse().headers["Cache-Control"] == "no-cache"
+        connection.close()
+    finally:
+        server.shutdown()
+        server.server_close()

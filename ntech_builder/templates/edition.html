@@ -15,11 +15,11 @@
 <head>
   <meta charset="utf-8">
   <title>{{ cfg.title }} | العدد {{ number }}</title>
-  <link rel="icon" type="image/svg+xml" href="{{ root }}static/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="{{ root }}{{ static_url("favicon.svg") }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="{{ root }}static/edition.css">
+  <link rel="stylesheet" href="{{ root }}{{ static_url("edition.css") }}">
   <script>
     // Opened from the site's download button: wait for fonts and images, then offer Save as PDF.
     if (location.hash === "#print") {

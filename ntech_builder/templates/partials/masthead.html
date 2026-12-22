@@ -24,17 +24,17 @@
   </div>
 </header>
 
-<nav class="sections" aria-label="الأقسام">
-  <ul class="wrap">
-    <li><a href="{{ root }}index.html"{% if active == 'home' %} aria-current="page"{% endif %}>الرئيسية</a></li>
-    {% if has_labs %}
-    <li><a href="{{ root }}labs.html"{% if active == 'labs' %} aria-current="page"{% endif %}>المختبرات</a></li>
-    {% endif %}
-    {% for nav_section in nav_sections %}
-    <li><a href="{{ root }}sections/{{ nav_section.slug }}.html"{% if active == nav_section.slug %} aria-current="page"{% endif %}>{{ section_short.get(nav_section.slug, nav_section.name) }}</a></li>
+<nav class="sections" aria-label="الأقسام" style="--group-rows: {{ (nav | length + 3) // 4 }}">
+  <ul class="groups wrap">
+    {% for group in nav %}
+    <li><a href="{{ root }}{{ group.href }}"{% if group.current %} aria-current="{{ group.current }}"{% endif %}>{{ group.label }}</a></li>
     {% endfor %}
-    {% if has_videos %}
-    <li><a href="{{ root }}videos.html"{% if active == 'videos' %} aria-current="page"{% endif %}>فيديو</a></li>
-    {% endif %}
   </ul>
+  {% for group in nav if group.current and group.links %}
+  <ul class="members wrap">
+    {% for link in group.links %}
+    <li><a href="{{ root }}{{ link.href }}"{% if link.current %} aria-current="{{ link.current }}"{% endif %}>{{ link.label }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
 </nav>

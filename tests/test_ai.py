@@ -265,3 +265,35 @@ def test_github_projects_are_exempt_from_the_promo_threshold():
 
     assert kept == [promoted]
     assert rejected == [off_topic]
+
+
+def test_without_rejected_applies_stored_verdicts():
+    bad, good, unjudged = (_candidate(f"https://a.test/{n}") for n in ("bad", "good", "new"))
+    arabic = _candidate("https://a.test/ar", lang="ar")
+    decisions = {bad.url: Verdict(0.0, 0.0), good.url: GOOD, arabic.url: Verdict(0.0, 0.0)}
+
+    kept = ai.without_rejected([bad, good, unjudged, arabic], _cfg(), decisions)
+
+    assert [item.url for item in kept] == [good.url, unjudged.url, arabic.url]
+
+
+def test_judge_rest_asks_only_about_unjudged_items_in_batches(monkeypatch):
+    monkeypatch.setattr(ai, "JUDGE_BATCH", 2)
+    items = [_candidate(f"https://a.test/{n}") for n in range(5)]
+    arabic = _candidate("https://a.test/ar", lang="ar")
+    decisions = {items[0].url: GOOD}
+    judge = Judge({item.url: GOOD for item in items})
+
+    ai.judge_rest([*items, arabic], decisions, judge)
+
+    assert judge.calls == [[items[1].url, items[2].url], [items[3].url, items[4].url]]
+    assert set(decisions) == {item.url for item in items}
+
+
+def test_judge_rest_stops_when_the_model_breaks(monkeypatch):
+    monkeypatch.setattr(ai, "JUDGE_BATCH", 1)
+    judge = Judge({})
+
+    ai.judge_rest([_candidate("https://a.test/1"), _candidate("https://a.test/2")], {}, judge)
+
+    assert len(judge.calls) == 1

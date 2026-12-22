@@ -50,6 +50,19 @@ SECTION_SHORT_NAMES: dict[str, str] = {
 }
 
 
+# Two levels keep every page reachable without scrolling the bar sideways.
+NAV_GROUPS: list[tuple[str, tuple[str, ...]]] = [
+    ("الرئيسية", ("home",)),
+    ("خلاصتي", ("mine",)),
+    ("الذكاء", ("ai", "labs", "data")),
+    ("التطوير", ("web", "mobile", "lang")),
+    ("الأنظمة", ("security", "devops", "hardware")),
+    ("الأعمال", ("startups", "careers", "misc")),
+    ("تقنية عربية", ("arabic",)),
+    ("فيديو", ("videos",)),
+]
+
+
 @dataclass
 class Story:
     url: str

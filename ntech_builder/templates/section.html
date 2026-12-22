@@ -11,8 +11,14 @@
   </header>
 
   {% set lead = (section.stories | selectattr("picture") | list | first) or (section.stories | first) %}
+  <p class="source-note" data-source-note hidden>
+    <span></span>
+    <button type="button">اعرضها</button>
+    {% if has_mine %}<a href="{{ root }}mine.html" hidden>خلاصتي</a>{% endif %}
+  </p>
+
   {% if lead %}
-  <article class="page-lead">
+  <article class="page-lead" data-source="{{ lead.source_name }}">
     <div class="page-lead-text">
       <h2><a href="{{ lead.url }}" rel="noopener">{{ ltr_text(lead.title) }}</a></h2>
       {% set standfirst = lead.summary | dek(300) %}
@@ -24,7 +30,7 @@
 
   <ul class="index">
     {% for story in section.stories if story.url != lead.url %}
-    <li>{{ item(story, root, level="h2", section=False, summary=150, momentum=True) }}</li>
+    <li data-source="{{ story.source_name }}">{{ item(story, root, level="h2", section=False, summary=150, momentum=True) }}</li>
     {% endfor %}
   </ul>
   {% endif %}

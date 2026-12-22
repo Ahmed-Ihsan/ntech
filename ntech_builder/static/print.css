@@ -17,7 +17,7 @@
 html, body { background: #fff !important; color: var(--ink); }
 body { font-size: 10.5pt; line-height: 1.75; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-.sections, .alert, .tools, .btn, .skip, .toast, .site-footer, .more, .video-band, .channel-filter, .stage-play { display: none !important; }
+.sections, .alert, .tools, .btn, .skip, .toast, .site-footer, .more, .video-band, .channel-filter, .stage-play, .source-picker, .source-note { display: none !important; }
 .print-only { display: block !important; }
 .wrap { max-width: none; padding-inline: 0; }
 .nameplate { padding-block: 0 3mm; border-bottom: 2px solid var(--ink); }
