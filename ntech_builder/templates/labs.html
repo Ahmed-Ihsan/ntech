@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% from "partials/story_card.html" import ltr_text %}
+
+{% block title %}المختبرات | {{ cfg.title }}{% endblock %}
+
+{% block content %}
+<h1 class="sr-only">إعلانات شركات الذكاء الاصطناعي</h1>
+
+<div class="wrap labs">
+  <div class="section-head">
+    <h2>المختبرات</h2>
+    <p>ما أعلنته الشركات بنفسها خلال آخر {{ window }}</p>
+  </div>
+
+  <div class="lab-controls" data-lab-controls hidden>
+    <input type="search" data-lab-search placeholder="ابحث في الإعلانات" aria-label="ابحث في الإعلانات">
+    <div class="channel-filter" role="group" aria-label="الشركة">
+      <button type="button" aria-pressed="true" data-company="">كل الشركات <span>{{ total }}</span></button>
+      {%- for slug, name, count in companies %}
+      <button type="button" aria-pressed="false" data-company="{{ slug }}"><bdi>{{ name }}</bdi> <span>{{ count }}</span></button>
+      {%- endfor %}
+    </div>
+    {% if kinds | length > 1 %}
+    <div class="channel-filter" role="group" aria-label="النوع">
+      <button type="button" aria-pressed="true" data-kind="">كل الأنواع</button>
+      {%- for kind, name in kinds %}
+      <button type="button" aria-pressed="false" data-kind="{{ kind }}">{{ name }}</button>
+      {%- endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <p class="lab-empty" data-lab-empty role="status" hidden>لا نتائج مطابقة</p>
+
+  {% for label, entries in days %}
+  <section class="lab-day" aria-labelledby="lab-day-{{ loop.index }}">
+    <h3 id="lab-day-{{ loop.index }}">{{ label }}</h3>
+    <ul>
+      {% for entry in entries %}
+      <li class="lab-entry" data-company="{{ entry.company }}" data-kind="{{ entry.kind }}"
+          data-published="{{ entry.published.isoformat() }}"
+          data-search="{{ [entry.title, entry.summary, entry.original_title, entry.original_summary] | join(' ') | lower }}">
+        <article>
+          <p class="byline">
+            <span class="rubric">{{ lab_names.get(entry.company, entry.company) }}</span>
+            <span>{{ lab_kinds.get(entry.kind, entry.kind) }}</span>
+            <span class="lab-new" hidden>جديد</span>
+          </p>
+          <h4><a href="{{ entry.url }}" rel="noopener">{{ ltr_text(entry.title) }}</a></h4>
+          {% set standfirst = entry.summary | dek(260) %}
+          {% if standfirst %}<p class="dek">{{ standfirst }}</p>{% endif %}
+          {% if entry.original_title != entry.title %}
+          <p class="lab-original" lang="en" dir="ltr">{{ entry.original_title }}</p>
+          {% endif %}
+        </article>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

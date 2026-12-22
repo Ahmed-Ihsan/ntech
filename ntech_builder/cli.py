@@ -26,6 +26,7 @@ from ntech_builder.issue import (
     load_archive,
     save_current,
 )
+from ntech_builder.labs import entries_from_items, load_labs, merge, save_labs
 from ntech_builder.models import Issue
 from ntech_builder.pdf import make_pdf
 from ntech_builder.previews import enrich
@@ -34,6 +35,7 @@ from ntech_builder.render import render_site
 TRANSLATIONS_CACHE = "translations_ar.json"
 AI_DECISIONS = "ai_decisions.json"
 PREVIEWS_CACHE = "previews.json"
+LABS_STORE = "labs.json"
 
 
 def _stored_pdfs(pdf_dir: Path, archive: list[Issue]) -> dict[date, str]:
@@ -82,6 +84,15 @@ def restore_name_titles(items: list) -> None:
         item.extra["original_title"] = original
 
 
+def _translate(items: list, translator: Translator) -> list:
+    # Native Arabic feed items are already in the magazine language.
+    native_arabic = [item for item in items if item.extra.get("lang") == "ar"]
+    translatable = [item for item in items if item.extra.get("lang") != "ar"]
+    items = translator.translate_items(translatable) + native_arabic
+    restore_name_titles(items)
+    return items
+
+
 def _add_previews(
     items: list, cache_path: Path, history: History, translator: Translator | None
 ) -> int:
@@ -118,9 +129,11 @@ def _select_with_ai(
     return kept, rejected
 
 
-def _render_or_abort(out: Path, current: Issue, archive: list[Issue], cfg, pdfs) -> bool:
+def _render_or_abort(
+    out: Path, current: Issue, archive: list[Issue], cfg, pdfs, labs: list
+) -> bool:
     try:
-        render_site(out, current, archive, cfg, pdfs)
+        render_site(out, current, archive, cfg, pdfs, labs=labs)
     except Exception as exc:  # noqa: BLE001 — template/IO errors are arbitrary; report and keep the old site
         print(f"تعذّر توليد الموقع: {exc}", file=sys.stderr)
         return False
@@ -148,20 +161,26 @@ def _build(args: argparse.Namespace) -> int:
     today = now.astimezone(ZoneInfo(cfg.timezone)).date()
 
     translator = None
+    lab_items: list = []
     if args.offline:
         items = load_offline(Path(args.offline))
     else:
-        items, errors = collect(cfg)
+        items, errors, lab_items = collect(cfg)
         for error in errors:
             print(error, file=sys.stderr)
         if cfg.translate:
             data_dir.mkdir(parents=True, exist_ok=True)
             translator = Translator(target="ar", cache_path=data_dir / TRANSLATIONS_CACHE)
-            # Native Arabic feed items are already in the magazine language.
-            native_arabic = [item for item in items if item.extra.get("lang") == "ar"]
-            translatable = [item for item in items if item.extra.get("lang") != "ar"]
-            items = translator.translate_items(translatable) + native_arabic
-            restore_name_titles(items)
+            # The issue goes first: it matters more if the translator starts refusing.
+            items = _translate(items, translator)
+            lab_items = _translate(lab_items, translator)
+
+    fresh_labs, undated = entries_from_items(lab_items, cfg)
+    lab_entries = merge(load_labs(data_dir / LABS_STORE), fresh_labs, cfg, now)
+    # Saved at once, so a build that aborts later loses no post. An offline build only
+    # reads the store: its chosen --now must not rewrite real publish dates.
+    if not args.offline:
+        save_labs(data_dir / LABS_STORE, lab_entries)
 
     history = History.load(data_dir / "history.json")
     for item in items:
@@ -199,7 +218,7 @@ def _build(args: argparse.Namespace) -> int:
     pdf_dir = data_dir / "pdfs"
     pdf_dir.mkdir(parents=True, exist_ok=True)
     pdfs = _stored_pdfs(pdf_dir, archive)
-    if not _render_or_abort(out, current, archive, cfg, pdfs):
+    if not _render_or_abort(out, current, archive, cfg, pdfs, lab_entries):
         return 1
     _copy_pdfs(pdf_dir, out, archive)
 
@@ -213,7 +232,7 @@ def _build(args: argparse.Namespace) -> int:
             pdfs[issue.date] = stored.name
             produced = True
     if produced:
-        if not _render_or_abort(out, current, archive, cfg, pdfs):
+        if not _render_or_abort(out, current, archive, cfg, pdfs, lab_entries):
             return 1
         _copy_pdfs(pdf_dir, out, archive)
 
@@ -236,6 +255,10 @@ def _build(args: argparse.Namespace) -> int:
         print(f"استبعد الذكاء الاصطناعي: {len(rejected)}")
         for item in rejected:
             print(f"  - {item.extra.get('original_title') or item.title}")
+    if lab_entries:
+        print(f"المختبرات: {len(lab_entries)} منشورًا")
+    if undated:
+        print(f"تُخطّي من منشورات المختبرات بلا تاريخ نشر: {undated}")
     print("الأقسام: " + ", ".join(f"{s.name}: {len(s.stories)}" for s in current.sections))
     print(f"المدة: {duration:.1f} ثانية")
     return 0

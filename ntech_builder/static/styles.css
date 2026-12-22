@@ -331,6 +331,33 @@ h1 a:hover, h2 a:hover, h3 a:hover, h4 a:hover, .alert a:hover { color: var(--re
 
 .channel-filter[hidden], .video-day[hidden], .video-card[hidden] { display: none; }
 
+/* ---------- Labs ---------- */
+.lab-strip { padding-top: 40px; }
+.lab-strip ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 20px; }
+.lab-strip h3 { margin-top: 6px; font-size: 15.5px; font-weight: 600; line-height: 1.65; }
+.lab-strip .byline { margin-top: 0; }
+
+/* One reading column: a list this long is scanned, not browsed. */
+.labs { max-width: calc(820px + var(--gutter) * 2); padding-block: 40px 24px; }
+.lab-controls { margin-bottom: 28px; }
+.lab-controls input {
+  width: 100%; margin-bottom: 14px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 2px;
+  background: var(--paper); color: var(--ink); font: 400 15px/1.5 var(--ui);
+}
+.lab-controls .channel-filter { margin-bottom: 10px; }
+.lab-day + .lab-day { margin-top: 34px; }
+.lab-day h3 { display: flex; align-items: center; gap: 16px; font-size: 17px; font-weight: 600; color: var(--ink-2); }
+.lab-day h3::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.lab-entry { padding: 18px 0; }
+.lab-entry + .lab-entry { border-top: 1px solid var(--rule); }
+.lab-entry .byline { margin: 0 0 6px; }
+.lab-entry h4 { font-size: 19px; line-height: 1.65; }
+.lab-entry .dek { margin-top: 6px; }
+.lab-original { margin-top: 6px; font-size: 13px; color: var(--meta); text-align: right; unicode-bidi: isolate; }
+.lab-new { padding: 0 7px; border-radius: 2px; background: var(--red); color: var(--paper); font-weight: 600; }
+.lab-empty { padding: 24px 0; color: var(--meta); }
+.lab-controls[hidden], .lab-day[hidden], .lab-entry[hidden], .lab-new[hidden], .lab-empty[hidden] { display: none; }
+
 /* ---------- Responsive ---------- */
 @media screen and (max-width: 1080px) {
   .cover { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
@@ -344,6 +371,7 @@ h1 a:hover, h2 a:hover, h3 a:hover, h4 a:hover, .alert a:hover { color: var(--re
   .footer-grid > :first-child { grid-column: 1 / -1; }
   .stage-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; padding-block: 32px 36px; }
   .video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lab-strip ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media screen and (max-width: 760px) {
   :root { --gutter: 16px; }
@@ -396,6 +424,11 @@ h1 a:hover, h2 a:hover, h3 a:hover, h4 a:hover, .alert a:hover { color: var(--re
   .channel-filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
   .channel-filter::-webkit-scrollbar { display: none; }
   .channel-filter button { flex: none; }
+
+  .labs { padding-top: 20px; }
+  .labs .section-head { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .lab-strip ul { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .lab-entry h4 { font-size: 17px; }
 }
 @media screen and (max-width: 480px) {
   .video-row, .video-grid { grid-template-columns: minmax(0, 1fr); }

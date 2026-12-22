@@ -130,6 +130,16 @@ def _is_spam(item: IntelItem, generic: list[re.Pattern], repo_names: list[re.Pat
     return False
 
 
+def is_unwanted(item: IntelItem, cfg: Config) -> bool:
+    """The safety filters alone, for listings that are not bound by score or topic."""
+    return (
+        not _http_url(item.url)
+        or _blocked_word(item, cfg.block_words)
+        or _blocked_domain(item.url, cfg.block_domains)
+        or _is_spam(item, _compile(cfg.spam_patterns), _compile(cfg.github_repo_spam))
+    )
+
+
 def _published(item: IntelItem) -> datetime | None:
     """The source's own publish date; first sighting would make old entries look new."""
     if item.source not in (SourceType.YOUTUBE, SourceType.RSS):

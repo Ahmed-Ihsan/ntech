@@ -1,6 +1,6 @@
 """Tests for ntech_builder.render and ntech_builder.feed."""
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
 
@@ -13,6 +13,7 @@ from ntech_builder.curate import curate
 from ntech_builder.feed import build_feed
 from ntech_builder.history import History
 from ntech_builder.issue import assemble
+from ntech_builder.labs import LabEntry
 from ntech_builder.models import Issue, Section, Story, Video
 from ntech_builder.render import (
     excerpt,
@@ -412,3 +413,74 @@ def test_format_stars():
     assert format_stars(980) == "980 نجمة"
     assert format_stars(7) == "7 نجوم"
     assert format_stars(0) == ""
+
+
+def lab(url="https://a.test/1", company="anthropic", kind="news", title="إعلان",
+        original="Announcement", published=NOW):
+    return LabEntry(url, company, kind, title, "ملخص", original, "Summary", published)
+
+
+def render_labs(tmp_path, issue, labs):
+    out = tmp_path / "site"
+    render_site(out, issue, [], Config(), {}, labs=labs)
+    return out
+
+
+def test_labs_page_tab_and_entry(tmp_path, issue):
+    out = render_labs(tmp_path, issue, [lab(kind="research")])
+    page = (out / "labs.html").read_text(encoding="utf-8")
+    for text in ("المختبرات", "Anthropic", "أبحاث", "إعلان", "Announcement"):
+        assert text in page
+    assert 'data-company="anthropic"' in page
+    assert 'data-company="openai"' not in page
+    assert "data-lab-controls hidden" in page
+    index = (out / "index.html").read_text(encoding="utf-8")
+    nav = index[index.index('class="sections"'):index.index("</nav>")]
+    assert nav.index("الرئيسية") < nav.index("labs.html") < nav.index("sections/")
+    assert "من المختبرات" in index
+
+
+def test_day_headings_follow_site_timezone(tmp_path, issue):
+    late = datetime(2026, 10, 8, 22, 0, tzinfo=UTC)
+    out = render_labs(tmp_path, issue, [lab(published=late)])
+    page = (out / "labs.html").read_text(encoding="utf-8")
+    days = page[page.index('class="lab-day"'):]
+    assert "اليوم" in days and "أمس" not in days
+
+
+def test_an_untranslated_entry_shows_its_title_once(tmp_path, issue):
+    entry = lab(title="Announcement only", original="Announcement only")
+    out = render_labs(tmp_path, issue, [entry])
+    page = (out / "labs.html").read_text(encoding="utf-8")
+    assert 'class="lab-original"' not in page
+
+
+def test_lab_text_is_escaped(tmp_path, issue):
+    out = render_labs(tmp_path, issue, [lab(original='"><script>x</script>')])
+    assert "<script>x" not in (out / "labs.html").read_text(encoding="utf-8")
+
+
+def test_strip_holds_five_entries_not_already_on_the_page(tmp_path, issue):
+    shown = issue.sections[0].stories[0].url
+    labs = [lab(url=shown), *[lab(url=f"https://a.test/{n}") for n in range(7)]]
+    out = render_labs(tmp_path, issue, labs)
+    index = (out / "index.html").read_text(encoding="utf-8")
+    strip = index[index.index('class="wrap lab-strip"'):].split("</section>")[0]
+    assert shown not in strip
+    assert strip.count("<li") == 5
+
+
+def test_without_entries_there_is_no_page_tab_or_strip(site):
+    index = (site / "index.html").read_text(encoding="utf-8")
+    assert not (site / "labs.html").exists()
+    assert "labs.html" not in index and "من المختبرات" not in index
+
+
+def test_strip_skips_a_variant_of_an_address_on_the_page(tmp_path, issue):
+    shown = issue.sections[0].stories[0].url
+    variant = shown.rstrip("/") + "/?utm_source=rss"
+    out = render_labs(tmp_path, issue, [lab(url=variant), lab(url="https://a.test/other")])
+    index = (out / "index.html").read_text(encoding="utf-8")
+    strip = index[index.index('class="wrap lab-strip"'):].split("</section>")[0]
+    assert "utm_source" not in strip
+    assert strip.count("<li") == 1

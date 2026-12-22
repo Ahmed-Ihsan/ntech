@@ -86,6 +86,25 @@
 </section>
 {% endif %}
 
+{% if lab_strip %}
+<section class="wrap lab-strip" aria-labelledby="lab-strip-h">
+  <header class="block-head">
+    <h2 id="lab-strip-h"><a href="{{ root }}labs.html">من المختبرات</a></h2>
+    <a class="more" href="{{ root }}labs.html">كل الإعلانات</a>
+  </header>
+  <ul>
+    {% for entry in lab_strip %}
+    <li>
+      <article>
+        <p class="byline"><span class="rubric">{{ lab_names.get(entry.company, entry.company) }}</span></p>
+        <h3><a href="{{ entry.url }}" rel="noopener">{{ ltr_text(entry.title) }}</a></h3>
+      </article>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 {% if front.briefs or front.rising %}
 <div class="wrap">
   <div class="shorts{% if not front.rising %} shorts-wide{% endif %}">

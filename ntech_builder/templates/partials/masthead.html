@@ -27,6 +27,9 @@
 <nav class="sections" aria-label="الأقسام">
   <ul class="wrap">
     <li><a href="{{ root }}index.html"{% if active == 'home' %} aria-current="page"{% endif %}>الرئيسية</a></li>
+    {% if has_labs %}
+    <li><a href="{{ root }}labs.html"{% if active == 'labs' %} aria-current="page"{% endif %}>المختبرات</a></li>
+    {% endif %}
     {% for nav_section in nav_sections %}
     <li><a href="{{ root }}sections/{{ nav_section.slug }}.html"{% if active == nav_section.slug %} aria-current="page"{% endif %}>{{ section_short.get(nav_section.slug, nav_section.name) }}</a></li>
     {% endfor %}

@@ -11,7 +11,7 @@ from trend_radar.models import SourceType
 
 from ntech_builder import cli
 from ntech_builder.ai import Verdict
-from ntech_builder.collect import load_offline
+from ntech_builder.collect import Collected, load_offline
 from ntech_builder.issue import Issue
 from ntech_builder.pdf import make_pdf
 
@@ -243,7 +243,7 @@ def test_translation_keeps_github_repo_titles(tmp_path, monkeypatch):
             return items
 
     monkeypatch.setattr(cli, "Translator", FakeTranslator)
-    monkeypatch.setattr(cli, "collect", lambda cfg: (cli.load_offline(Path(FIXTURE)), []))
+    monkeypatch.setattr(cli, "collect", lambda cfg: Collected(cli.load_offline(Path(FIXTURE)), [], []))
     config = tmp_path / "config.yaml"
     config.write_text(
         "filters:\n  spam_patterns: []\n  github_repo_spam: []\n", encoding="utf-8"
@@ -314,7 +314,7 @@ def test_native_arabic_items_skip_translation(tmp_path, monkeypatch):
     )
     fixture_items = cli.load_offline(Path(FIXTURE))
     monkeypatch.setattr(cli, "Translator", SpyTranslator)
-    monkeypatch.setattr(cli, "collect", lambda cfg: (fixture_items + [arabic], []))
+    monkeypatch.setattr(cli, "collect", lambda cfg: Collected(fixture_items + [arabic], [], []))
     config = tmp_path / "config.yaml"
     config.write_text(
         "filters:\n  spam_patterns: []\n  github_repo_spam: []\n", encoding="utf-8"
@@ -364,7 +364,7 @@ def test_restore_name_titles_keeps_repo_and_product_names():
 
 def _ai_build_args(tmp_path: Path, monkeypatch) -> list[str]:
     monkeypatch.setattr(cli, "make_pdf", _no_pdf)
-    monkeypatch.setattr(cli, "collect", lambda cfg: (load_offline(Path(FIXTURE)), []))
+    monkeypatch.setattr(cli, "collect", lambda cfg: Collected(load_offline(Path(FIXTURE)), [], []))
     config = tmp_path / "ai.yaml"
     config.write_text(
         "build:\n  min_items: 5\n  translate: false\nai:\n  enabled: true\n", encoding="utf-8"
@@ -474,7 +474,7 @@ def test_online_build_adds_link_previews_and_translates_new_summaries(tmp_path, 
     monkeypatch.setattr(cli, "make_pdf", _no_pdf)
     monkeypatch.setattr(cli, "Translator", FakeTranslator)
     monkeypatch.setattr(cli, "enrich", fake_enrich)
-    monkeypatch.setattr(cli, "collect", lambda cfg: (load_offline(Path(FIXTURE)), []))
+    monkeypatch.setattr(cli, "collect", lambda cfg: Collected(load_offline(Path(FIXTURE)), [], []))
     config = tmp_path / "config.yaml"
     config.write_text("build:\n  min_items: 5\n", encoding="utf-8")
     data, out = tmp_path / "data", tmp_path / "site"
@@ -497,3 +497,61 @@ def test_offline_build_never_reads_pages(tmp_path, monkeypatch):
     monkeypatch.setattr(cli, "enrich", enrich)
 
     assert cli.main(_offline_args(tmp_path / "data", tmp_path / "site")) == 0
+
+
+def _lab_item():
+    return make_item(
+        source=SourceType.RSS,
+        title="A new model",
+        url="https://anthropic.test/a",
+        extra={"feed": "Anthropic News", "published": "2026-10-08T12:00:00+00:00"},
+    )
+
+
+def test_online_build_stores_lab_entries(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(cli, "make_pdf", _no_pdf)
+    collected = Collected(load_offline(Path(FIXTURE)), [], [_lab_item()])
+    monkeypatch.setattr(cli, "collect", lambda cfg: collected)
+    config = tmp_path / "config.yaml"
+    config.write_text("build:\n  min_items: 5\n  translate: false\n", encoding="utf-8")
+    data, out = tmp_path / "data", tmp_path / "site"
+    online = [arg for arg in _offline_args(data, out) if arg not in ("--offline", FIXTURE)]
+
+    assert cli.main([*online, "--config", str(config)]) == 0
+
+    stored = json.loads((data / "labs.json").read_text(encoding="utf-8"))
+    assert [(e["company"], e["url"]) for e in stored] == [("anthropic", "https://anthropic.test/a")]
+    assert "المختبرات: 1" in capsys.readouterr().out
+
+
+def test_an_aborted_build_still_keeps_lab_entries(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "collect", lambda cfg: Collected([], [], [_lab_item()]))
+    config = tmp_path / "config.yaml"
+    config.write_text("build:\n  translate: false\n", encoding="utf-8")
+    data, out = tmp_path / "data", tmp_path / "site"
+    online = [arg for arg in _offline_args(data, out) if arg not in ("--offline", FIXTURE)]
+
+    assert cli.main([*online, "--config", str(config)]) == 1
+    assert (data / "labs.json").exists()
+
+
+def test_offline_build_leaves_stored_labs_untouched(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(cli, "make_pdf", _no_pdf)
+    data, out = tmp_path / "data", tmp_path / "site"
+    data.mkdir()
+    record = {
+        "url": "https://anthropic.test/a",
+        "company": "anthropic",
+        "kind": "news",
+        "title": "A new model",
+        "summary": "",
+        "original_title": "A new model",
+        "original_summary": "",
+        "published": "2026-10-08T12:00:00+00:00",
+    }
+    (data / "labs.json").write_text(json.dumps([record]), encoding="utf-8")
+
+    assert cli.main(_offline_args(data, out)) == 0
+
+    assert json.loads((data / "labs.json").read_text(encoding="utf-8")) == [record]
+    assert "المختبرات: 1" in capsys.readouterr().out

@@ -1,6 +1,6 @@
 from datetime import UTC, date, datetime
 
-from ntech_builder.layout import front_page, is_repository
+from ntech_builder.layout import front_page, is_repository, page_urls
 from ntech_builder.models import Issue, Section, Story, Video
 
 NOW = datetime(2026, 10, 9, tzinfo=UTC)
@@ -165,3 +165,29 @@ def test_a_department_leads_with_a_picture_before_a_summary():
     page = front_page(issue({"ai": pool}, lead=story("web", 0)))
 
     assert page.departments[0].lead.url == pool[1].url
+
+
+def test_page_urls_covers_every_place_a_story_can_appear():
+    sections = {
+        "ai": [story("ai", n) for n in range(12)],
+        "security": [story("security", n) for n in range(6)],
+        "web": [story("web", n, source="hackernews") for n in range(2)],
+        "devops": [story("devops", n, source="github", title=f"owner/repo{n}") for n in range(2)],
+        "data": [story("data", 0)],
+    }
+    built = issue(sections)
+    page = front_page(built)
+    breaking = story("misc", 99)
+
+    urls = page_urls(page, breaking)
+
+    expected = {breaking.url, page.cover.url}
+    for group in (page.cover_lines, page.top, page.rising, page.briefs, page.repos):
+        expected |= {item.url for item in group}
+    for department in page.departments:
+        expected |= {item.url for item in [department.lead, *department.rest]}
+    for section in page.also:
+        expected |= {item.url for item in section.stories}
+    assert urls == expected
+    assert page.departments and page.repos
+    assert page_urls(front_page(issue({})), None) == set()

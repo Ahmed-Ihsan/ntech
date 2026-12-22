@@ -1,7 +1,7 @@
 """Configuration loading for the NTech builder."""
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -25,12 +25,28 @@ class Feed:
 
 
 @dataclass
+class LabFeed(Feed):
+    """A company's own channel; its kind is declared because a title cannot be trusted."""
+
+    kind: str = "news"
+
+
+@dataclass
+class Company:
+    name: str
+    slug: str
+    feeds: list[LabFeed]
+
+
+@dataclass
 class YouTubeChannel:
     name: str
     id: str
 
 
 _CHANNEL_ID_RE = re.compile(r"UC[A-Za-z0-9_-]{22}")
+_SLUG_RE = re.compile(r"[a-z0-9-]+")
+_KINDS = ("news", "research", "engineering")
 
 _DEFAULT_SOURCES = [
     "github",
@@ -43,19 +59,9 @@ _DEFAULT_SOURCES = [
 
 # RSS feeds owned by NTech; they replace Trend Radar's built-in RSS list.
 _DEFAULT_FEEDS = [
-    Feed(name="OpenAI Blog", url="https://openai.com/blog/rss.xml", tier="a"),
-    Feed(name="OpenAI Research", url="rsshub:/openai/research", tier="a"),
-    Feed(name="Anthropic News", url="rsshub:/anthropic/news", tier="a"),
-    Feed(name="Anthropic Research", url="rsshub:/anthropic/research", tier="a"),
-    Feed(name="Anthropic Engineering", url="rsshub:/anthropic/engineering", tier="a"),
-    Feed(name="Google DeepMind", url="https://deepmind.google/blog/rss.xml", tier="a"),
-    Feed(name="Google Research", url="rsshub:/google/research", tier="a"),
-    Feed(name="Mistral AI", url="rsshub:/mistral/news", tier="a"),
     Feed(name="The Batch", url="rsshub:/deeplearning/the-batch", tier="a"),
     Feed(name="Simon Willison", url="https://simonwillison.net/atom/everything/", tier="a"),
     Feed(name="Hugging Face Papers", url="rsshub:/huggingface/daily-papers"),
-    Feed(name="Google AI Blog", url="https://blog.google/technology/ai/rss/"),
-    Feed(name="Hugging Face Blog", url="https://huggingface.co/blog/feed.xml"),
     Feed(name="Project Zero", url="https://projectzero.google/feed.xml", tier="a"),
     Feed(name="The Record", url="https://therecord.media/feed", tier="a"),
     Feed(name="Krebs on Security", url="https://krebsonsecurity.com/feed/", tier="a"),
@@ -94,6 +100,185 @@ _DEFAULT_FEEDS = [
     Feed(name="MIT Technology Review العربية", url="https://technologyreview.ae/feed/", tier="a", lang="ar"),
     Feed(name="Unlimit Tech", url="https://unlimit-tech.com/feed/", tier="c", lang="ar"),
     Feed(name="التقنية بلا حدود", url="https://www.tech-wd.com/wd/feed/", tier="c", lang="ar"),
+]
+
+# What AI companies announce themselves. Those new to the magazine are tier b,
+# so they do not crowd existing stories out of the daily issue.
+_DEFAULT_LABS = [
+    Company(
+        "OpenAI",
+        "openai",
+        [
+            LabFeed(
+                "OpenAI Blog",
+                "https://openai.com/blog/rss.xml",
+                tier="a",
+                kind="news",
+            ),
+            LabFeed(
+                "OpenAI Research",
+                "rsshub:/openai/research",
+                tier="a",
+                kind="research",
+            ),
+        ],
+    ),
+    Company(
+        "Anthropic",
+        "anthropic",
+        [
+            LabFeed(
+                "Anthropic News",
+                "rsshub:/anthropic/news",
+                tier="a",
+                kind="news",
+            ),
+            LabFeed(
+                "Anthropic Research",
+                "rsshub:/anthropic/research",
+                tier="a",
+                kind="research",
+            ),
+            LabFeed(
+                "Anthropic Engineering",
+                "rsshub:/anthropic/engineering",
+                tier="a",
+                kind="engineering",
+            ),
+        ],
+    ),
+    Company(
+        "Google",
+        "google",
+        [
+            LabFeed(
+                "Google DeepMind",
+                "https://deepmind.google/blog/rss.xml",
+                tier="a",
+                kind="news",
+            ),
+            LabFeed(
+                "Google Research",
+                "rsshub:/google/research",
+                tier="a",
+                kind="research",
+            ),
+            LabFeed(
+                "Google AI Blog",
+                "https://blog.google/technology/ai/rss/",
+                tier="b",
+                kind="news",
+            ),
+        ],
+    ),
+    Company(
+        "Hugging Face",
+        "huggingface",
+        [
+            LabFeed(
+                "Hugging Face Blog",
+                "https://huggingface.co/blog/feed.xml",
+                tier="b",
+                kind="engineering",
+            ),
+        ],
+    ),
+    Company(
+        "NVIDIA",
+        "nvidia",
+        [
+            LabFeed(
+                "NVIDIA Generative AI",
+                "https://blogs.nvidia.com/blog/category/generative-ai/feed/",
+                tier="b",
+                kind="news",
+            ),
+        ],
+    ),
+    Company(
+        "Cohere",
+        "cohere",
+        [
+            LabFeed(
+                "Cohere Blog",
+                "rsshub:/cohere/blog",
+                tier="b",
+                kind="news",
+            ),
+        ],
+    ),
+    Company(
+        "Allen AI",
+        "ai2",
+        [
+            LabFeed(
+                "Ai2 Blog",
+                "https://allenai.org/rss.xml",
+                tier="b",
+                kind="research",
+            ),
+        ],
+    ),
+    Company(
+        "Apple",
+        "apple",
+        [
+            LabFeed(
+                "Apple Machine Learning",
+                "https://machinelearning.apple.com/rss.xml",
+                tier="b",
+                kind="research",
+            ),
+        ],
+    ),
+    Company(
+        "Amazon",
+        "amazon",
+        [
+            LabFeed(
+                "Amazon Science",
+                "https://www.amazon.science/index.rss",
+                tier="b",
+                kind="research",
+            ),
+        ],
+    ),
+    Company(
+        "Mistral AI",
+        "mistral",
+        [
+            LabFeed(
+                "Mistral AI",
+                "rsshub:/mistral/news",
+                tier="a",
+                kind="news",
+            ),
+        ],
+    ),
+    Company(
+        "Microsoft Research",
+        "microsoft",
+        [
+            LabFeed(
+                "Microsoft Research",
+                "https://www.microsoft.com/en-us/research/feed/",
+                tier="b",
+                kind="research",
+            ),
+        ],
+    ),
+    Company(
+        "DeepSeek",
+        "deepseek",
+        [
+            LabFeed(
+                "DeepSeek News",
+                "rsshub:/deepseek/news",
+                tier="b",
+                kind="news",
+            ),
+        ],
+    ),
 ]
 
 # News channels that publish several times a month; a channel that posts
@@ -187,6 +372,16 @@ class Config:
     ai_python: str = "python3"
     ai_min_tech: float = 0.2
     ai_max_promo: float = 0.7
+    labs: list[Company] = field(default_factory=lambda: _copy_companies(_DEFAULT_LABS))
+    labs_window_days: int = 30
+
+
+def _copy_companies(companies: list[Company]) -> list[Company]:
+    """Defaults are shared by every Config, so each one gets its own lists."""
+    return [
+        Company(company.name, company.slug, [replace(feed) for feed in company.feeds])
+        for company in companies
+    ]
 
 
 def _string(section: dict, key: str, dotted: str, default: str) -> str:
@@ -291,27 +486,69 @@ def _feeds(raw: dict, key: str, dotted: str, default: list[Feed]) -> list[Feed]:
         return [Feed(feed.name, feed.url, feed.lang, feed.tier) for feed in default]
     if not isinstance(value, list):
         raise ConfigError(f"{dotted} must be a list of feeds")
-    feeds: list[Feed] = []
-    for index, entry in enumerate(value):
-        prefix = f"{dotted}[{index}]"
-        if not isinstance(entry, dict):
-            raise ConfigError(f"{prefix} must be a mapping")
-        name = entry.get("name")
-        if not isinstance(name, str) or not name.strip():
-            raise ConfigError(f"{prefix}.name must be a non-empty string")
-        url = entry.get("url")
-        if not isinstance(url, str) or not (url.startswith("rsshub:/") or _is_http_url(url)):
-            raise ConfigError(f"{prefix}.url must be an http(s) URL or an rsshub:/ route")
-        lang = entry.get("lang")
-        if lang is None:
-            lang = "en"
-        if lang not in ("en", "ar"):
-            raise ConfigError(f"{prefix}.lang must be 'en' or 'ar'")
-        tier = entry.get("tier") or "b"
-        if tier not in ("a", "b", "c"):
-            raise ConfigError(f"{prefix}.tier must be 'a', 'b' or 'c'")
-        feeds.append(Feed(name=name, url=url, lang=lang, tier=tier))
-    return feeds
+    return [_feed(entry, f"{dotted}[{index}]") for index, entry in enumerate(value)]
+
+
+def _feed(entry: object, prefix: str) -> Feed:
+    if not isinstance(entry, dict):
+        raise ConfigError(f"{prefix} must be a mapping")
+    name = entry.get("name")
+    if not isinstance(name, str) or not name.strip():
+        raise ConfigError(f"{prefix}.name must be a non-empty string")
+    url = entry.get("url")
+    if not isinstance(url, str) or not (url.startswith("rsshub:/") or _is_http_url(url)):
+        raise ConfigError(f"{prefix}.url must be an http(s) URL or an rsshub:/ route")
+    lang = entry.get("lang")
+    if lang is None:
+        lang = "en"
+    if lang not in ("en", "ar"):
+        raise ConfigError(f"{prefix}.lang must be 'en' or 'ar'")
+    tier = entry.get("tier") or "b"
+    if tier not in ("a", "b", "c"):
+        raise ConfigError(f"{prefix}.tier must be 'a', 'b' or 'c'")
+    return Feed(name=name, url=url, lang=lang, tier=tier)
+
+
+def _lab_feed(entry: object, prefix: str) -> LabFeed:
+    feed = _feed(entry, prefix)
+    kind = entry.get("kind") or "news"
+    if kind not in _KINDS:
+        raise ConfigError(f"{prefix}.kind must be 'news', 'research' or 'engineering'")
+    return LabFeed(feed.name, feed.url, feed.lang, feed.tier, kind)
+
+
+def _company(entry: object, prefix: str) -> Company:
+    if not isinstance(entry, dict):
+        raise ConfigError(f"{prefix} must be a mapping")
+    name = entry.get("name")
+    if not isinstance(name, str) or not name.strip():
+        raise ConfigError(f"{prefix}.name must be a non-empty string")
+    slug = entry.get("slug")
+    if not isinstance(slug, str) or not _SLUG_RE.fullmatch(slug):
+        raise ConfigError(f"{prefix}.slug must be lowercase letters, digits and hyphens")
+    feeds = entry.get("feeds")
+    if not isinstance(feeds, list) or not feeds:
+        raise ConfigError(f"{prefix}.feeds must be a non-empty list")
+    return Company(
+        name, slug, [_lab_feed(feed, f"{prefix}.feeds[{i}]") for i, feed in enumerate(feeds)]
+    )
+
+
+def _companies(section: dict) -> list[Company]:
+    value = section.get("companies")
+    if value is None:
+        return _copy_companies(_DEFAULT_LABS)
+    if not isinstance(value, list):
+        raise ConfigError("labs.companies must be a list of companies")
+    companies = [_company(entry, f"labs.companies[{i}]") for i, entry in enumerate(value)]
+    slugs = [company.slug for company in companies]
+    if len(set(slugs)) != len(slugs):
+        raise ConfigError("labs.companies: each slug must be unique")
+    # An entry is traced back to its company by the name of the feed it came from.
+    names = [feed.name for company in companies for feed in company.feeds]
+    if len(set(names)) != len(names):
+        raise ConfigError("labs.companies: each feed name must be unique")
+    return companies
 
 
 def _youtube_channels(section: dict, dotted: str) -> list[YouTubeChannel]:
@@ -353,6 +590,7 @@ def load_config(path: Path) -> Config:
     issue = _section(raw, "issue")
     youtube = _section(raw, "youtube")
     ai = _section(raw, "ai")
+    labs = _section(raw, "labs")
 
     spam_patterns = _string_list(
         filters, "spam_patterns", "filters.spam_patterns", _DEFAULT_SPAM_PATTERNS
@@ -380,6 +618,14 @@ def load_config(path: Path) -> Config:
     if not _is_http_url(rsshub_url):
         raise ConfigError("build.rsshub_url must be an http(s) URL")
 
+    feeds = _feeds(raw, "feeds", "feeds", _DEFAULT_FEEDS)
+    companies = _companies(labs)
+    twice = {feed.url for feed in feeds} & {
+        feed.url for company in companies for feed in company.feeds
+    }
+    if twice:
+        raise ConfigError(f"{min(twice)} is listed twice, under feeds and under labs")
+
     return Config(
         title=_string(site, "title", "site.title", "NTech"),
         base_url=_string(site, "base_url", "site.base_url", ""),
@@ -387,7 +633,7 @@ def load_config(path: Path) -> Config:
         sources=_string_list(build, "sources", "build.sources", _DEFAULT_SOURCES),
         limit_per_source=_integer(build, "limit_per_source", "build.limit_per_source", 30),
         limit_per_feed=_integer(build, "limit_per_feed", "build.limit_per_feed", 8),
-        feeds=_feeds(raw, "feeds", "feeds", _DEFAULT_FEEDS),
+        feeds=feeds,
         min_items=_integer(build, "min_items", "build.min_items", 25),
         translate=_boolean(build, "translate", "build.translate", True),
         previews=_boolean(build, "previews", "build.previews", True),
@@ -411,4 +657,6 @@ def load_config(path: Path) -> Config:
         ai_python=_string(ai, "python", "ai.python", "python3"),
         ai_min_tech=_probability(ai, "min_tech", "ai.min_tech", 0.2),
         ai_max_promo=_probability(ai, "max_promo", "ai.max_promo", 0.7),
+        labs=companies,
+        labs_window_days=_positive_integer(labs, "window_days", "labs.window_days", 30),
     )

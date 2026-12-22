@@ -82,6 +82,17 @@ def _department(section: Section, pool: list[Story], index: int) -> Department:
     return Department(section.slug, section.name, lead, rest, len(section.stories), layout)
 
 
+def page_urls(front: FrontPage, breaking: Story | None) -> set[str]:
+    """Every story the front page already shows."""
+    stories = [front.cover, breaking, *front.cover_lines, *front.top, *front.rising]
+    stories += [*front.briefs, *front.repos]
+    for department in front.departments:
+        stories += [department.lead, *department.rest]
+    for section in front.also:
+        stories += section.stories
+    return {story.url for story in stories if story}
+
+
 def front_page(issue: Issue) -> FrontPage:
     unique = {story.url: story for section in issue.sections for story in section.stories}
     ranked = sorted(unique.values(), key=lambda story: story.score, reverse=True)

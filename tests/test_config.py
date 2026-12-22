@@ -4,24 +4,22 @@ from pathlib import Path
 
 import pytest
 
-from ntech_builder.config import Config, ConfigError, Feed, YouTubeChannel, load_config
+from ntech_builder.config import (
+    Company,
+    Config,
+    ConfigError,
+    Feed,
+    LabFeed,
+    YouTubeChannel,
+    load_config,
+)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 DEFAULT_FEEDS = [
-    ("OpenAI Blog", "https://openai.com/blog/rss.xml"),
-    ("OpenAI Research", "rsshub:/openai/research"),
-    ("Anthropic News", "rsshub:/anthropic/news"),
-    ("Anthropic Research", "rsshub:/anthropic/research"),
-    ("Anthropic Engineering", "rsshub:/anthropic/engineering"),
-    ("Google DeepMind", "https://deepmind.google/blog/rss.xml"),
-    ("Google Research", "rsshub:/google/research"),
-    ("Mistral AI", "rsshub:/mistral/news"),
     ("The Batch", "rsshub:/deeplearning/the-batch"),
     ("Simon Willison", "https://simonwillison.net/atom/everything/"),
     ("Hugging Face Papers", "rsshub:/huggingface/daily-papers"),
-    ("Google AI Blog", "https://blog.google/technology/ai/rss/"),
-    ("Hugging Face Blog", "https://huggingface.co/blog/feed.xml"),
     ("Project Zero", "https://projectzero.google/feed.xml"),
     ("The Record", "https://therecord.media/feed"),
     ("Krebs on Security", "https://krebsonsecurity.com/feed/"),
@@ -405,3 +403,80 @@ def test_link_previews_can_be_turned_off(tmp_path):
     assert Config().previews is True
     assert load_config(REPO_ROOT / "ntech.yaml").previews is True
     assert load_config(path).previews is False
+
+
+def test_default_labs_companies():
+    cfg = Config()
+    assert cfg.labs_window_days == 30
+    assert [company.slug for company in cfg.labs] == [
+        "openai", "anthropic", "google", "huggingface", "nvidia", "cohere",
+        "ai2", "apple", "amazon", "mistral", "microsoft", "deepseek",
+    ]
+
+
+def test_labs_are_read(tmp_path):
+    path = tmp_path / "c.yaml"
+    path.write_text(
+        "labs:\n  window_days: 14\n  companies:\n"
+        "    - name: Acme\n      slug: acme\n      feeds:\n"
+        "        - {name: Acme News, url: 'rsshub:/acme/news', tier: a, kind: research}\n",
+        encoding="utf-8",
+    )
+    cfg = load_config(path)
+    assert cfg.labs_window_days == 14
+    feed = LabFeed("Acme News", "rsshub:/acme/news", "en", "a", "research")
+    assert cfg.labs == [Company("Acme", "acme", [feed])]
+
+
+def test_an_empty_company_list_turns_labs_off(tmp_path):
+    path = tmp_path / "c.yaml"
+    path.write_text("labs:\n  companies: []\n", encoding="utf-8")
+    assert load_config(path).labs == []
+
+
+@pytest.mark.parametrize(
+    ("body", "key"),
+    [
+        ("window_days: 0", "labs.window_days"),
+        ("companies: {}", "labs.companies"),
+        (
+            "companies: [{name: A, slug: 'Bad Slug',"
+            + " feeds: [{name: f, url: 'https://a.test/f'}]}]",
+            "slug",
+        ),
+        ("companies: [{name: A, slug: a, feeds: []}]", "feeds"),
+        (
+            "companies: [{name: A, slug: a,"
+            + " feeds: [{name: f, url: 'https://a.test/f', kind: blog}]}]",
+            "kind",
+        ),
+        (
+            "companies: [{name: A, slug: a, feeds: [{name: f, url: 'https://a.test/f'}]},"
+            + " {name: B, slug: a, feeds: [{name: g, url: 'https://b.test/f'}]}]",
+            "slug",
+        ),
+        (
+            "companies: [{name: A, slug: a, feeds: [{name: f, url: 'https://a.test/f'},"
+            + " {name: f, url: 'https://a.test/g'}]}]",
+            "name",
+        ),
+    ],
+)
+def test_invalid_labs_name_key(tmp_path, body, key):
+    path = tmp_path / "c.yaml"
+    path.write_text(f"labs:\n  {body}\n", encoding="utf-8")
+    with pytest.raises(ConfigError, match=key):
+        load_config(path)
+
+
+def test_yaml_labs_match_defaults():
+    assert load_config(REPO_ROOT / "ntech.yaml").labs == Config().labs
+
+
+def test_a_feed_cannot_be_in_both_lists(tmp_path):
+    path = tmp_path / "c.yaml"
+    path.write_text(
+        "feeds:\n  - {name: Twice, url: 'https://openai.com/blog/rss.xml'}\n", encoding="utf-8"
+    )
+    with pytest.raises(ConfigError, match="listed twice"):
+        load_config(path)

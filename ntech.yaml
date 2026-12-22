@@ -17,30 +17,6 @@ build:
 # tier: a = primary or specialist reporting, b = general tech press, c = high volume.
 # rsshub:/ routes are read from build.rsshub_url.
 feeds:
-  - name: OpenAI Blog
-    url: https://openai.com/blog/rss.xml
-    tier: a
-  - name: OpenAI Research
-    url: rsshub:/openai/research
-    tier: a
-  - name: Anthropic News
-    url: rsshub:/anthropic/news
-    tier: a
-  - name: Anthropic Research
-    url: rsshub:/anthropic/research
-    tier: a
-  - name: Anthropic Engineering
-    url: rsshub:/anthropic/engineering
-    tier: a
-  - name: Google DeepMind
-    url: https://deepmind.google/blog/rss.xml
-    tier: a
-  - name: Google Research
-    url: rsshub:/google/research
-    tier: a
-  - name: Mistral AI
-    url: rsshub:/mistral/news
-    tier: a
   - name: The Batch
     url: rsshub:/deeplearning/the-batch
     tier: a
@@ -49,10 +25,6 @@ feeds:
     tier: a
   - name: Hugging Face Papers
     url: rsshub:/huggingface/daily-papers
-  - name: Google AI Blog
-    url: https://blog.google/technology/ai/rss/
-  - name: Hugging Face Blog
-    url: https://huggingface.co/blog/feed.xml
   - name: Project Zero
     url: https://projectzero.google/feed.xml
     tier: a
@@ -153,6 +125,64 @@ feeds:
     url: https://www.tech-wd.com/wd/feed/
     tier: c
     lang: ar
+# What the AI companies announce themselves; listed on their own page for window_days.
+# Their newest entries also reach the daily issue.
+labs:
+  window_days: 30
+  companies:
+    - name: OpenAI
+      slug: openai
+      feeds:
+        - {name: OpenAI Blog, url: "https://openai.com/blog/rss.xml", tier: a, kind: news}
+        - {name: OpenAI Research, url: "rsshub:/openai/research", tier: a, kind: research}
+    - name: Anthropic
+      slug: anthropic
+      feeds:
+        - {name: Anthropic News, url: "rsshub:/anthropic/news", tier: a, kind: news}
+        - {name: Anthropic Research, url: "rsshub:/anthropic/research", tier: a, kind: research}
+        - {name: Anthropic Engineering, url: "rsshub:/anthropic/engineering", tier: a, kind: engineering}
+    - name: Google
+      slug: google
+      feeds:
+        - {name: Google DeepMind, url: "https://deepmind.google/blog/rss.xml", tier: a, kind: news}
+        - {name: Google Research, url: "rsshub:/google/research", tier: a, kind: research}
+        - {name: Google AI Blog, url: "https://blog.google/technology/ai/rss/", tier: b, kind: news}
+    - name: Hugging Face
+      slug: huggingface
+      feeds:
+        - {name: Hugging Face Blog, url: "https://huggingface.co/blog/feed.xml", tier: b, kind: engineering}
+    - name: NVIDIA
+      slug: nvidia
+      feeds:
+        - {name: NVIDIA Generative AI, url: "https://blogs.nvidia.com/blog/category/generative-ai/feed/", tier: b, kind: news}
+    - name: Cohere
+      slug: cohere
+      feeds:
+        - {name: Cohere Blog, url: "rsshub:/cohere/blog", tier: b, kind: news}
+    - name: Allen AI
+      slug: ai2
+      feeds:
+        - {name: Ai2 Blog, url: "https://allenai.org/rss.xml", tier: b, kind: research}
+    - name: Apple
+      slug: apple
+      feeds:
+        - {name: Apple Machine Learning, url: "https://machinelearning.apple.com/rss.xml", tier: b, kind: research}
+    - name: Amazon
+      slug: amazon
+      feeds:
+        - {name: Amazon Science, url: "https://www.amazon.science/index.rss", tier: b, kind: research}
+    - name: Mistral AI
+      slug: mistral
+      feeds:
+        - {name: Mistral AI, url: "rsshub:/mistral/news", tier: a, kind: news}
+    - name: Microsoft Research
+      slug: microsoft
+      feeds:
+        - {name: Microsoft Research, url: "https://www.microsoft.com/en-us/research/feed/", tier: b, kind: research}
+    - name: DeepSeek
+      slug: deepseek
+      feeds:
+        - {name: DeepSeek News, url: "rsshub:/deepseek/news", tier: b, kind: news}
 youtube:
   # Tech news channels only; a video counts toward max_age_hours from
   # its own publish date, so channels that post rarely simply contribute nothing.

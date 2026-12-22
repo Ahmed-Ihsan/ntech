@@ -8,11 +8,13 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, PackageLoader
+from trend_radar.dedup import normalize_url
 
 from ntech_builder.config import Config
 from ntech_builder.curate import is_arabic
 from ntech_builder.feed import build_feed
-from ntech_builder.layout import front_page, is_repository
+from ntech_builder.labs import LabEntry
+from ntech_builder.layout import front_page, is_repository, page_urls
 from ntech_builder.models import SECTION_SHORT_NAMES, SECTIONS, Issue, Video
 
 WEEKDAY_NAMES = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"]
@@ -30,6 +32,8 @@ MONTH_NAMES = [
     "نوفمبر",
     "ديسمبر",
 ]
+LAB_KIND_NAMES = {"news": "أخبار", "research": "أبحاث", "engineering": "هندسة"}
+LAB_STRIP_COUNT = 5
 # A full stop inside a number (3.5) is not followed by a space.
 _SENTENCE_END_RE = re.compile(r"[.!?؟](?=\s|$)")
 
@@ -188,6 +192,30 @@ def _video_page(issue: Issue, cfg: Config) -> dict:
     }
 
 
+def _labs_page(entries: list[LabEntry], issue: Issue, cfg: Config) -> dict:
+    tz = ZoneInfo(cfg.timezone)
+    days: list[tuple[str, list[LabEntry]]] = []
+    for entry in entries:
+        label = _day_label(entry.published.astimezone(tz).date(), issue.date)
+        if days and days[-1][0] == label:
+            days[-1][1].append(entry)
+        else:
+            days.append((label, [entry]))
+    counts = Counter(entry.company for entry in entries)
+    present = {entry.kind for entry in entries}
+    return {
+        "days": days,
+        "companies": [
+            (company.slug, company.name, counts[company.slug])
+            for company in cfg.labs
+            if counts[company.slug]
+        ],
+        "kinds": [(kind, name) for kind, name in LAB_KIND_NAMES.items() if kind in present],
+        "total": len(entries),
+        "window": arabic_count(cfg.labs_window_days, "يوم", "يومين", "أيام", "يومًا"),
+    }
+
+
 def _environment() -> Environment:
     env = Environment(loader=PackageLoader("ntech_builder", "templates"), autoescape=True)
     env.filters["ar_date"] = arabic_date
@@ -232,7 +260,14 @@ def _edition(
     }
 
 
-def _render_into(tmp_dir: Path, current: Issue, archive: list[Issue], cfg: Config, pdfs: dict) -> None:
+def _render_into(
+    tmp_dir: Path,
+    current: Issue,
+    archive: list[Issue],
+    cfg: Config,
+    pdfs: dict,
+    labs: list[LabEntry],
+) -> None:
     env = _environment()
     shared = {
         "cfg": cfg,
@@ -241,6 +276,9 @@ def _render_into(tmp_dir: Path, current: Issue, archive: list[Issue], cfg: Confi
         "archive": archive,
         "pdfs": pdfs,
         "has_videos": bool(current.videos),
+        "has_labs": bool(labs),
+        "lab_names": {company.slug: company.name for company in cfg.labs},
+        "lab_kinds": LAB_KIND_NAMES,
     }
 
     def page(rel_path: str, template: str, **extra) -> None:
@@ -249,7 +287,17 @@ def _render_into(tmp_dir: Path, current: Issue, archive: list[Issue], cfg: Confi
         rendered = env.get_template(template).render(**shared, **extra)
         path.write_text(rendered, encoding="utf-8")
 
-    page("index.html", "index.html", **_edition(cfg, current, "", "home", None))
+    home = _edition(cfg, current, "", "home", None)
+    shown = {normalize_url(url) for url in page_urls(home["front"], current.breaking)}
+    strip = [entry for entry in labs if normalize_url(entry.url) not in shown][:LAB_STRIP_COUNT]
+    page("index.html", "index.html", lab_strip=strip, **home)
+    if labs:
+        page(
+            "labs.html",
+            "labs.html",
+            **_labs_page(labs, current, cfg),
+            **_edition(cfg, current, "", "labs", None),
+        )
     for section in current.sections:
         page(
             f"sections/{section.slug}.html",
@@ -283,13 +331,18 @@ def _render_into(tmp_dir: Path, current: Issue, archive: list[Issue], cfg: Confi
 
 
 def render_site(
-    out_dir: Path, current: Issue, archive: list[Issue], cfg: Config, pdfs: dict[date, str]
+    out_dir: Path,
+    current: Issue,
+    archive: list[Issue],
+    cfg: Config,
+    pdfs: dict[date, str],
+    labs: list[LabEntry] | tuple = (),
 ) -> None:
     out_dir = Path(out_dir)
     tmp_dir = out_dir.with_name(out_dir.name + ".tmp")
     try:
         shutil.rmtree(tmp_dir, ignore_errors=True)
-        _render_into(tmp_dir, current, archive, cfg, pdfs)
+        _render_into(tmp_dir, current, archive, cfg, pdfs, list(labs))
     except BaseException:
         shutil.rmtree(tmp_dir, ignore_errors=True)
         raise

@@ -71,6 +71,54 @@
     });
   });
 
+  // ---------- Labs timeline ----------
+  // The controls ship hidden so the timeline stays complete without scripts.
+  document.querySelectorAll("[data-lab-controls]").forEach((controls) => {
+    const entries = [...document.querySelectorAll(".lab-entry")];
+    const days = document.querySelectorAll(".lab-day");
+    const empty = document.querySelector("[data-lab-empty]");
+    const search = controls.querySelector("[data-lab-search]");
+    const chosen = { company: "", kind: "" };
+
+    function apply() {
+      const query = search.value.trim().toLowerCase();
+      entries.forEach((entry) => {
+        entry.hidden = !(
+          (!chosen.company || entry.dataset.company === chosen.company) &&
+          (!chosen.kind || entry.dataset.kind === chosen.kind) &&
+          entry.dataset.search.includes(query)
+        );
+      });
+      days.forEach((day) => { day.hidden = !day.querySelector(".lab-entry:not([hidden])"); });
+      empty.hidden = entries.some((entry) => !entry.hidden);
+    }
+    controls.addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      const facet = "company" in button.dataset ? "company" : "kind";
+      chosen[facet] = button.dataset[facet];
+      button.parentElement.querySelectorAll("button").forEach((other) => {
+        other.setAttribute("aria-pressed", String(other === button));
+      });
+      apply();
+    });
+    search.addEventListener("input", apply);
+    // Going back to the page restores the typed search without an input event.
+    window.addEventListener("pageshow", apply);
+    controls.hidden = false;
+
+    // Compared with the newest post seen, not the time of the visit, so that a post
+    // collected after an earlier visit is still marked.
+    let seen = NaN;
+    try { seen = Date.parse(localStorage.getItem("ntech-labs-seen")); } catch (e) { /* storage unavailable */ }
+    const times = entries.map((entry) => Date.parse(entry.dataset.published));
+    entries.forEach((entry, index) => {
+      if (times[index] > seen) entry.querySelector(".lab-new").hidden = false;
+    });
+    const newest = Math.max(seen || 0, ...times);
+    try { localStorage.setItem("ntech-labs-seen", new Date(newest).toISOString()); } catch (e) { /* storage unavailable */ }
+  });
+
   // ---------- PDF export (browser print → Save as PDF) ----------
   const originalTitle = document.title;
   document.querySelectorAll(".print-source").forEach((el) => {
