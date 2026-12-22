@@ -4,7 +4,7 @@
 {% block title %}فيديو | {{ cfg.title }}{% endblock %}
 
 {% macro thumb(video, eager=False) -%}
-<figure class="ph video-thumb" aria-hidden="true">
+<figure class="pic video-pic" aria-hidden="true">
   {%- if video.image %}<img src="{{ video.image }}" alt="" {% if not eager %}loading="lazy" {% endif %}decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif -%}
   {%- if video.duration %}<span class="video-duration" dir="ltr">{{ video.duration | duration }}</span>{% endif -%}
 </figure>

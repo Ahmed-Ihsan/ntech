@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "partials/story_card.html" import card, ltr_text, mo_span, pic %}
+{% from "partials/story_card.html" import ltr_text, mo_span, picture, byline, card, item %}
 
 {% block title %}{{ cfg.title }} | العدد {{ issue.number }}{% endblock %}
 
@@ -14,142 +14,195 @@
 {% endif %}
 {% endblock %}
 
+{% macro video_band() %}
+<section class="video-band" aria-labelledby="videos-h">
+  <div class="wrap">
+    <header class="block-head">
+      <h2 id="videos-h">فيديو</h2>
+      <a class="more" href="{{ root }}videos.html">كل المقاطع</a>
+    </header>
+    <ul class="video-row">
+      {% for video in front.videos %}
+      <li>
+        <article>
+          {% if video.image %}
+          <a class="video-shot" href="{{ video.url }}" rel="noopener" tabindex="-1" aria-hidden="true">
+            <figure class="pic video-pic">
+              <img src="{{ video.image }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+              {%- if video.duration %}<span class="video-duration" dir="ltr">{{ video.duration | duration }}</span>{% endif -%}
+            </figure>
+          </a>
+          {% endif %}
+          <h3><a href="{{ video.url }}" rel="noopener">{{ ltr_text(video.title) }}</a></h3>
+          <p class="video-meta"><span>{{ video.channel }}</span>{% if video.views %}<span>{{ video.views | views }}</span>{% endif %}</p>
+        </article>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endmacro %}
+
 {% block content %}
-<div class="wrap">
-  <section class="front" aria-label="القصة الرئيسية وآخر الأخبار">
-    {% if issue.lead %}
-    <article class="lead">
-      <div class="meta">
-        <a class="cat" href="{{ root }}sections/{{ issue.lead.section }}.html">{{ section_names.get(issue.lead.section, issue.lead.section) }}</a>
-        {{ mo_span(issue.lead) }}
-      </div>
-      <h1><a href="{{ issue.lead.url }}" rel="noopener">{{ ltr_text(issue.lead.title) }}</a></h1>
-      {% if issue.lead.summary %}
-      <p class="standfirst">{{ ltr_text(issue.lead.summary) }}</p>
-      {% endif %}
-      {% if issue.lead.spark | length >= 3 %}
-      {% set hours = (((issue.lead.spark | length) - 1) * 3) | round | int %}
-      <div class="lead-momentum" data-spark="{{ issue.lead.spark | join(',') }}" data-label="تطور الاهتمام بالموضوع خلال آخر {{ hours }} ساعة">
-        <p><span>تطور الاهتمام بالموضوع خلال آخر {{ hours }} ساعة</span></p>
-      </div>
-      {% endif %}
-    </article>
+{% set cover = front.cover %}
+{% if cover %}
+<section class="wrap" aria-label="قصة الغلاف">
+  <article class="cover">
+    <div class="cover-text">
+      <h1><a href="{{ cover.url }}" rel="noopener">{{ ltr_text(cover.title) }}</a></h1>
+      {% set standfirst = cover.summary | dek(300) %}
+      {% if standfirst %}<p class="dek">{{ standfirst }}</p>{% endif %}
+      {{ byline(cover, root, momentum=True) }}
+    </div>
+    {% if cover.picture %}
+    <div class="cover-art">
+      {{ picture(cover, "cover-pic", eager=True) }}
+      <p class="credit">الصورة: {{ cover.source_name }}</p>
+    </div>
     {% endif %}
-    {% if issue.latest %}
-    <aside class="latest" aria-labelledby="latest-h">
-      <h2 id="latest-h">آخر ما رصدناه</h2>
-      <ul>
-        {% for story in issue.latest %}
-        {% set local = story.first_seen.astimezone(tz) %}
-        <li><span class="latest-src">{{ story.source_name }} <time datetime="{{ local.strftime('%Y-%m-%dT%H:%M') }}">{{ local.strftime('%H:%M') }}</time></span><a href="{{ story.url }}" rel="noopener">{{ ltr_text(story.title) }}</a></li>
-        {% endfor %}
-      </ul>
-    </aside>
-    {% endif %}
-  </section>
-
-  {% if issue.seconds %}
-  <section class="seconds" aria-label="قصص بارزة">
-    {% for story in issue.seconds %}
-    {% set variant = ['ph-b', 'ph-c', 'ph-d'][loop.index0 % 3] %}
-    {{ card(story, variant, root) }}
+  </article>
+  {% if front.cover_lines %}
+  <ul class="cover-lines">
+    {% for story in front.cover_lines %}
+    <li>
+      <article>
+        <h2><a href="{{ story.url }}" rel="noopener">{{ ltr_text(story.title) }}</a></h2>
+        {{ byline(story, root) }}
+      </article>
+    </li>
     {% endfor %}
-  </section>
+  </ul>
   {% endif %}
-</div>
-
-{% if issue.radar %}
-{% include "partials/radar_table.html" %}
+</section>
+{% else %}
+<h1 class="sr-only">{{ cfg.title }}، العدد {{ issue.number }}</h1>
 {% endif %}
 
-{% if issue.feature or issue.most_engaged %}
-<section class="section" aria-label="ملف العدد والأكثر تفاعلاً">
-  <div class="wrap split">
-    {% if issue.feature %}
-    <article class="feature">
-      {{ pic(issue.feature, "", True) }}
-      <div>
-        <div class="meta"><span class="cat">ملف العدد</span><span>عبر {{ issue.feature.source_name }}</span></div>
-        <h3><a href="{{ issue.feature.url }}" rel="noopener">{{ ltr_text(issue.feature.title) }}</a></h3>
-        {% if issue.feature.summary %}
-        <p>{{ ltr_text(issue.feature.summary) }}</p>
-        {% endif %}
-        <a class="more" href="{{ issue.feature.url }}" rel="noopener">اقرأ الملف كاملاً</a>
-      </div>
-    </article>
+{% if front.top %}
+<section class="wrap top-stories" aria-label="أبرز القصص">
+  {% for story in front.top %}
+  {{ card(story, root) }}
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if front.briefs or front.rising %}
+<div class="wrap">
+  <div class="shorts{% if not front.rising %} shorts-wide{% endif %}">
+    {% if front.briefs %}
+    <section class="briefs" aria-labelledby="briefs-h">
+      <h2 id="briefs-h" class="module-title">باختصار</h2>
+      <ul>
+        {% for story in front.briefs %}
+        <li>
+          <article>
+            <h3><a href="{{ story.url }}" rel="noopener">{{ ltr_text(story.title) }}</a></h3>
+            {{ byline(story, root) }}
+          </article>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
     {% endif %}
-    {% if issue.most_engaged %}
-    <aside class="mostread" aria-labelledby="mr-h">
-      <h2 id="mr-h">الأكثر تفاعلاً</h2>
+    {% if front.rising %}
+    <section class="rising" aria-labelledby="rising-h">
+      <h2 id="rising-h" class="module-title">يتصاعد الآن</h2>
       <ol>
-        {% for story in issue.most_engaged %}
-        <li><a href="{{ story.url }}" rel="noopener">{{ ltr_text(story.title) }}</a></li>
+        {% for story in front.rising %}
+        <li>
+          <article>
+            <h3><a href="{{ story.url }}" rel="noopener">{{ ltr_text(story.title) }}</a></h3>
+            <p class="byline"><span>عبر {{ story.source_name }}</span>{{ mo_span(story) }}</p>
+          </article>
+        </li>
         {% endfor %}
       </ol>
-    </aside>
+    </section>
     {% endif %}
   </div>
-</section>
+</div>
 {% endif %}
 
-{% if issue.dev_blogs %}
-<section class="section" aria-labelledby="blogs-h">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="blogs-h">من مدونات المطورين</h2>
-    </div>
-    <div class="blogs">
-      {% for story in issue.dev_blogs %}
-      <article class="blog-card">
-        <span class="blog-src">{{ story.source_name }}</span>
-        <h3><a href="{{ story.url }}" rel="noopener">{{ ltr_text(story.title) }}</a></h3>
-        {% if story.summary %}<p>{{ ltr_text(story.summary) }}</p>{% endif %}
-      </article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-{% if issue.sections %}
-<section class="section" aria-label="أقسام المجلة">
-  <div class="wrap cats">
-    {% for section in issue.sections %}
-    {% set figure_variant = ['', 'ph-b', 'ph-c', 'ph-d'][loop.index0 % 4] %}
-    <div class="cat-block">
-      <h2><a href="{{ root }}sections/{{ section.slug }}.html">{{ section.name }}</a></h2>
-      {% set top = section.stories[0] %}
-      <article class="cat-top">
-        {{ pic(top, figure_variant) }}
-        <div>
-          <h3><a href="{{ top.url }}" rel="noopener">{{ ltr_text(top.title) }}</a></h3>
-          {% if top.summary %}
-          <p>{{ ltr_text(top.summary) }}</p>
-          {% endif %}
-        </div>
-      </article>
-      {% if section.stories | length > 1 %}
-      <ul class="cat-list">
-        {% for story in section.stories[1:4] %}
-        <li><a href="{{ story.url }}" rel="noopener">{{ ltr_text(story.title) }}</a> {{ mo_span(story) }}</li>
-        {% endfor %}
-      </ul>
-      {% endif %}
-    </div>
+{% for department in front.departments %}
+<section class="wrap dept dept-{{ department.layout }}" id="dept-{{ department.slug }}" aria-labelledby="dept-{{ department.slug }}-h">
+  <header class="block-head">
+    <h2 id="dept-{{ department.slug }}-h"><a href="{{ root }}sections/{{ department.slug }}.html">{{ department.name }}</a></h2>
+    <a class="more" href="{{ root }}sections/{{ department.slug }}.html">كل قصص القسم ({{ department.total }})</a>
+  </header>
+  {% if department.layout == "trio" %}
+  {% set shown = [department.lead] + (department.rest | selectattr("picture") | list)[:2] %}
+  {% set shown_urls = shown | map(attribute="url") | list %}
+  <div class="trio">
+    {% for story in shown %}
+    {{ card(story, root, section=False, summary=170) }}
     {% endfor %}
   </div>
+  {% set remaining = department.rest | rejectattr("url", "in", shown_urls) | list %}
+  {% if remaining %}
+  <ul class="rest-list">
+    {% for story in remaining %}
+    <li>{{ item(story, root, section=False) }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% else %}
+  <div class="split">
+    {% set lead = department.lead %}
+    <article class="feature">
+      {{ picture(lead, "wide") }}
+      <h3><a href="{{ lead.url }}" rel="noopener">{{ ltr_text(lead.title) }}</a></h3>
+      {% set standfirst = lead.summary | dek(240) %}
+      {% if standfirst %}<p class="dek">{{ standfirst }}</p>{% endif %}
+      {{ byline(lead, root, section=False) }}
+    </article>
+    <ul class="stack">
+      {% for story in department.rest %}
+      <li>{{ item(story, root, section=False) }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</section>
+{% if loop.index == 2 and front.videos %}{{ video_band() }}{% endif %}
+{% endfor %}
+{% if front.videos and front.departments | length < 2 %}{{ video_band() }}{% endif %}
+
+{% if front.also %}
+<section class="wrap also" aria-label="أقسام أخرى">
+  {% for section in front.also %}
+  <div class="also-col">
+    <h2><a href="{{ root }}sections/{{ section.slug }}.html">{{ section.name }}</a></h2>
+    <ul>
+      {% for story in section.stories %}
+      <li>
+        <article>
+          <h3><a href="{{ story.url }}" rel="noopener">{{ ltr_text(story.title) }}</a></h3>
+          {{ byline(story, root, section=False) }}
+        </article>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
 </section>
 {% endif %}
 
-<section class="section no-print" aria-label="تابع NTech">
-  <div class="wrap">
-    <div class="follow">
-      <div>
-        <h2>تابع {{ cfg.title }}</h2>
-        <p>اشترك في تغذية RSS لتصلك القصص الجديدة فور نشرها.</p>
-      </div>
-      <a class="btn btn-primary" href="{{ root }}feed.xml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg><span class="btn-label">تغذية RSS</span></a>
-    </div>
-  </div>
+{% if front.repos %}
+<section class="wrap repos" aria-labelledby="repos-h">
+  <header class="block-head"><h2 id="repos-h">مستودعات لافتة على GitHub</h2></header>
+  <ul>
+    {% for story in front.repos %}
+    <li>
+      <article>
+        <h3><a href="{{ story.url }}" rel="noopener">{{ ltr_text(story.title) }}</a></h3>
+        {% set standfirst = story.summary | dek(150) %}
+        {% if standfirst %}<p class="dek">{{ standfirst }}</p>{% endif %}
+        {% set stars = story.raw_score | stars %}
+        {% if stars %}<p class="byline">{{ stars }}</p>{% endif %}
+      </article>
+    </li>
+    {% endfor %}
+  </ul>
 </section>
+{% endif %}
 {% endblock %}

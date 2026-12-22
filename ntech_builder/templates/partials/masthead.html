@@ -1,50 +1,37 @@
-<div class="utility">
-  <div class="wrap utility-row">
-    <p><time datetime="{{ date_iso }}">{{ date_text }}</time><span>العدد {{ number }}</span></p>
-    <ul>
-      <li><a href="{{ root }}archive.html">الأرشيف</a></li>
-      <li><a href="{{ root }}feed.xml">RSS</a></li>
-    </ul>
-  </div>
-</div>
-
+{% from "partials/story_card.html" import lockup %}
 <header class="masthead">
-  <div class="wrap masthead-row">
-    <a class="brand" href="{{ root }}index.html" aria-label="{{ cfg.title }}، الصفحة الرئيسية">
-      <svg class="brand-radar" viewBox="0 0 40 40" aria-hidden="true"><rect class="r-bg" width="40" height="40" rx="9"/><g class="r-arcs"><path d="M9 31a22 22 0 0 1 22-22"/><path d="M9 31a14 14 0 0 1 14-14"/><path d="M9 31a6 6 0 0 1 6-6"/></g><circle class="r-dot" cx="26" cy="19" r="3.2"/></svg>
-      <span class="brand-mark">{{ cfg.title }}</span>
-      <span class="brand-tag">مجلة التقنية العربية</span>
-    </a>
-    <div class="masthead-actions">
-      <button class="btn icon-btn" type="button" aria-label="البحث">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      </button>
-      <button class="btn icon-btn" type="button" data-theme-toggle>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
-      </button>
-      {% if pdf_href %}
-      <a class="btn btn-primary" href="{{ pdf_href }}" download>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-        <span class="btn-label">تحميل العدد PDF</span>
-      </a>
-      {% else %}
-      <a class="btn btn-primary" href="{{ edition_href }}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-        <span class="btn-label">تحميل العدد PDF</span>
-      </a>
-      {% endif %}
+  <div class="utility">
+    <div class="wrap">
+    <p class="dateline"><time datetime="{{ date_iso }}">{{ date_text }}</time><span>العدد {{ number }}</span></p>
+    <ul class="tools">
+      <li><a href="{{ root }}archive.html">الأرشيف</a></li>
+      <li class="tools-feed"><a href="{{ root }}feed.xml">RSS</a></li>
+      <li>
+        <button class="theme" type="button" data-theme-toggle>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        </button>
+      </li>
+    </ul>
     </div>
+  </div>
+  <div class="wrap nameplate">
+    <a class="brand" href="{{ root }}index.html" aria-label="{{ cfg.title }}، الصفحة الرئيسية">{{ lockup() }}</a>
+    <p class="tagline">مجلة التقنية العربية</p>
+    <a class="btn btn-pdf" href="{% if pdf_href %}{{ pdf_href }}{% else %}{{ edition_href }}{% endif %}"{% if pdf_href %} download{% endif %}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+      <span>تحميل العدد PDF</span>
+    </a>
   </div>
 </header>
 
-<nav class="nav" aria-label="الأقسام">
+<nav class="sections" aria-label="الأقسام">
   <ul class="wrap">
     <li><a href="{{ root }}index.html"{% if active == 'home' %} aria-current="page"{% endif %}>الرئيسية</a></li>
+    {% for nav_section in nav_sections %}
+    <li><a href="{{ root }}sections/{{ nav_section.slug }}.html"{% if active == nav_section.slug %} aria-current="page"{% endif %}>{{ section_short.get(nav_section.slug, nav_section.name) }}</a></li>
+    {% endfor %}
     {% if has_videos %}
     <li><a href="{{ root }}videos.html"{% if active == 'videos' %} aria-current="page"{% endif %}>فيديو</a></li>
     {% endif %}
-    {% for nav_section in nav_sections %}
-    <li><a href="{{ root }}sections/{{ nav_section.slug }}.html"{% if active == nav_section.slug %} aria-current="page"{% endif %}>{{ nav_section.name }}</a></li>
-    {% endfor %}
   </ul>
 </nav>

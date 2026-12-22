@@ -1,103 +1,53 @@
-/* Print / Save as PDF. Loaded with media="print". */
+/* Print / Save as PDF of a web page. Loaded with media="print". */
 
 @page {
   size: A4;
-  margin: 18mm 16mm 20mm;
-  @bottom-center { content: counter(page) " / " counter(pages); font-family: "Noto Naskh Arabic", serif; font-size: 9pt; color: #5B6577; }
+  margin: 16mm 15mm 18mm;
+  @bottom-center { content: counter(page) " / " counter(pages); font-family: "IBM Plex Sans Arabic", sans-serif; font-size: 9pt; color: #55585e; }
 }
 
+/* A printed page is always the light one, whatever the reader's screen theme. */
 :root, :root[data-theme="dark"] {
-  --paper: #FFFFFF; --surface: #FFFFFF; --ink: #142036; --ink-2: #2B3549; --meta: #5B6577;
-  --rule: #C9D0DB; --brand: #2546C7; --brand-ink: #FFFFFF; --tint: #E8EDF8;
-  --rise: #8A5E00; --rise-fill: #D9960F; --fall: #A3325A;
+  --paper: #ffffff; --soft: #f5f5f4; --ink: #161616; --ink-2: #3a3b3d; --meta: #55585e;
+  --rule: #d6d5d1; --red: #b7301c; --night: #ffffff; --night-ink: #161616; --night-meta: #55585e;
+  --night-red: #b7301c;
   color-scheme: light;
 }
 
 html, body { background: #fff !important; color: var(--ink); }
-body { font-size: 11pt; line-height: 1.8; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-size: 10.5pt; line-height: 1.75; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-.no-print, .nav, .alert, .masthead-actions, .tools, .skip, .toast,
-.duo, .site-footer, .crumbs, .tags, .section-head a { display: none !important; }
+.sections, .alert, .tools, .btn, .skip, .toast, .site-footer, .more, .video-band, .channel-filter, .stage-play { display: none !important; }
 .print-only { display: block !important; }
+.wrap { max-width: none; padding-inline: 0; }
+.nameplate { padding-block: 0 3mm; border-bottom: 2px solid var(--ink); }
 
-.wrap { max-width: none; padding: 0; }
-.masthead { border-bottom: 2px solid var(--ink); background: none; }
-.masthead-row { padding-block: 4mm; }
-.brand-mark { font-size: 26pt; }
-.utility { background: none; color: var(--meta); border-bottom: 1px solid var(--rule); font-size: 8.5pt; }
-.utility-row { min-height: 0; padding-block: 1.5mm; }
-.utility-row ul { display: none; }
-.brand-radar { width: 10mm; height: 10mm; }
-
-a { color: inherit; text-decoration: none; }
-.lead-momentum .line { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; animation: none !important; }
-.lead-momentum .area { opacity: 1 !important; animation: none !important; }
-
-h1, h2, h3, .section-head { break-after: avoid; page-break-after: avoid; }
-.radar-table thead { break-after: avoid; }
-figure, .story, .pull, .factbox, .author-box, .mostread li, .radar-table tr, .column-card, .cat-list li {
-  break-inside: avoid; page-break-inside: avoid;
-}
+h1, h2, h3 { break-after: avoid; }
+.card, .item, .feature, .cover, .page-lead, .cover-lines, .briefs li, .repos li, .also-col li { break-inside: avoid; }
 p { orphans: 3; widows: 3; }
 
-/* Front page as a printed edition */
-.front { display: block; padding-block: 6mm 4mm; }
-.lead h1 { font-size: 24pt; }
-.lead .standfirst { font-size: 12.5pt; }
-.lead-momentum svg { height: 22mm; }
-/* Hourly news goes stale; the printed edition keeps the edited stories. */
-.latest { display: none !important; }
-.seconds { gap: 6mm; padding-bottom: 6mm; }
-.story h3 { font-size: 12.5pt; }
-.story p { font-size: 10pt; }
-.section { padding-block: 6mm; }
-.section-head h2 { font-size: 16pt; }
-.radar { border: 0; }
-.radar-table { font-size: 10pt; }
-.radar-table td { padding: 2.5mm 2mm; }
-.split { display: block; }
-.feature { grid-template-columns: 1fr 2fr; gap: 6mm; margin-bottom: 6mm; break-inside: avoid; }
-.mostread ol { columns: 2; column-gap: 8mm; }
-.feature h3 { font-size: 15pt; }
-/* Chrome won't split grids across pages cleanly; multicol fragments well. */
-.opinion { display: block; columns: 2; column-gap: 8mm; }
-.column-card { margin-bottom: 5mm; }
-.column-card h3 { font-size: 11pt; }
-.cats { display: block; }
-.cat-block + .cat-block { margin-top: 6mm; }
-.cat-top { grid-template-columns: 1fr 2fr; }
-.cat-list { columns: 2; column-gap: 8mm; }
-.cat-block h2 { font-size: 14pt; }
-.cat-top h3 { font-size: 12pt; }
-.cat-top p, .cat-list a, .mostread a, .latest a { font-size: 10pt; }
+.cover { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8mm; }
+.cover h1 { font-size: 20pt; }
+.cover .dek, .page-lead .dek { font-size: 11pt; }
+.top-stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Hourly movement goes stale; the printed page keeps the edited stories. */
+.rising { display: none; }
 
-/* Article as a printed piece */
-.article { max-width: none; padding: 0; }
-.article-head h1 { font-size: 24pt; }
-.article-head .standfirst { font-size: 13pt; }
-.byline { margin-block: 5mm; padding-block: 3mm; }
-.article-figure { margin-block: 0 5mm; }
-.article-figure .ph { aspect-ratio: 3 / 1; }
-.article-body { font-size: 10.5pt; line-height: 1.85; columns: 2; column-gap: 9mm; column-rule: 1px solid var(--rule); }
-.article-body h2 { font-size: 13.5pt; margin-top: 1.2em; }
-.article-body .pull { column-span: all; font-size: 15pt; margin: 5mm 0; }
-.article-body .factbox { font-size: 10pt; }
-.article-body a::after { content: " (" attr(href) ")"; font-size: 8pt; color: var(--meta); word-break: break-all; }
-.author-box { margin-top: 5mm; padding: 3mm 4mm; }
-.print-source { break-before: avoid; }
-.related-section { display: none !important; }
+/* Chrome will not split long grids across pages cleanly, so long lists use multicol.
+   A department's picture row stays a grid: one short row never needs splitting. */
+.shorts, .also { display: block; }
+.shorts { padding: 0; background: none; }
+.split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6mm; }
+.trio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5mm; }
+.split, .trio { break-inside: avoid; }
+.briefs ul, .rest-list, .index, .repos ul { display: block; columns: 2; column-gap: 8mm; }
+.dept, .also, .repos { padding-top: 7mm; }
+.block-head h2, .section-head h2 { font-size: 16pt; }
+.trio .card h3, .feature h3 { font-size: 12pt; }
+.trio .card .dek { display: none; }
 
 .print-source {
+  break-before: avoid;
   margin-top: 8mm; padding-top: 3mm; border-top: 1px solid var(--rule);
   font-size: 8.5pt; color: var(--meta);
 }
-
-/* Placeholders take less paper */
-.seconds .ph, .cat-top .ph { aspect-ratio: 2 / 1; }
-.feature .ph-sq { aspect-ratio: 4 / 3; }
-.cat-list li { padding-block: 2mm; }
-.mostread li { padding-block: 2.5mm; }
-
-.ph img { display: block; }
-.blogs { display: block; columns: 2; column-gap: 8mm; }
-.blog-card { break-inside: avoid; margin-bottom: 4mm; }

@@ -449,3 +449,51 @@ def test_verdicts_survive_an_interrupted_build(tmp_path, monkeypatch):
 
     saved = json.loads((tmp_path / "data" / "ai_decisions.json").read_text("utf-8"))
     assert {r["url"] for r in rounds[0]} == set(saved)
+
+
+def test_online_build_adds_link_previews_and_translates_new_summaries(tmp_path, monkeypatch):
+    chosen: dict[str, str] = {}
+
+    def fake_enrich(items, cache_path, keep, fetch=None):
+        item = next(item for item in items if item.source.value != "youtube")
+        item.description = "An English summary taken from the page itself."
+        item.extra.update(preview_summary=True, image="https://cdn.test/a.jpg", image_width=1200)
+        chosen["url"], chosen["cache"] = item.url, cache_path.name
+        return 1
+
+    class FakeTranslator:
+        def __init__(self, target=None, cache_path=None):
+            pass
+
+        def translate_items(self, items):
+            return items
+
+        def translate(self, text):
+            return "ملخص مترجم من الصفحة"
+
+    monkeypatch.setattr(cli, "make_pdf", _no_pdf)
+    monkeypatch.setattr(cli, "Translator", FakeTranslator)
+    monkeypatch.setattr(cli, "enrich", fake_enrich)
+    monkeypatch.setattr(cli, "collect", lambda cfg: (load_offline(Path(FIXTURE)), []))
+    config = tmp_path / "config.yaml"
+    config.write_text("build:\n  min_items: 5\n", encoding="utf-8")
+    data, out = tmp_path / "data", tmp_path / "site"
+    online = [arg for arg in _offline_args(data, out) if arg not in ("--offline", FIXTURE)]
+
+    assert cli.main([*online, "--config", str(config)]) == 0
+
+    issue = json.loads((data / "current.json").read_text(encoding="utf-8"))
+    story = next(story for story in _all_stories(issue) if story["url"] == chosen["url"])
+    assert chosen["cache"] == "previews.json"
+    assert story["summary"] == "ملخص مترجم من الصفحة"
+    assert (story["image"], story["image_width"]) == ("https://cdn.test/a.jpg", 1200)
+
+
+def test_offline_build_never_reads_pages(tmp_path, monkeypatch):
+    def enrich(*args, **kwargs):
+        raise AssertionError("offline builds must not read pages")
+
+    monkeypatch.setattr(cli, "make_pdf", _no_pdf)
+    monkeypatch.setattr(cli, "enrich", enrich)
+
+    assert cli.main(_offline_args(tmp_path / "data", tmp_path / "site")) == 0

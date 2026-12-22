@@ -28,10 +28,12 @@ from ntech_builder.issue import (
 )
 from ntech_builder.models import Issue
 from ntech_builder.pdf import make_pdf
+from ntech_builder.previews import enrich
 from ntech_builder.render import render_site
 
 TRANSLATIONS_CACHE = "translations_ar.json"
 AI_DECISIONS = "ai_decisions.json"
+PREVIEWS_CACHE = "previews.json"
 
 
 def _stored_pdfs(pdf_dir: Path, archive: list[Issue]) -> dict[date, str]:
@@ -78,6 +80,17 @@ def restore_name_titles(items: list) -> None:
         original = str(item.extra.get("original_title") or item.title)
         item.title = original
         item.extra["original_title"] = original
+
+
+def _add_previews(
+    items: list, cache_path: Path, history: History, translator: Translator | None
+) -> int:
+    gained = enrich(items, cache_path, keep=history.first_seen)
+    if translator:
+        for item in items:
+            if item.extra.get("preview_summary") and item.extra.get("lang") != "ar":
+                item.description = translator.translate(item.description)
+    return gained
 
 
 def _select_with_ai(
@@ -134,6 +147,7 @@ def _build(args: argparse.Namespace) -> int:
     out = Path(args.out)
     today = now.astimezone(ZoneInfo(cfg.timezone)).date()
 
+    translator = None
     if args.offline:
         items = load_offline(Path(args.offline))
     else:
@@ -166,6 +180,10 @@ def _build(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return 1
+
+    previewed = 0
+    if cfg.previews and not args.offline:
+        previewed = _add_previews(kept, data_dir / PREVIEWS_CACHE, history, translator)
 
     freeze_if_needed(data_dir, today)
     current = assemble(
@@ -212,6 +230,8 @@ def _build(args: argparse.Namespace) -> int:
         + ", ".join(f"{name}: {count}" for name, count in sorted(per_source.items()))
     )
     print("المحذوف: " + ", ".join(f"{reason}: {count}" for reason, count in drops.items()))
+    if previewed:
+        print(f"أُكملت صورة أو ملخص من صفحة المصدر: {previewed}")
     if rejected:
         print(f"استبعد الذكاء الاصطناعي: {len(rejected)}")
         for item in rejected:

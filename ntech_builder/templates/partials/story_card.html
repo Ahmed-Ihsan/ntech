@@ -1,3 +1,4 @@
+{# Title and summary are translated independently; direction follows the text itself. #}
 {% macro ltr_text(text) -%}
 {%- if text is arabic -%}{{ text }}{%- else -%}<span lang="en" dir="ltr">{{ text }}</span>{%- endif -%}
 {%- endmacro %}
@@ -14,28 +15,49 @@
 {%- else -%}
 <span class="mo down" data-spark="{{ story.spark | join(',') }}">هابط {{ pct | abs | pct }}%</span>
 {%- endif -%}
-{%- else -%}
-<span class="mo">جديد</span>
 {%- endif -%}
 {%- endmacro %}
 
-{% macro pic(story, variant, square=False) -%}
-<figure class="ph{% if variant %} {{ variant }}{% endif %}{% if square %} ph-sq{% endif %}" aria-hidden="true">
-{%- if story.image %}<img src="{{ story.image }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif -%}
-</figure>
+{# The picture links to the story for the mouse; keyboard and screen readers use the headline.
+   A story without a picture is set in type alone, never with a stand-in box. #}
+{% macro picture(story, shape, eager=False) -%}
+{%- if story.picture -%}
+<a class="pic-link" href="{{ story.url }}" rel="noopener" tabindex="-1" aria-hidden="true"><figure class="pic {{ shape }}"><img src="{{ story.picture }}" alt="" {% if not eager %}loading="lazy" {% endif %}decoding="async" referrerpolicy="no-referrer" onerror="(this.closest('.cover-art') || this.closest('.pic-link')).remove()"></figure></a>
+{%- endif -%}
 {%- endmacro %}
 
-{% macro card(story, variant, root) -%}
-<article class="story">
-  {{ pic(story, variant) }}
-  <div class="meta">
-    <a class="cat" href="{{ root }}sections/{{ story.section }}.html">{{ section_names.get(story.section, story.section) }}</a>
-    <span>عبر {{ story.source_name }}</span>
-    {{ mo_span(story) }}
-  </div>
+{% macro byline(story, root, section=True, momentum=False) -%}
+<p class="byline">
+  {%- if section %}<a class="rubric" href="{{ root }}sections/{{ story.section }}.html">{{ section_names.get(story.section, story.section) }}</a>{% endif -%}
+  <span>عبر {{ story.source_name }}</span>
+  {%- if momentum %}{{ mo_span(story) }}{% endif -%}
+</p>
+{%- endmacro %}
+
+{% macro card(story, root, section=True, summary=0) -%}
+<article class="card">
+  {{ picture(story, "photo") }}
   <h3><a href="{{ story.url }}" rel="noopener">{{ ltr_text(story.title) }}</a></h3>
-  {%- if story.summary %}
-  <p>{{ ltr_text(story.summary) }}</p>
-  {%- endif %}
+  {%- set standfirst = story.summary | dek(summary) if summary else "" %}
+  {%- if standfirst %}<p class="dek">{{ standfirst }}</p>{% endif %}
+  {{ byline(story, root, section) }}
 </article>
+{%- endmacro %}
+
+{# A headline with its byline, with a small picture beside it when there is one. #}
+{% macro item(story, root, level="h3", section=True, summary=0, momentum=False) -%}
+<article class="item">
+  {{ picture(story, "thumb") }}
+  <div>
+    <{{ level }}><a href="{{ story.url }}" rel="noopener">{{ ltr_text(story.title) }}</a></{{ level }}>
+    {%- set standfirst = story.summary | dek(summary) if summary else "" %}
+    {%- if standfirst %}<p class="dek">{{ standfirst }}</p>{% endif %}
+    {{ byline(story, root, section, momentum) }}
+  </div>
+</article>
+{%- endmacro %}
+
+{# The NTech mark: the N reversed out of a red square. #}
+{% macro lockup() -%}
+<span class="lockup" dir="ltr"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32"/><path d="M7 26V6h5l8 11.5V6h5v20h-5l-8-11.5V26z"/></svg><span class="wordmark">Tech</span></span>
 {%- endmacro %}

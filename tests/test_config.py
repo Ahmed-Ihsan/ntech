@@ -9,24 +9,57 @@ from ntech_builder.config import Config, ConfigError, Feed, YouTubeChannel, load
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 DEFAULT_FEEDS = [
-    ("Hacker News Front Page", "https://hnrss.org/frontpage"),
-    ("TechCrunch", "https://techcrunch.com/feed/"),
-    ("The Verge", "https://www.theverge.com/rss/index.xml"),
-    ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/index"),
-    ("MIT Technology Review", "https://www.technologyreview.com/feed/"),
     ("OpenAI Blog", "https://openai.com/blog/rss.xml"),
+    ("OpenAI Research", "rsshub:/openai/research"),
+    ("Anthropic News", "rsshub:/anthropic/news"),
+    ("Anthropic Research", "rsshub:/anthropic/research"),
+    ("Anthropic Engineering", "rsshub:/anthropic/engineering"),
+    ("Google DeepMind", "https://deepmind.google/blog/rss.xml"),
+    ("Google Research", "rsshub:/google/research"),
+    ("Mistral AI", "rsshub:/mistral/news"),
+    ("The Batch", "rsshub:/deeplearning/the-batch"),
+    ("Simon Willison", "https://simonwillison.net/atom/everything/"),
+    ("Hugging Face Papers", "rsshub:/huggingface/daily-papers"),
     ("Google AI Blog", "https://blog.google/technology/ai/rss/"),
     ("Hugging Face Blog", "https://huggingface.co/blog/feed.xml"),
+    ("Project Zero", "https://projectzero.google/feed.xml"),
+    ("The Record", "https://therecord.media/feed"),
+    ("Krebs on Security", "https://krebsonsecurity.com/feed/"),
     ("BleepingComputer", "https://www.bleepingcomputer.com/feed/"),
     ("The Hacker News", "https://feeds.feedburner.com/TheHackersNews"),
-    ("Krebs on Security", "https://krebsonsecurity.com/feed/"),
+    ("SANS Internet Storm Center", "https://isc.sans.edu/rssfeed_full.xml"),
+    ("Schneier on Security", "https://www.schneier.com/feed/atom/"),
+    ("AWS Security", "https://aws.amazon.com/blogs/security/feed/"),
+    ("Netflix TechBlog", "https://netflixtechblog.com/feed"),
+    ("Meta Engineering", "https://engineering.fb.com/feed/"),
+    ("The Cloudflare Blog", "https://blog.cloudflare.com/rss/"),
+    ("LWN", "https://lwn.net/headlines/rss"),
+    ("The GitHub Blog", "https://github.blog/feed/"),
+    ("AWS News Blog", "https://aws.amazon.com/blogs/aws/feed/"),
+    ("InfoQ", "https://www.infoq.com/feed/"),
+    ("WebKit", "https://webkit.org/feed/"),
+    ("Rust Blog", "https://blog.rust-lang.org/feed.xml"),
+    ("Kubernetes", "https://kubernetes.io/feed.xml"),
+    ("The Register", "https://www.theregister.com/headlines.atom"),
+    ("Phoronix", "https://www.phoronix.com/rss.php"),
+    ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/index"),
+    ("MIT Technology Review", "https://www.technologyreview.com/feed/"),
+    ("IEEE Spectrum", "https://spectrum.ieee.org/feeds/feed.rss"),
+    ("Quanta Magazine", "https://www.quantamagazine.org/feed/"),
+    ("Chips and Cheese", "https://chipsandcheese.com/feed"),
+    ("Tom's Hardware", "https://www.tomshardware.com/feeds/all"),
+    ("TechCrunch", "https://techcrunch.com/feed/"),
+    ("The Verge", "https://www.theverge.com/rss/index.xml"),
+    ("404 Media", "https://www.404media.co/rss/"),
+    ("Rest of World", "https://restofworld.org/feed/latest/"),
     ("Android Authority", "https://www.androidauthority.com/feed/"),
     ("9to5Mac", "https://9to5mac.com/feed/"),
-    ("AWS News Blog", "https://aws.amazon.com/blogs/aws/feed/"),
-    ("The Cloudflare Blog", "https://blog.cloudflare.com/rss/"),
-    ("The GitHub Blog", "https://github.blog/feed/"),
-    ("InfoQ", "https://www.infoq.com/feed/"),
+    ("ومضة", "https://www.wamda.com/ar/feed"),
     ("البوابة العربية للأخبار التقنية", "https://aitnews.com/feed/"),
+    ("عرب هاردوير", "https://arabhardware.net/feed"),
+    ("MIT Technology Review العربية", "https://technologyreview.ae/feed/"),
+    ("Unlimit Tech", "https://unlimit-tech.com/feed/"),
+    ("التقنية بلا حدود", "https://www.tech-wd.com/wd/feed/"),
 ]
 
 
@@ -47,8 +80,9 @@ def test_default_sources_exclude_rss():
 def test_default_feeds_exactly_expected():
     feeds = Config().feeds
     assert [(feed.name, feed.url) for feed in feeds] == DEFAULT_FEEDS
-    assert all(feed.lang == "en" for feed in feeds[:-1])
-    assert feeds[-1].lang == "ar"
+    arabic = [feed.name for feed in feeds if feed.lang == "ar"]
+    assert arabic == [name for name, url in DEFAULT_FEEDS[-len(arabic):]]
+    assert len(arabic) == 5
 
 
 def test_yaml_feeds_match_defaults():
@@ -210,7 +244,7 @@ def test_invalid_youtube_channel_names_key(tmp_path, entry, key):
 
 def test_source_weights_default():
     cfg = load_config(REPO_ROOT / "ntech.yaml")
-    assert cfg.source_weights == {"youtube": 0.7}
+    assert cfg.source_weights == {"youtube": 0.7, "devto": 0.6} == Config().source_weights
 
 
 def test_default_spam_patterns_cover_required_groups():
@@ -335,3 +369,39 @@ def test_ai_rejects_bad_values(tmp_path, line):
     path.write_text(f"ai:\n  {line}\n", encoding="utf-8")
     with pytest.raises(ConfigError, match="ai\\."):
         load_config(path)
+
+
+def test_feed_tier_and_rsshub_route_are_read(tmp_path):
+    path = tmp_path / "c.yaml"
+    path.write_text(
+        "build:\n  rsshub_url: http://hub.test:1201\n"
+        "feeds:\n  - {name: Lab, url: 'rsshub:/lab/news', tier: a}\n",
+        encoding="utf-8",
+    )
+    cfg = load_config(path)
+    assert cfg.rsshub_url == "http://hub.test:1201"
+    assert cfg.feeds == [Feed(name="Lab", url="rsshub:/lab/news", tier="a")]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "feeds:\n  - {name: X, url: 'https://a.test/f', tier: z}\n",
+        "feeds:\n  - {name: X, url: 'rsshub:lab'}\n",
+        "build:\n  rsshub_url: ftp://hub.test\n",
+    ],
+)
+def test_bad_tier_route_or_rsshub_url_is_rejected(tmp_path, text):
+    path = tmp_path / "c.yaml"
+    path.write_text(text, encoding="utf-8")
+    with pytest.raises(ConfigError, match="tier|url"):
+        load_config(path)
+
+
+def test_link_previews_can_be_turned_off(tmp_path):
+    path = tmp_path / "config.yaml"
+    path.write_text("build:\n  previews: false\n", encoding="utf-8")
+
+    assert Config().previews is True
+    assert load_config(REPO_ROOT / "ntech.yaml").previews is True
+    assert load_config(path).previews is False

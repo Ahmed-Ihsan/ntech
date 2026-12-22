@@ -1,6 +1,6 @@
 """Tests for ntech_builder.curate."""
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
 
 from conftest import make_item
@@ -11,6 +11,7 @@ from ntech_builder.curate import (
     assign_section,
     clean_summary,
     curate,
+    extract_image,
     fresh_videos,
     is_arabic,
     select,
@@ -148,7 +149,7 @@ def test_min_score_and_age():
     assert {item.url for item in kept} == {high.url, fresh.url}
 
 
-def test_youtube_age_uses_publish_date():
+def test_videos_and_feed_entries_age_by_publish_date():
     cfg = Config(min_score=0)
     history = History()
     old_video = make_item(
@@ -170,8 +171,8 @@ def test_youtube_age_uses_publish_date():
     for item in (old_video, fresh_video, undated_video, old_post):
         history.record(item.url, 5, BASE)
     kept, drops = curate([old_video, fresh_video, undated_video, old_post], cfg, history, BASE)
-    assert drops["too_old"] == 1
-    assert {item.url for item in kept} == {fresh_video.url, undated_video.url, old_post.url}
+    assert drops["too_old"] == 2
+    assert {item.url for item in kept} == {fresh_video.url, undated_video.url}
 
 
 def test_old_items_do_not_dilute_scores_of_fresh_ones():
@@ -407,3 +408,61 @@ def test_fresh_videos_keeps_recent_safe_videos_newest_first():
     article = make_item(source=SourceType.HACKERNEWS, url="https://news.example/a")
     picked = fresh_videos([older, newest, stale, undated, spam, duplicate, article], cfg, BASE)
     assert [item.url for item in picked] == [newest.url, older.url]
+
+
+def test_feed_tier_and_rank_set_the_editorial_score():
+    def feed_item(tier: str, rank: int, title: str):
+        item = make_item(source=SourceType.RSS, score=0, title=title)
+        item.extra.update({"tier": tier, "rank": rank, "feed": tier})
+        return item
+
+    items = [
+        feed_item("a", 0, "Kubernetes release notes for operators"),
+        feed_item("a", 4, "Ransomware gang breaches a hospital"),
+        feed_item("b", 0, "Rust compiler gains faster builds"),
+        feed_item("c", 5, "Samsung Galaxy foldable hands on"),
+    ]
+
+    kept, drops = curate(items, Config(), History(), datetime.now(UTC))
+
+    assert [item.extra["editorial_score"] for item in kept] == [75.0, 50.0, 45.0]
+    assert drops["low_score"] == 1
+
+
+def test_old_feed_entry_is_dropped_even_when_first_seen_now():
+    item = make_item(source=SourceType.RSS, score=0, title="Kubernetes security")
+    item.extra.update({"published": "2026-09-01T00:00:00+00:00", "tier": "a", "rank": 0})
+
+    kept, drops = curate([item], Config(), History(), datetime(2026, 10, 9, tzinfo=UTC))
+
+    assert kept == []
+    assert drops["too_old"] == 1
+
+
+def test_feed_image_is_preferred():
+    item = make_item(source=SourceType.RSS, url="https://site.test/a")
+    item.extra["image"] = "https://cdn.test/a.jpg"
+
+    assert extract_image(item) == "https://cdn.test/a.jpg"
+
+
+def test_primary_sources_stay_for_a_week_but_rank_below_today():
+    now = datetime(2026, 10, 9, tzinfo=UTC)
+
+    def entry(tier: str, days: int, title: str):
+        item = make_item(source=SourceType.RSS, score=0, title=title)
+        published = (now - timedelta(days=days)).isoformat()
+        item.extra.update({"tier": tier, "rank": 0, "published": published})
+        return item
+
+    items = [
+        entry("a", 5, "Ransomware gang breaches a hospital"),
+        entry("a", 1, "Kubernetes release notes for operators"),
+        entry("b", 5, "Rust compiler gains faster builds"),
+        entry("a", 9, "Samsung Galaxy foldable hands on"),
+    ]
+
+    kept, drops = curate(items, Config(), History(), now)
+
+    assert [item.extra["editorial_score"] for item in kept] == [75.0, 45.0]
+    assert drops["too_old"] == 2

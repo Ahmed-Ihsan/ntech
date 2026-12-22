@@ -33,6 +33,23 @@ SECTIONS: list[tuple[str, str, str]] = [
 ]
 
 
+# Names short enough for every section to fit the navigation bar in one row.
+SECTION_SHORT_NAMES: dict[str, str] = {
+    "ai": "الذكاء الاصطناعي",
+    "arabic": "تقنية عربية",
+    "security": "الأمن الرقمي",
+    "web": "الويب",
+    "mobile": "الجوال",
+    "hardware": "العتاد",
+    "devops": "السحابة",
+    "data": "البيانات",
+    "lang": "البرمجة",
+    "startups": "الأعمال",
+    "careers": "المهنة",
+    "misc": "منوعات",
+}
+
+
 @dataclass
 class Story:
     url: str
@@ -51,6 +68,13 @@ class Story:
     velocity: float
     source_label: str = ""
     image: str = ""
+    # 0 when the size is unknown.
+    image_width: int = 0
+
+    @property
+    def picture(self) -> str:
+        """The editorial picture; GitHub's generated name cards are not one."""
+        return "" if "opengraph.githubassets.com" in self.image else self.image
 
     @property
     def source_name(self) -> str:
@@ -66,6 +90,7 @@ class Story:
             "source": self.source,
             "source_label": self.source_label,
             "image": self.image,
+            "image_width": self.image_width,
             "section": self.section,
             "score": self.score,
             "raw_score": self.raw_score,

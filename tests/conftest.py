@@ -30,3 +30,13 @@ def make_item(**kw) -> IntelItem:
 def fixture_items() -> list[IntelItem]:
     data = json.loads((FIXTURES_DIR / "items.json").read_text(encoding="utf-8"))
     return [IntelItem.from_dict(entry) for entry in data]
+
+
+@pytest.fixture(autouse=True)
+def _no_network(monkeypatch):
+    """Builds read pages for link previews; a test must supply its own pages."""
+
+    def refuse(url, limit):
+        raise OSError("tests never touch the network")
+
+    monkeypatch.setattr("ntech_builder.previews.download", refuse)

@@ -1,19 +1,32 @@
 {% extends "base.html" %}
-{% from "partials/story_card.html" import card %}
+{% from "partials/story_card.html" import ltr_text, picture, byline, item %}
 
 {% block title %}{{ section.name }} | {{ cfg.title }}{% endblock %}
 
 {% block content %}
-<section class="section" aria-labelledby="section-h">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="section-h">{{ section.name }}</h2>
+<div class="wrap">
+  <header class="page-head">
+    <h1>{{ section.name }}</h1>
+    <p>{{ section.stories | length | stories }} في عدد {{ date_text }}</p>
+  </header>
+
+  {% set lead = (section.stories | selectattr("picture") | list | first) or (section.stories | first) %}
+  {% if lead %}
+  <article class="page-lead">
+    <div class="page-lead-text">
+      <h2><a href="{{ lead.url }}" rel="noopener">{{ ltr_text(lead.title) }}</a></h2>
+      {% set standfirst = lead.summary | dek(300) %}
+      {% if standfirst %}<p class="dek">{{ standfirst }}</p>{% endif %}
+      {{ byline(lead, root, section=False, momentum=True) }}
     </div>
-    <div class="seconds">
-      {% for story in section.stories %}
-      {{ card(story, '', root) }}
-      {% endfor %}
-    </div>
-  </div>
-</section>
+    {{ picture(lead, "wide", eager=True) }}
+  </article>
+
+  <ul class="index">
+    {% for story in section.stories if story.url != lead.url %}
+    <li>{{ item(story, root, level="h2", section=False, summary=150, momentum=True) }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>
 {% endblock %}

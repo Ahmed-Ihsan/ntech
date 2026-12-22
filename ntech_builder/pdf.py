@@ -25,7 +25,8 @@ def make_pdf(html_path: Path, pdf_path: Path) -> bool:
         "--disable-gpu",
         "--no-sandbox",
         "--no-pdf-header-footer",
-        "--virtual-time-budget=5000",
+        # Lets the remote photographs arrive before the page is printed.
+        "--virtual-time-budget=20000",
         f"--print-to-pdf={pdf_path}",
         html_path.resolve().as_uri(),
     ]

@@ -22,10 +22,17 @@ DEV_BLOGS_COUNT = 4
 FEATURE_SOURCES = {"arxiv", "github"}
 FEATURE_MIN_SUMMARY = 120
 DEV_BLOG_SOURCES = {"devto", "medium", "lobsters"}
+# Their pictures are generated cards or video frames, not editorial photography.
+NOT_EDITORIAL_PICTURES = {"github", "youtube"}
+# A picture only decides between stories that already rank near the top.
+LEAD_PICTURE_POOL = 10
+# The cover runs the picture large; anything narrower would look soft there.
+COVER_MIN_WIDTH = 900
 
 
 def to_story(item: IntelItem, history: History) -> Story:
-    wave = momentum(history.points(item.url))
+    # Feed entries carry no engagement numbers, so there is nothing to chart.
+    wave = momentum(history.points(item.url) if item.score else [])
     return Story(
         url=item.url,
         title=item.title,
@@ -38,6 +45,7 @@ def to_story(item: IntelItem, history: History) -> Story:
         translated=is_arabic(item.title) or item.extra.get("lang") == "ar",
         source_label=str(item.extra.get("feed", "")),
         image=extract_image(item),
+        image_width=int(item.extra.get("image_width", 0)),
         spark=wave.spark,
         change_pct=wave.change_pct,
         trajectory=wave.trajectory,
@@ -82,9 +90,18 @@ def assemble(
     )
     used = {breaking.url} if breaking else set()
 
+    candidates = [
+        story for story in stories if story.url not in used and story.translated and story.summary
+    ]
     lead = next(
-        (story for story in stories if story.url not in used and story.translated and story.summary),
-        None,
+        (
+            story
+            for story in candidates[:LEAD_PICTURE_POOL]
+            if story.image
+            and story.source not in NOT_EDITORIAL_PICTURES
+            and not 0 < story.image_width < COVER_MIN_WIDTH
+        ),
+        candidates[0] if candidates else None,
     )
     if lead:
         used.add(lead.url)
@@ -106,7 +123,7 @@ def assemble(
         (
             story
             for story in stories
-            if story.change_pct is not None and len(story.spark) >= 3
+            if story.change_pct is not None and story.change_pct > 0 and len(story.spark) >= 3
         ),
         key=lambda story: story.change_pct,
         reverse=True,
@@ -116,7 +133,8 @@ def assemble(
         for story in stories:
             if len(radar) == RADAR_COUNT:
                 break
-            if story.url not in in_radar:
+            falling = story.change_pct is not None and story.change_pct < 0
+            if story.url not in in_radar and not falling:
                 radar.append(story)
                 in_radar.add(story.url)
 

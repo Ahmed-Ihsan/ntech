@@ -20,6 +20,8 @@ class Feed:
     name: str
     url: str
     lang: str = "en"
+    # a: primary or specialist reporting; b: general tech press; c: high volume.
+    tier: str = "b"
 
 
 @dataclass
@@ -33,7 +35,6 @@ _CHANNEL_ID_RE = re.compile(r"UC[A-Za-z0-9_-]{22}")
 _DEFAULT_SOURCES = [
     "github",
     "hackernews",
-    "reddit",
     "arxiv",
     "devto",
     "lobsters",
@@ -42,28 +43,57 @@ _DEFAULT_SOURCES = [
 
 # RSS feeds owned by NTech; they replace Trend Radar's built-in RSS list.
 _DEFAULT_FEEDS = [
-    Feed(name="Hacker News Front Page", url="https://hnrss.org/frontpage"),
-    Feed(name="TechCrunch", url="https://techcrunch.com/feed/"),
-    Feed(name="The Verge", url="https://www.theverge.com/rss/index.xml"),
-    Feed(name="Ars Technica", url="https://feeds.arstechnica.com/arstechnica/index"),
-    Feed(name="MIT Technology Review", url="https://www.technologyreview.com/feed/"),
-    Feed(name="OpenAI Blog", url="https://openai.com/blog/rss.xml"),
+    Feed(name="OpenAI Blog", url="https://openai.com/blog/rss.xml", tier="a"),
+    Feed(name="OpenAI Research", url="rsshub:/openai/research", tier="a"),
+    Feed(name="Anthropic News", url="rsshub:/anthropic/news", tier="a"),
+    Feed(name="Anthropic Research", url="rsshub:/anthropic/research", tier="a"),
+    Feed(name="Anthropic Engineering", url="rsshub:/anthropic/engineering", tier="a"),
+    Feed(name="Google DeepMind", url="https://deepmind.google/blog/rss.xml", tier="a"),
+    Feed(name="Google Research", url="rsshub:/google/research", tier="a"),
+    Feed(name="Mistral AI", url="rsshub:/mistral/news", tier="a"),
+    Feed(name="The Batch", url="rsshub:/deeplearning/the-batch", tier="a"),
+    Feed(name="Simon Willison", url="https://simonwillison.net/atom/everything/", tier="a"),
+    Feed(name="Hugging Face Papers", url="rsshub:/huggingface/daily-papers"),
     Feed(name="Google AI Blog", url="https://blog.google/technology/ai/rss/"),
     Feed(name="Hugging Face Blog", url="https://huggingface.co/blog/feed.xml"),
-    Feed(name="BleepingComputer", url="https://www.bleepingcomputer.com/feed/"),
+    Feed(name="Project Zero", url="https://projectzero.google/feed.xml", tier="a"),
+    Feed(name="The Record", url="https://therecord.media/feed", tier="a"),
+    Feed(name="Krebs on Security", url="https://krebsonsecurity.com/feed/", tier="a"),
+    Feed(name="BleepingComputer", url="https://www.bleepingcomputer.com/feed/", tier="a"),
     Feed(name="The Hacker News", url="https://feeds.feedburner.com/TheHackersNews"),
-    Feed(name="Krebs on Security", url="https://krebsonsecurity.com/feed/"),
-    Feed(name="Android Authority", url="https://www.androidauthority.com/feed/"),
-    Feed(name="9to5Mac", url="https://9to5mac.com/feed/"),
-    Feed(name="AWS News Blog", url="https://aws.amazon.com/blogs/aws/feed/"),
-    Feed(name="The Cloudflare Blog", url="https://blog.cloudflare.com/rss/"),
+    Feed(name="SANS Internet Storm Center", url="https://isc.sans.edu/rssfeed_full.xml"),
+    Feed(name="Schneier on Security", url="https://www.schneier.com/feed/atom/"),
+    Feed(name="AWS Security", url="https://aws.amazon.com/blogs/security/feed/"),
+    Feed(name="Netflix TechBlog", url="https://netflixtechblog.com/feed", tier="a"),
+    Feed(name="Meta Engineering", url="https://engineering.fb.com/feed/", tier="a"),
+    Feed(name="The Cloudflare Blog", url="https://blog.cloudflare.com/rss/", tier="a"),
+    Feed(name="LWN", url="https://lwn.net/headlines/rss", tier="a"),
     Feed(name="The GitHub Blog", url="https://github.blog/feed/"),
+    Feed(name="AWS News Blog", url="https://aws.amazon.com/blogs/aws/feed/"),
     Feed(name="InfoQ", url="https://www.infoq.com/feed/"),
-    Feed(
-        name="البوابة العربية للأخبار التقنية",
-        url="https://aitnews.com/feed/",
-        lang="ar",
-    ),
+    Feed(name="WebKit", url="https://webkit.org/feed/"),
+    Feed(name="Rust Blog", url="https://blog.rust-lang.org/feed.xml"),
+    Feed(name="Kubernetes", url="https://kubernetes.io/feed.xml"),
+    Feed(name="The Register", url="https://www.theregister.com/headlines.atom"),
+    Feed(name="Phoronix", url="https://www.phoronix.com/rss.php", tier="c"),
+    Feed(name="Ars Technica", url="https://feeds.arstechnica.com/arstechnica/index", tier="a"),
+    Feed(name="MIT Technology Review", url="https://www.technologyreview.com/feed/", tier="a"),
+    Feed(name="IEEE Spectrum", url="https://spectrum.ieee.org/feeds/feed.rss", tier="a"),
+    Feed(name="Quanta Magazine", url="https://www.quantamagazine.org/feed/", tier="a"),
+    Feed(name="Chips and Cheese", url="https://chipsandcheese.com/feed"),
+    Feed(name="Tom's Hardware", url="https://www.tomshardware.com/feeds/all", tier="c"),
+    Feed(name="TechCrunch", url="https://techcrunch.com/feed/"),
+    Feed(name="The Verge", url="https://www.theverge.com/rss/index.xml"),
+    Feed(name="404 Media", url="https://www.404media.co/rss/"),
+    Feed(name="Rest of World", url="https://restofworld.org/feed/latest/"),
+    Feed(name="Android Authority", url="https://www.androidauthority.com/feed/", tier="c"),
+    Feed(name="9to5Mac", url="https://9to5mac.com/feed/", tier="c"),
+    Feed(name="ومضة", url="https://www.wamda.com/ar/feed"),
+    Feed(name="البوابة العربية للأخبار التقنية", url="https://aitnews.com/feed/", lang="ar"),
+    Feed(name="عرب هاردوير", url="https://arabhardware.net/feed", lang="ar"),
+    Feed(name="MIT Technology Review العربية", url="https://technologyreview.ae/feed/", tier="a", lang="ar"),
+    Feed(name="Unlimit Tech", url="https://unlimit-tech.com/feed/", tier="c", lang="ar"),
+    Feed(name="التقنية بلا حدود", url="https://www.tech-wd.com/wd/feed/", tier="c", lang="ar"),
 ]
 
 # News channels that publish several times a month; a channel that posts
@@ -136,13 +166,15 @@ class Config:
     feeds: list[Feed] = field(default_factory=lambda: list(_DEFAULT_FEEDS))
     min_items: int = 25
     translate: bool = True
+    previews: bool = True
+    rsshub_url: str = "http://127.0.0.1:1201"
     min_score: float = 20.0
     max_age_hours: int = 72
     block_words: list[str] = field(default_factory=list)
     block_domains: list[str] = field(default_factory=list)
     spam_patterns: list[str] = field(default_factory=lambda: list(_DEFAULT_SPAM_PATTERNS))
     github_repo_spam: list[str] = field(default_factory=lambda: list(_DEFAULT_GITHUB_REPO_SPAM))
-    source_weights: dict[str, float] = field(default_factory=lambda: {"youtube": 0.7})
+    source_weights: dict[str, float] = field(default_factory=lambda: {"youtube": 0.7, "devto": 0.6})
     require_topic: list[str] = field(default_factory=list)
     youtube_channels: list[YouTubeChannel] = field(
         default_factory=lambda: list(_DEFAULT_YOUTUBE_CHANNELS)
@@ -248,10 +280,15 @@ def _section(raw: dict, name: str) -> dict:
     return value
 
 
+def _is_http_url(url: str) -> bool:
+    parsed = urlparse(url)
+    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
+
+
 def _feeds(raw: dict, key: str, dotted: str, default: list[Feed]) -> list[Feed]:
     value = raw.get(key)
     if value is None:
-        return [Feed(feed.name, feed.url, feed.lang) for feed in default]
+        return [Feed(feed.name, feed.url, feed.lang, feed.tier) for feed in default]
     if not isinstance(value, list):
         raise ConfigError(f"{dotted} must be a list of feeds")
     feeds: list[Feed] = []
@@ -263,15 +300,17 @@ def _feeds(raw: dict, key: str, dotted: str, default: list[Feed]) -> list[Feed]:
         if not isinstance(name, str) or not name.strip():
             raise ConfigError(f"{prefix}.name must be a non-empty string")
         url = entry.get("url")
-        parsed = urlparse(url) if isinstance(url, str) else None
-        if parsed is None or parsed.scheme not in ("http", "https") or not parsed.netloc:
-            raise ConfigError(f"{prefix}.url must be an http(s) URL")
+        if not isinstance(url, str) or not (url.startswith("rsshub:/") or _is_http_url(url)):
+            raise ConfigError(f"{prefix}.url must be an http(s) URL or an rsshub:/ route")
         lang = entry.get("lang")
         if lang is None:
             lang = "en"
         if lang not in ("en", "ar"):
             raise ConfigError(f"{prefix}.lang must be 'en' or 'ar'")
-        feeds.append(Feed(name=name, url=url, lang=lang))
+        tier = entry.get("tier") or "b"
+        if tier not in ("a", "b", "c"):
+            raise ConfigError(f"{prefix}.tier must be 'a', 'b' or 'c'")
+        feeds.append(Feed(name=name, url=url, lang=lang, tier=tier))
     return feeds
 
 
@@ -337,6 +376,10 @@ def load_config(path: Path) -> Config:
     except (ZoneInfoNotFoundError, ValueError) as exc:
         raise ConfigError(f"site.timezone: unknown timezone {timezone!r}") from exc
 
+    rsshub_url = _string(build, "rsshub_url", "build.rsshub_url", "http://127.0.0.1:1201")
+    if not _is_http_url(rsshub_url):
+        raise ConfigError("build.rsshub_url must be an http(s) URL")
+
     return Config(
         title=_string(site, "title", "site.title", "NTech"),
         base_url=_string(site, "base_url", "site.base_url", ""),
@@ -347,6 +390,8 @@ def load_config(path: Path) -> Config:
         feeds=_feeds(raw, "feeds", "feeds", _DEFAULT_FEEDS),
         min_items=_integer(build, "min_items", "build.min_items", 25),
         translate=_boolean(build, "translate", "build.translate", True),
+        previews=_boolean(build, "previews", "build.previews", True),
+        rsshub_url=rsshub_url,
         min_score=_number(filters, "min_score", "filters.min_score", 20.0),
         max_age_hours=_integer(filters, "max_age_hours", "filters.max_age_hours", 72),
         block_words=_string_list(blocklist, "words", "filters.blocklist.words", []),
@@ -354,7 +399,7 @@ def load_config(path: Path) -> Config:
         spam_patterns=spam_patterns,
         github_repo_spam=repo_spam,
         source_weights=_number_map(
-            ranking, "source_weights", "ranking.source_weights", {"youtube": 0.7}
+            ranking, "source_weights", "ranking.source_weights", {"youtube": 0.7, "devto": 0.6}
         ),
         require_topic=_string_list(filters, "require_topic", "filters.require_topic", []),
         youtube_channels=_youtube_channels(youtube, "youtube.channels"),

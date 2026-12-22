@@ -1,6 +1,6 @@
 """Render issues into the static site, written atomically."""
 
-import math
+import re
 import shutil
 from collections import Counter
 from datetime import date
@@ -12,7 +12,8 @@ from jinja2 import Environment, PackageLoader
 from ntech_builder.config import Config
 from ntech_builder.curate import is_arabic
 from ntech_builder.feed import build_feed
-from ntech_builder.models import SECTIONS, Issue, Story, Video
+from ntech_builder.layout import front_page, is_repository
+from ntech_builder.models import SECTION_SHORT_NAMES, SECTIONS, Issue, Video
 
 WEEKDAY_NAMES = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"]
 MONTH_NAMES = [
@@ -29,6 +30,8 @@ MONTH_NAMES = [
     "نوفمبر",
     "ديسمبر",
 ]
+# A full stop inside a number (3.5) is not followed by a space.
+_SENTENCE_END_RE = re.compile(r"[.!?؟](?=\s|$)")
 
 
 def arabic_date(value: date) -> str:
@@ -73,25 +76,33 @@ def arabic_count(n: int, one: str, two: str, few: str, many: str) -> str:
     return f"{n} {many}"
 
 
-def radar_plot(stories: list[Story]) -> list[dict]:
-    """Place radar stories on the cover's quarter-circle (0–100 box, origin bottom-left).
+def excerpt(text: str, limit: int) -> str:
+    """Shorten to whole sentences; a cut-off sentence reads like a mistake in print."""
+    text = text.strip()
+    if len(text) <= limit and not text.endswith(("…", "...")):
+        return text
+    body = text.rstrip(".… ")
+    window = body[:limit]
+    ends = [match.end() for match in _SENTENCE_END_RE.finditer(window)]
+    if ends and ends[-1] >= len(window) * 0.4:
+        return window[: ends[-1]]
+    if len(body) > limit:
+        window = window.rsplit(" ", 1)[0]
+    return window.rstrip() + "…"
 
-    Distance from the origin grows with score so the hottest topic reaches the
-    outer arc; ranks fan out by angle so dots never sit on top of each other.
-    """
-    count = len(stories)
-    points = []
-    for index, story in enumerate(stories):
-        angle = math.radians(78 - (index * 66 / (count - 1) if count > 1 else 33))
-        reach = 28 + max(0.0, min(story.score, 100.0)) * 0.62
-        points.append(
-            {
-                "rank": index + 1,
-                "x": round(reach * math.cos(angle), 2),
-                "y": round(100 - reach * math.sin(angle), 2),
-            }
-        )
-    return points
+
+def dek(summary: str, limit: int) -> str:
+    """The standfirst under a headline; untranslated text is left out of an Arabic page."""
+    return excerpt(summary, limit) if is_arabic(summary) else ""
+
+
+def format_stars(stars: int) -> str:
+    if stars <= 0:
+        return ""
+    if stars >= 1_000:
+        thousands = f"{stars / 1_000:.1f}".rstrip("0").rstrip(".")
+        return f"{thousands} ألف نجمة"
+    return arabic_count(stars, "نجمة", "نجمتان", "نجوم", "نجمة")
 
 
 def spark_points(values: list[int], width: float = 100, height: float = 24) -> str:
@@ -122,7 +133,6 @@ def _print_edition(issue: Issue) -> dict:
     sections = arabic_count(len(issue.sections), "قسم", "قسمين", "أقسام", "قسمًا")
     origin = arabic_count(len(sources), "مصدر", "مصدرين", "مصادر", "مصدرًا")
     return {
-        "radar_plot": radar_plot(issue.radar),
         "sources": sources,
         "story_count": total,
         "edition_intro": f"{count_stories(total)} في {sections}، جمعناها من {origin}.",
@@ -186,10 +196,15 @@ def _environment() -> Environment:
     env.filters["duration"] = format_duration
     env.filters["spark_points"] = spark_points
     env.filters["stories"] = count_stories
+    env.filters["stars"] = format_stars
+    env.filters["dek"] = dek
+    env.filters["excerpt"] = excerpt
     # Title and summary are translated independently, so direction follows the
     # text itself, not the story-level translated flag (which gates lead choice).
     env.tests["arabic"] = is_arabic
+    env.tests["repository"] = is_repository
     env.globals["section_names"] = {slug: name for _topic, slug, name in SECTIONS}
+    env.globals["section_short"] = SECTION_SHORT_NAMES
     return env
 
 
@@ -209,6 +224,7 @@ def _edition(
         "pdf_href": pdf_href,
         "edition_href": f"{root if edition_dir is None else edition_dir}print.html#print",
         "number": issue.number,
+        "front": front_page(issue),
         "date_text": arabic_date(issue.date),
         "date_iso": issue.date.isoformat(),
         "pdf_name": f"{cfg.title} - العدد {issue.number}",

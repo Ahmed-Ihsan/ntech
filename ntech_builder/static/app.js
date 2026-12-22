@@ -54,25 +54,6 @@
     el.prepend(svg);
   });
 
-  document.querySelectorAll(".lead-momentum[data-spark]").forEach((el) => {
-    const values = el.dataset.spark.split(",").map(Number);
-    const W = 800, H = 96;
-    const pts = points(values, W, H, 6);
-    const line = toPath(pts);
-    const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    svg.setAttribute("preserveAspectRatio", "none");
-    svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", el.dataset.label || "");
-    svg.innerHTML =
-      `<line class="base" x1="0" y1="${H}" x2="${W}" y2="${H}"/>` +
-      `<path class="area" d="${line} L${W} ${H} L0 ${H} Z"/>` +
-      `<path class="line" d="${line}"/>`;
-    el.prepend(svg);
-    const path = svg.querySelector(".line");
-    path.style.setProperty("--len", Math.ceil(path.getTotalLength()));
-  });
-
   // ---------- Video channel filter ----------
   // The bar ships hidden so the page stays complete without scripts.
   document.querySelectorAll("[data-channel-filter]").forEach((bar) => {

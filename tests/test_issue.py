@@ -297,3 +297,62 @@ def test_assemble_carries_videos(fixture_items):
     )
     issue = assemble(kept, history, 1, TODAY, NOW, videos=[video])
     assert [v.url for v in issue.videos] == [video.url]
+
+
+def test_lead_prefers_a_story_with_an_editorial_picture(fixture_items):
+    items = [
+        make_item(source=SourceType.GITHUB, title="مستودع جديد", description="وصف المستودع"),
+        make_item(source=SourceType.HACKERNEWS, title="خبر بلا صورة", description="وصف الخبر"),
+        make_item(source=SourceType.RSS, title="خبر بصورة", description="وصف مصور"),
+    ]
+    for score, item in zip((90.0, 80.0, 70.0), items, strict=True):
+        item.extra.update({"editorial_score": score, "section": "ai"})
+    items[2].extra["image"] = "https://cdn.test/a.jpg"
+
+    issue = assemble(items, History(), 1, date(2026, 10, 9), datetime.now(UTC))
+
+    assert issue.lead.url == items[2].url
+
+
+def test_entries_without_engagement_numbers_have_no_momentum():
+    item = make_item(source=SourceType.RSS, score=0)
+    item.extra["editorial_score"] = 50.0
+    history = History()
+    now = datetime.now(UTC)
+    for hours, score in ((9, 4), (6, 4), (3, 0)):
+        history.record(item.url, score, now - timedelta(hours=hours))
+
+    story = to_story(item, history)
+
+    assert (story.spark, story.change_pct, story.trajectory) == ([], None, "new")
+
+
+def test_rising_list_never_shows_a_falling_story():
+    now = datetime.now(UTC)
+    history = History()
+    items = []
+    for title, scores in (("هابط", (90, 60, 30)), ("صاعد", (10, 20, 40))):
+        item = make_item(source=SourceType.HACKERNEWS, title=title, score=scores[-1])
+        item.extra.update({"editorial_score": 50.0, "section": "ai"})
+        for hours, score in zip((9, 6, 3), scores, strict=True):
+            history.record(item.url, score, now - timedelta(hours=hours))
+        items.append(item)
+
+    issue = assemble(items, history, 1, date(2026, 10, 9), now)
+
+    assert [story.title for story in issue.radar] == ["صاعد"]
+
+
+def test_lead_passes_over_a_picture_too_small_for_the_cover():
+    items = []
+    for score, (title, width) in zip((90.0, 80.0), (("خبر أول", 640), ("خبر ثان", 1600)), strict=True):
+        item = make_item(source=SourceType.RSS, title=title, description="وصف الخبر")
+        item.extra.update(
+            editorial_score=score, section="ai", image=f"https://cdn.test/{width}.jpg", image_width=width
+        )
+        items.append(item)
+
+    issue = assemble(items, History(), 1, date(2026, 10, 9), datetime.now(UTC))
+
+    assert issue.lead.title == "خبر ثان"
+    assert issue.lead.image_width == 1600

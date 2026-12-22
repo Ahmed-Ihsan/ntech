@@ -5,48 +5,153 @@ site:
 build:
   # medium and producthunt are left out: neither gives an engagement signal, so
   # every post passed min_score and self-promotion and obscure launches filled the issue.
-  sources: [github, hackernews, reddit, arxiv, devto, lobsters, youtube]
+  sources: [github, hackernews, arxiv, devto, lobsters, youtube]
   limit_per_source: 30
   limit_per_feed: 8
   min_items: 25
   translate: true
+  # Stories without a picture or summary take them from their page's link-preview tags.
+  previews: true
+  # A self-hosted RSSHub; its feeds are skipped with a warning when it is down.
+  rsshub_url: http://127.0.0.1:1201
+# tier: a = primary or specialist reporting, b = general tech press, c = high volume.
+# rsshub:/ routes are read from build.rsshub_url.
 feeds:
-  - name: Hacker News Front Page
-    url: https://hnrss.org/frontpage
-  - name: TechCrunch
-    url: https://techcrunch.com/feed/
-  - name: The Verge
-    url: https://www.theverge.com/rss/index.xml
-  - name: Ars Technica
-    url: https://feeds.arstechnica.com/arstechnica/index
-  - name: MIT Technology Review
-    url: https://www.technologyreview.com/feed/
   - name: OpenAI Blog
     url: https://openai.com/blog/rss.xml
+    tier: a
+  - name: OpenAI Research
+    url: rsshub:/openai/research
+    tier: a
+  - name: Anthropic News
+    url: rsshub:/anthropic/news
+    tier: a
+  - name: Anthropic Research
+    url: rsshub:/anthropic/research
+    tier: a
+  - name: Anthropic Engineering
+    url: rsshub:/anthropic/engineering
+    tier: a
+  - name: Google DeepMind
+    url: https://deepmind.google/blog/rss.xml
+    tier: a
+  - name: Google Research
+    url: rsshub:/google/research
+    tier: a
+  - name: Mistral AI
+    url: rsshub:/mistral/news
+    tier: a
+  - name: The Batch
+    url: rsshub:/deeplearning/the-batch
+    tier: a
+  - name: Simon Willison
+    url: https://simonwillison.net/atom/everything/
+    tier: a
+  - name: Hugging Face Papers
+    url: rsshub:/huggingface/daily-papers
   - name: Google AI Blog
     url: https://blog.google/technology/ai/rss/
   - name: Hugging Face Blog
     url: https://huggingface.co/blog/feed.xml
-  - name: BleepingComputer
-    url: https://www.bleepingcomputer.com/feed/
-  - name: The Hacker News
-    url: https://feeds.feedburner.com/TheHackersNews
+  - name: Project Zero
+    url: https://projectzero.google/feed.xml
+    tier: a
+  - name: The Record
+    url: https://therecord.media/feed
+    tier: a
   - name: Krebs on Security
     url: https://krebsonsecurity.com/feed/
-  - name: Android Authority
-    url: https://www.androidauthority.com/feed/
-  - name: 9to5Mac
-    url: https://9to5mac.com/feed/
-  - name: AWS News Blog
-    url: https://aws.amazon.com/blogs/aws/feed/
+    tier: a
+  - name: BleepingComputer
+    url: https://www.bleepingcomputer.com/feed/
+    tier: a
+  - name: The Hacker News
+    url: https://feeds.feedburner.com/TheHackersNews
+  - name: SANS Internet Storm Center
+    url: https://isc.sans.edu/rssfeed_full.xml
+  - name: Schneier on Security
+    url: https://www.schneier.com/feed/atom/
+  - name: AWS Security
+    url: https://aws.amazon.com/blogs/security/feed/
+  - name: Netflix TechBlog
+    url: https://netflixtechblog.com/feed
+    tier: a
+  - name: Meta Engineering
+    url: https://engineering.fb.com/feed/
+    tier: a
   - name: The Cloudflare Blog
     url: https://blog.cloudflare.com/rss/
+    tier: a
+  - name: LWN
+    url: https://lwn.net/headlines/rss
+    tier: a
   - name: The GitHub Blog
     url: https://github.blog/feed/
+  - name: AWS News Blog
+    url: https://aws.amazon.com/blogs/aws/feed/
   - name: InfoQ
     url: https://www.infoq.com/feed/
+  - name: WebKit
+    url: https://webkit.org/feed/
+  - name: Rust Blog
+    url: https://blog.rust-lang.org/feed.xml
+  - name: Kubernetes
+    url: https://kubernetes.io/feed.xml
+  - name: The Register
+    url: https://www.theregister.com/headlines.atom
+  - name: Phoronix
+    url: https://www.phoronix.com/rss.php
+    tier: c
+  - name: Ars Technica
+    url: https://feeds.arstechnica.com/arstechnica/index
+    tier: a
+  - name: MIT Technology Review
+    url: https://www.technologyreview.com/feed/
+    tier: a
+  - name: IEEE Spectrum
+    url: https://spectrum.ieee.org/feeds/feed.rss
+    tier: a
+  - name: Quanta Magazine
+    url: https://www.quantamagazine.org/feed/
+    tier: a
+  - name: Chips and Cheese
+    url: https://chipsandcheese.com/feed
+  - name: "Tom's Hardware"
+    url: https://www.tomshardware.com/feeds/all
+    tier: c
+  - name: TechCrunch
+    url: https://techcrunch.com/feed/
+  - name: The Verge
+    url: https://www.theverge.com/rss/index.xml
+  - name: 404 Media
+    url: https://www.404media.co/rss/
+  - name: Rest of World
+    url: https://restofworld.org/feed/latest/
+  - name: Android Authority
+    url: https://www.androidauthority.com/feed/
+    tier: c
+  - name: 9to5Mac
+    url: https://9to5mac.com/feed/
+    tier: c
+  - name: ومضة
+    url: https://www.wamda.com/ar/feed
   - name: البوابة العربية للأخبار التقنية
     url: https://aitnews.com/feed/
+    lang: ar
+  - name: عرب هاردوير
+    url: https://arabhardware.net/feed
+    lang: ar
+  - name: MIT Technology Review العربية
+    url: https://technologyreview.ae/feed/
+    tier: a
+    lang: ar
+  - name: Unlimit Tech
+    url: https://unlimit-tech.com/feed/
+    tier: c
+    lang: ar
+  - name: التقنية بلا حدود
+    url: https://www.tech-wd.com/wd/feed/
+    tier: c
     lang: ar
 youtube:
   # Tech news channels only; a video counts toward max_age_hours from
@@ -122,3 +227,4 @@ filters:
 ranking:
   source_weights:
     youtube: 0.7
+    devto: 0.6

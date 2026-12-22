@@ -13,11 +13,12 @@ from ntech_builder.curate import curate
 from ntech_builder.feed import build_feed
 from ntech_builder.history import History
 from ntech_builder.issue import assemble
-from ntech_builder.models import Issue, Story, Video
+from ntech_builder.models import Issue, Section, Story, Video
 from ntech_builder.render import (
+    excerpt,
     format_duration,
+    format_stars,
     format_views,
-    radar_plot,
     render_site,
     spark_points,
 )
@@ -144,7 +145,7 @@ def test_untranslated_marked_ltr(tmp_path, issue):
     assert '<span lang="en" dir="ltr">Plain English Title</span>' in section_html
 
 
-def test_new_story_label(tmp_path, issue):
+def test_story_without_history_has_no_chart_or_badge(tmp_path, issue):
     target = issue.sections[0].stories[0]
     target.spark = []
     target.change_pct = None
@@ -165,9 +166,9 @@ def test_new_story_label(tmp_path, issue):
         end = html.index("</article>", start)
         cards.append(html[open_tag : end + len("</article>")])
     assert cards
-    card = cards[0]
-    assert '<span class="mo">جديد</span>' in card
-    assert "data-spark" not in card
+    for card in cards:
+        assert "data-spark" not in card
+        assert 'class="mo' not in card
 
 
 def test_mixed_language_story(tmp_path, issue):
@@ -186,7 +187,8 @@ def test_mixed_language_story(tmp_path, issue):
     html = (out / "index.html").read_text(encoding="utf-8")
     assert ">عنوان عربي بالكامل</a>" in html
     assert '<span lang="en" dir="ltr">عنوان عربي بالكامل</span>' not in html
-    assert '<span lang="en" dir="ltr">Plain English summary text</span>' in html
+    # An Arabic magazine prints no English prose; the headline stands on its own.
+    assert "Plain English summary text" not in html
 
 
 def test_source_label_shown_on_cards(tmp_path, issue):
@@ -256,6 +258,8 @@ def test_archive_lists_issues_with_pdf(tmp_path, issue):
     assert (out / "issues" / "2026-10-08" / "index.html").is_file()
     issue_html = (out / "issues" / "2026-10-08" / "index.html").read_text(encoding="utf-8")
     assert 'href="ntech-2026-10-08.pdf" download' in issue_html
+    # The PDF sits beside its issue, not at the site root.
+    assert 'href="issues/2026-10-08/ntech-2026-10-08.pdf" download' in archive_html
     assert 'href="../../static/styles.css"' in issue_html
 
 
@@ -269,7 +273,26 @@ def test_print_edition_for_archived_issue(tmp_path, issue):
     assert 'class="cover"' in edition and 'class="back"' in edition
     for section in issue.sections:
         assert f'id="s-{section.slug}"' in edition
-    assert edition.count('class="blip"') == len(issue.radar)
+
+
+def test_print_edition_prints_each_story_once(tmp_path):
+    issue = assemble([], History(), 7, TODAY, NOW)
+    for slug in ("ai", "web"):
+        stories = [
+            synthetic_story(f"https://example.com/{slug}/{n}", f"خبر {slug} {n}", slug)
+            for n in range(8)
+        ]
+        for story in stories:
+            story.image = f"https://cdn.test/{slug}.jpg"
+        issue.sections.append(Section(slug=slug, name=slug, stories=stories))
+    issue.lead = issue.sections[0].stories[0]
+    out = tmp_path / "site"
+    render_site(out, issue, [], Config(), {})
+    edition = (out / "print.html").read_text(encoding="utf-8")
+
+    for section in issue.sections:
+        for story in section.stories:
+            assert edition.count(f'href="{story.url}"') == 1, story.url
 
 
 def test_download_button_opens_print_edition(tmp_path, issue):
@@ -287,22 +310,6 @@ def test_download_button_opens_print_edition(tmp_path, issue):
     edition = (out / "print.html").read_text(encoding="utf-8")
     assert 'href="static/edition.css"' in edition
     assert f"العدد {issue.number}" in edition
-
-
-def test_radar_plot_reach_follows_score():
-    hot = synthetic_story("https://example.com/hot", "Hot", "ai")
-    hot.score = 100.0
-    cool = synthetic_story("https://example.com/cool", "Cool", "ai")
-    cool.score = 10.0
-    first, second = radar_plot([hot, cool])
-    assert [first["rank"], second["rank"]] == [1, 2]
-
-    def reach(point):
-        return (point["x"] ** 2 + (100 - point["y"]) ** 2) ** 0.5
-
-    assert reach(first) == pytest.approx(90, abs=0.1)
-    assert reach(second) < reach(first)
-    assert all(0 <= point["x"] <= 100 and 0 <= point["y"] <= 100 for point in (first, second))
 
 
 def test_spark_points_span_the_box():
@@ -358,3 +365,50 @@ def test_videos_page_features_most_viewed_and_groups_by_day(tmp_path, issue):
 def test_no_videos_no_page_and_no_link(site):
     assert not (site / "videos.html").exists()
     assert "videos.html" not in (site / "index.html").read_text(encoding="utf-8")
+
+
+def test_repository_social_card_is_never_shown(tmp_path, issue):
+    section = issue.sections[0]
+    story = synthetic_story("https://github.com/a/b", "a/b", section.slug)
+    story.image = "https://opengraph.githubassets.com/1/a/b"
+    section.stories.insert(0, story)
+    out = tmp_path / "site"
+
+    render_site(out, issue, [issue], Config(), {})
+
+    pages = ["index.html", f"sections/{section.slug}.html", "print.html", "archive.html"]
+    for page in pages:
+        assert "opengraph.githubassets.com" not in (out / page).read_text(encoding="utf-8")
+
+
+def test_every_section_is_on_the_front_page(site, issue):
+    home = (site / "index.html").read_text(encoding="utf-8")
+
+    for section in issue.sections:
+        assert f'href="sections/{section.slug}.html"' in home
+
+
+def test_front_page_pictures_keep_no_placeholder(tmp_path, issue):
+    for section in issue.sections:
+        for story in section.stories:
+            story.image = ""
+    out = tmp_path / "site"
+    render_site(out, issue, [], Config(), {})
+
+    assert "<figure" not in (out / "index.html").read_text(encoding="utf-8")
+
+
+def test_excerpt_ends_on_a_whole_sentence():
+    cut = "تطلق الشركة اليوم نسخة جديدة من أداتها للمطورين. وتقول إنها أسرع من…"
+    assert excerpt(cut, 200) == "تطلق الشركة اليوم نسخة جديدة من أداتها للمطورين."
+    assert excerpt("نص قصير.", 200) == "نص قصير."
+    assert excerpt("كلمة " * 80, 40).endswith("كلمة…")
+    version = "الإصدار 3.5 متاح الآن للمطورين في كل مكان…"
+    assert excerpt(version, 100) == version
+
+
+def test_format_stars():
+    assert format_stars(41_654) == "41.7 ألف نجمة"
+    assert format_stars(980) == "980 نجمة"
+    assert format_stars(7) == "7 نجوم"
+    assert format_stars(0) == ""

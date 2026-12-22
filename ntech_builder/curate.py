@@ -131,8 +131,8 @@ def _is_spam(item: IntelItem, generic: list[re.Pattern], repo_names: list[re.Pat
 
 
 def _published(item: IntelItem) -> datetime | None:
-    """A YouTube video's own publish date; first sighting would make old videos look new."""
-    if item.source is not SourceType.YOUTUBE:
+    """The source's own publish date; first sighting would make old entries look new."""
+    if item.source not in (SourceType.YOUTUBE, SourceType.RSS):
         return None
     try:
         published = datetime.fromisoformat(str(item.extra.get("published") or ""))
@@ -141,9 +141,36 @@ def _published(item: IntelItem) -> datetime | None:
     return published if published.tzinfo is not None else None
 
 
-def _editorial_scores(items: list[IntelItem], cfg: Config) -> None:
+# Feeds carry no engagement signal, so their rank comes from how much the outlet is
+# trusted, decaying down its own list so that no outlet's backlog outranks the rest.
+FEED_BASE_SCORE = 50.0
+TIER_WEIGHTS = {"a": 1.5, "b": 1.0, "c": 0.6}
+RANK_DECAY = 0.1
+# Research and security teams publish weekly, so their entries stay eligible longer,
+# but anything past the normal window gives way to today's news.
+PRIMARY_MAX_AGE_HOURS = 168
+STALE_FACTOR = 0.6
+
+
+def max_age_for(tier: str | None, cfg: Config) -> timedelta:
+    hours = cfg.max_age_hours
+    if tier == "a":
+        hours = max(hours, PRIMARY_MAX_AGE_HOURS)
+    return timedelta(hours=hours)
+
+
+def _editorial_scores(items: list[IntelItem], cfg: Config, now: datetime) -> None:
     groups: dict[str, list[IntelItem]] = {}
     for item in items:
+        if item.extra.get("tier") in TIER_WEIGHTS:
+            score = FEED_BASE_SCORE * TIER_WEIGHTS[item.extra["tier"]]
+            score *= max(0.0, 1 - RANK_DECAY * item.extra.get("rank", 0))
+            score *= cfg.source_weights.get(item.source.value, 1.0)
+            published = _published(item)
+            if published and now - published > timedelta(hours=cfg.max_age_hours):
+                score *= STALE_FACTOR
+            item.extra["editorial_score"] = round(min(score, 100.0), 1)
+            continue
         groups.setdefault(item.source.value, []).append(item)
     for source, group in groups.items():
         weight = cfg.source_weights.get(source, 1.0)
@@ -190,16 +217,16 @@ def curate(
 
     # Age goes before scoring: scores are percentiles within a source, so old
     # items with years of accumulated views would push fresh ones below min_score.
-    max_age = timedelta(hours=cfg.max_age_hours)
     fresh: list[IntelItem] = []
     for item in unique:
+        max_age = max_age_for(item.extra.get("tier"), cfg)
         if now - (_published(item) or history.first_seen(item.url) or now) > max_age:
             drops["too_old"] += 1
         else:
             fresh.append(item)
 
     enrich_with_normalized(fresh)
-    _editorial_scores(fresh, cfg)
+    _editorial_scores(fresh, cfg, now)
 
     survivors: list[IntelItem] = []
     for item in fresh:
@@ -286,6 +313,9 @@ def select(items: list[IntelItem], cfg: Config) -> list[IntelItem]:
 
 def extract_image(item: IntelItem) -> str:
     """Best available picture for a story, or "" to fall back to the placeholder."""
+    # The feed reader and the link previews decide this, including "no picture".
+    if "image" in item.extra:
+        return item.extra["image"]
     parsed = urlparse(item.url)
     if item.source is SourceType.YOUTUBE:
         video = parse_qs(parsed.query).get("v", [""])[0]

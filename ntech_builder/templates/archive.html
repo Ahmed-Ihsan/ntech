@@ -1,25 +1,33 @@
 {% extends "base.html" %}
+{% from "partials/story_card.html" import ltr_text %}
 
 {% block title %}الأرشيف | {{ cfg.title }}{% endblock %}
 
 {% block content %}
-<section class="section" aria-labelledby="archive-h">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="archive-h">أرشيف الأعداد</h2>
-    </div>
-    {% if archive %}
-    <ul class="cat-list">
-      {% for archived in archive %}
-      <li>
-        <a href="{{ root }}issues/{{ archived.date.isoformat() }}/index.html">العدد {{ archived.number }} — {{ archived.date | ar_date }}</a>
-        {% if archived.date in pdfs %}<a href="{{ pdfs[archived.date] }}" download>تحميل PDF</a>{% endif %}
-      </li>
-      {% endfor %}
-    </ul>
-    {% else %}
-    <p>لا توجد أعداد مؤرشفة بعد.</p>
-    {% endif %}
-  </div>
-</section>
+<div class="wrap">
+  <header class="page-head">
+    <h1>أرشيف الأعداد</h1>
+    {% if archive %}<p>كل عدد يومي كما صدر، مع نسخته للطباعة.</p>{% endif %}
+  </header>
+  {% if archive %}
+  <ul class="issues">
+    {% for archived in archive %}
+    {% set day = archived.date.isoformat() %}
+    <li>
+      <a class="issue-cover" href="{{ root }}issues/{{ day }}/index.html">
+        <span class="issue-no">العدد {{ archived.number }}</span>
+        <span class="issue-date">{{ archived.date | ar_date }}</span>
+        {% if archived.lead and archived.lead.picture %}
+        <figure class="pic photo" aria-hidden="true"><img src="{{ archived.lead.picture }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></figure>
+        {% endif %}
+        {% if archived.lead %}<span class="issue-lead">{{ ltr_text(archived.lead.title) }}</span>{% endif %}
+      </a>
+      {% if archived.date in pdfs %}<a class="issue-pdf" href="{{ root }}issues/{{ day }}/{{ pdfs[archived.date] }}" download>تحميل PDF</a>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>لا توجد أعداد مؤرشفة بعد.</p>
+  {% endif %}
+</div>
 {% endblock %}
